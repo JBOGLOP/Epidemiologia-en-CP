@@ -1,0 +1,71 @@
+# =============================================================================
+# .gitignore — Epidemiología del Cuidado Paliativo (37542002) · UAN
+# -----------------------------------------------------------------------------
+# Este archivo existe ANTES del primer commit de la reorganización, y es
+# deliberado: GitHub Pages es público e indexable, y lo que se publica queda
+# en el historial de git aunque se borre después. Retirar un archivo del
+# historial exige reescribirlo; no publicarlo nunca es la única garantía.
+#
+# Decisiones del docente registradas en INVENTARIO.md §9 (31/07/2026).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. DATOS PERSONALES DE ESTUDIANTES  —  NUNCA PUBLICAR  (decisión D12)
+# -----------------------------------------------------------------------------
+# Tareas, compromisos y entregas con nombre y apellido, más calificaciones
+# nominales. Varios contienen además casos clínicos reales descritos por los
+# estudiantes, es decir datos de salud de terceros.
+**/TAREA CLASE */
+**/Tareas/
+**/tareas/
+**/Entregas/
+**/entregas/
+**/compromisos/
+**/desarrollo grupos*/
+Calificaciones_*.xlsx
+Clase2_Santander_Respuestas_Analisis.html
+Grupo?_Respuesta_CASP_*.html
+*.gsheet
+
+# -----------------------------------------------------------------------------
+# 2. MATERIAL DE TERCEROS CON DERECHOS DE AUTOR  (decisión "referencias APA 7")
+# -----------------------------------------------------------------------------
+# Se sustituye por cita, DOI y enlace al editor. El material permanece en
+# Google Drive para uso en aula, que es un uso distinto de la redistribución
+# pública. Ver INVENTARIO.md §5.
+**/Libro/
+**/Referencias/
+woodwar_epidemiology.pdf
+capitulo4_confundimiento_interaccion_COMPLETO.html
+Epidemiolog_*.pdf
+CP_plan2022-2026.pdf
+TAXONOMIA-DE-BLOOM-PDF.pdf
+BJOG*.pdf
+
+# En recursos/lecturas/ solo va material de acceso abierto; el resto se ignora
+# salvo que se añada explícitamente con `git add -f`.
+recursos/lecturas/*.pdf
+!recursos/lecturas/LICENCIAS.md
+
+# -----------------------------------------------------------------------------
+# 3. VERSIONES SUPERADAS Y DUPLICADOS
+# -----------------------------------------------------------------------------
+**/papelera/
+**/Papelera/
+_papelera-local/
+*.zip
+* (1).*
+* (2).*
+* (3).*
+
+# -----------------------------------------------------------------------------
+# 4. TEMPORALES DEL SISTEMA Y DE OFIMÁTICA
+# -----------------------------------------------------------------------------
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
