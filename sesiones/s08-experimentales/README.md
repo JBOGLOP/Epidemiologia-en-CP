@@ -16,7 +16,7 @@ Estudios cuasi-experimentales y ensayos clínicos. Estructura del diseño, valid
 
 ## Acceso rápido
 
-🎓 [Presentación](https://jboglop.github.io/Epidemiologia-en-CP/Experimentales/sesion8_epidemiologia_experimental.html) · 📝 [Ficha PICO+S](https://jboglop.github.io/Epidemiologia-en-CP/Experimentales/ficha_picos_sesion8.html) · 📊 [Dashboard](https://jboglop.github.io/Epidemiologia-en-CP/Experimentales/dashboard_picos_sesion8.html)
+🎓 [Presentación](clase.html) · 📝 [Ficha PICO+S](estudiante.html) · 📊 [Dashboard](dashboard.html)
 
 ## Actividad
 
