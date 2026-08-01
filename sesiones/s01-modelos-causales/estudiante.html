@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================================
+     Sesión 1 · Paquete del estudiante
+     Constructor de la red multicausal · taller de preguntas · Tu María Luisa
+     ----------------------------------------------------------------------------
+     Autocontenido: abre sin servidor y sin conexión. Sin dependencias externas.
+     El trabajo se guarda en sessionStorage con prefijo uan_ses01_.
+     ========================================================================= -->
+<title>Sesión 1 · Paquete del estudiante — Epidemiología del Cuidado Paliativo</title>
+
+<style>
+:root{
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --radius:12px; --radius-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier New',monospace;
+  --serif:Georgia,serif;
+  --acento:var(--salvia); --acento-dark:var(--salvia-dark); --acento-soft:var(--salvia-soft);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--charcoal);background:var(--crema);line-height:1.6}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+a{color:var(--acento-dark)}
+.envoltura{max-width:56rem;margin:0 auto;padding:0 1.25rem}
+
+.hero{background:linear-gradient(160deg,var(--crema) 0%,var(--salvia-soft) 100%);
+  padding:clamp(2rem,6vw,3.25rem) 0 clamp(1.25rem,3vw,2rem);border-bottom:1px solid rgba(45,45,45,.08)}
+.migas{font-size:.8rem;color:var(--gris);margin:0 0 .9rem}
+.migas a{color:var(--gris)}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia-dark);
+  font-weight:700;margin:0 0 .5rem}
+h1{font-size:clamp(1.6rem,4.2vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .5rem}
+.vertebral{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2.2vw,1.25rem);
+  color:var(--salvia-dark);border-left:4px solid var(--salvia);padding:.45em 0 .45em 1em;
+  max-width:54ch;margin:1.1rem 0 0}
+
+section{padding:clamp(1.75rem,4vw,2.5rem) 0;border-bottom:1px solid rgba(45,45,45,.07)}
+h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 .3rem}
+h3{font-size:1.02rem;margin:0 0 .4rem}
+.intro{color:var(--gris);max-width:66ch;margin:0 0 1.2rem}
+p{max-width:66ch}
+
+/* --- Equipo -------------------------------------------------------------- */
+.equipo{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:var(--blanco);
+  border-radius:var(--radius);padding:.9rem 1.1rem;box-shadow:var(--shadow-soft)}
+.equipo label{font-size:.88rem;font-weight:600}
+.equipo input{font:inherit;padding:.4rem .6rem;border:1px solid var(--gris-claro);
+  border-radius:var(--radius-sm);min-width:12rem}
+
+/* --- Constructor de red -------------------------------------------------- */
+.marcador{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 1rem;font-size:.88rem}
+.barra{flex:1;min-width:9rem;height:8px;background:var(--salvia-soft);border-radius:999px;overflow:hidden}
+.barra span{display:block;height:100%;width:0;background:var(--salvia);transition:width .3s ease}
+
+.factor{background:var(--blanco);border-radius:var(--radius);padding:1rem 1.15rem;
+  box-shadow:var(--shadow-soft);margin-bottom:.7rem;border-left:4px solid var(--gris-claro)}
+.factor--ok{border-left-color:var(--salvia)}
+.factor__texto{font-weight:600;margin:0 0 .6rem}
+.opciones{display:flex;flex-wrap:wrap;gap:.4rem}
+.opcion{font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;border-radius:999px;
+  padding:.32rem .8rem;border:1px solid var(--gris-claro);background:var(--blanco);color:var(--gris);
+  transition:background .15s ease}
+.opcion:hover{background:var(--crema)}
+.opcion[aria-pressed="true"]{color:var(--blanco);border-color:transparent}
+.opcion[data-cat="bio"][aria-pressed="true"]{background:var(--terracota)}
+.opcion[data-cat="cul"][aria-pressed="true"]{background:var(--ambar-dark)}
+.opcion[data-cat="sis"][aria-pressed="true"]{background:var(--arena-dark)}
+.opcion[data-cat="est"][aria-pressed="true"]{background:var(--salvia-dark)}
+.factor__fb{display:none;margin-top:.7rem;padding:.65rem .85rem;border-radius:var(--radius-sm);font-size:.9rem}
+.factor__fb.visible{display:block}
+.factor__fb--ok{background:var(--salvia-soft);border-left:3px solid var(--salvia)}
+.factor__fb--no{background:var(--ambar-soft);border-left:3px solid var(--ambar)}
+
+/* --- Red construida ------------------------------------------------------ */
+.capas{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:.8rem}
+.capa{border-radius:var(--radius-sm);padding:.85rem 1rem;box-shadow:var(--shadow-soft);font-size:.88rem;min-height:6rem}
+.capa h4{margin:0 0 .4rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.capa ul{margin:0;padding-left:1.05rem;color:var(--gris)}
+.capa li{margin-bottom:.2rem}
+.capa--bio{background:var(--terracota-soft)} .capa--bio h4{color:var(--terracota-dark)}
+.capa--cul{background:var(--ambar-soft)}    .capa--cul h4{color:var(--ambar-deep)}
+.capa--sis{background:var(--arena-soft)}    .capa--sis h4{color:var(--arena-deep)}
+.capa--est{background:var(--salvia-soft)}   .capa--est h4{color:var(--salvia-dark)}
+.capa__vacia{color:var(--gris-claro);font-style:italic;font-size:.85rem}
+
+/* --- Contrafáctico ------------------------------------------------------- */
+.contrafactico{background:var(--blanco);border-radius:var(--radius);padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow-soft);margin-top:1rem}
+.btn-fila{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--acento);background:var(--blanco);
+  color:var(--acento-dark);border-radius:999px;padding:.42rem 1.05rem;transition:background .15s ease}
+.btn:hover{background:var(--acento-soft)}
+.btn--solido{background:var(--salvia-dark);color:var(--blanco);border-color:transparent}
+.btn--solido:hover{background:var(--salvia)}
+.resultado-cf{font-style:italic;color:var(--gris);margin-top:.6rem;min-height:3rem}
+
+/* --- Taller de preguntas ------------------------------------------------- */
+.tipos{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.tipo{background:var(--blanco);border-radius:var(--radius);padding:.95rem 1.1rem;
+  box-shadow:var(--shadow-soft);border-top:3px solid var(--salvia)}
+.tipo h3{color:var(--salvia-dark);margin-bottom:.3rem;font-size:.95rem}
+.tipo ul{margin:.4rem 0 0;padding-left:1.05rem;font-size:.86rem;color:var(--gris)}
+textarea{width:100%;min-height:5.5rem;font:inherit;padding:.6rem;border:1px solid var(--gris-claro);
+  border-radius:var(--radius-sm);resize:vertical;background:var(--blanco)}
+label.campo{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .3rem}
+
+.nota{background:var(--blanco);border-left:4px solid var(--arena);border-radius:var(--radius-sm);
+  padding:.9rem 1.1rem;box-shadow:var(--shadow-soft);font-size:.9rem;color:var(--gris);max-width:66ch}
+.nota strong{color:var(--charcoal)}
+.aviso-guardado{font-size:.82rem;color:var(--gris)}
+
+footer{background:var(--charcoal);color:var(--crema);padding:1.75rem 0;font-size:.85rem}
+footer a{color:var(--arena-soft)}
+footer p{margin:0 0 .4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{.opciones,.btn-fila,.equipo{display:none} body{background:var(--blanco)}}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="envoltura">
+    <p class="migas"><a href="index.html">← Sesión 1</a> · <a href="../../index.html">Todas las sesiones</a></p>
+    <p class="eyebrow">Unidad 1 · Sesión 1 · 6 de febrero de 2026</p>
+    <h1>Paquete del estudiante</h1>
+    <p class="vertebral">
+      ¿Qué modelo causal está implícito cuando decimos que alguien «necesita»
+      cuidados paliativos?
+    </p>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== EQUIPO ===================================================== -->
+  <section class="envoltura">
+    <div class="equipo">
+      <label for="equipo">Tu nombre o iniciales</label>
+      <input id="equipo" type="text" placeholder="p. ej. J. B." autocomplete="off">
+      <span class="aviso-guardado" id="guardado">Tu trabajo se guarda en este navegador mientras la pestaña siga abierta.</span>
+    </div>
+  </section>
+
+  <!-- ===== 1 · CONSTRUCTOR DE RED ===================================== -->
+  <section class="envoltura">
+    <h2>1 · Construye la red multicausal</h2>
+    <p class="intro">
+      María Luisa murió con dolor. Decir «porque tenía cáncer de cérvix» es cierto y es
+      insuficiente. Abajo están los factores que aparecieron en su historia: clasifica cada
+      uno en la capa que le corresponde. Al terminar verás la red completa.
+    </p>
+
+    <div class="marcador">
+      <strong id="progreso-txt">0 de 16 clasificados</strong>
+      <div class="barra"><span id="progreso-barra"></span></div>
+      <button class="btn" id="reiniciar" type="button">Reiniciar</button>
+    </div>
+
+    <div id="factores"></div>
+
+    <h3 style="margin-top:1.5rem">Tu red</h3>
+    <div class="capas">
+      <div class="capa capa--bio"><h4>Biológicos</h4><ul id="cap-bio"></ul><p class="capa__vacia" id="vac-bio">Aún vacía</p></div>
+      <div class="capa capa--cul"><h4>Comportamentales y culturales</h4><ul id="cap-cul"></ul><p class="capa__vacia" id="vac-cul">Aún vacía</p></div>
+      <div class="capa capa--sis"><h4>Del sistema de salud</h4><ul id="cap-sis"></ul><p class="capa__vacia" id="vac-sis">Aún vacía</p></div>
+      <div class="capa capa--est"><h4>Sociales y estructurales</h4><ul id="cap-est"></ul><p class="capa__vacia" id="vac-est">Aún vacía</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 2 · CONTRAFÁCTICO ========================================== -->
+  <section class="envoltura">
+    <h2>2 · ¿Qué habría hecho falta?</h2>
+    <p class="intro">
+      La pregunta que convierte un relato en epidemiología: si hubiéramos podido cambiar
+      <em>una sola</em> capa, ¿habría muerto igual? Pulsa una capa para retirarla.
+    </p>
+    <div class="contrafactico">
+      <div class="btn-fila">
+        <button class="btn" data-cf="bio" type="button">Retirar los biológicos</button>
+        <button class="btn" data-cf="cul" type="button">Retirar los culturales</button>
+        <button class="btn" data-cf="sis" type="button">Retirar los del sistema</button>
+        <button class="btn" data-cf="est" type="button">Retirar los estructurales</button>
+      </div>
+      <p class="resultado-cf" id="resultado-cf">Elige una capa para explorar el contrafáctico.</p>
+    </div>
+    <p class="nota" style="margin-top:1rem">
+      <strong>Lo que se descubre al jugar con esto:</strong> ninguna capa sola bastaba, pero
+      la del sistema de salud es la única que <em>estaba enteramente en nuestras manos</em>.
+      No podíamos evitar el tumor. Sí podíamos poner morfina en su municipio.
+    </p>
+  </section>
+
+  <!-- ===== 3 · TALLER DE PREGUNTAS ==================================== -->
+  <section class="envoltura">
+    <h2>3 · De la historia a la pregunta de investigación</h2>
+    <p class="intro">
+      Ahora conviértete en investigador. ¿Qué investigarías para que futuras María Luisas no
+      sufran innecesariamente? Las preguntas se agrupan en cuatro familias, y cada una exige
+      un diseño distinto.
+    </p>
+    <div class="tipos">
+      <article class="tipo">
+        <h3>Descriptivas · ¿cuánto, quién, dónde?</h3>
+        <ul>
+          <li>¿Cuántas mujeres rurales con cáncer ginecológico consultan tardíamente?</li>
+          <li>¿Qué porcentaje de municipios rurales tiene morfina disponible?</li>
+          <li>¿Cuál es la brecha urbano-rural en acceso a cuidados paliativos?</li>
+        </ul>
+      </article>
+      <article class="tipo">
+        <h3>Analíticas · ¿por qué, qué factores?</h3>
+        <ul>
+          <li>¿Qué factores culturales se asocian con el retraso en la consulta?</li>
+          <li>¿El nivel educativo se relaciona con el acceso a cuidados paliativos?</li>
+          <li>¿Las barreras geográficas predicen la muerte con dolor?</li>
+        </ul>
+      </article>
+      <article class="tipo">
+        <h3>Comprensivas · ¿cómo se vive, qué significa?</h3>
+        <ul>
+          <li>¿Cómo experimentan las mujeres rurales el proceso de enfermar?</li>
+          <li>¿Qué significados culturales tiene el dolor en comunidades rurales?</li>
+          <li>¿Cómo viven las cuidadoras el duelo anticipado?</li>
+        </ul>
+      </article>
+      <article class="tipo">
+        <h3>Evaluativas · ¿funciona, para quién?</h3>
+        <ul>
+          <li>¿Un programa de cuidados paliativos en APS reduce el sufrimiento?</li>
+          <li>¿La telemedicina mejora el acceso en zonas rurales?</li>
+          <li>¿Para quiénes funciona y para quiénes no?</li>
+        </ul>
+      </article>
+    </div>
+
+    <label class="campo" for="p1">Tu pregunta 1 — y de qué familia es</label>
+    <textarea id="p1" placeholder="Escribe tu pregunta y señala si es descriptiva, analítica, comprensiva o evaluativa…"></textarea>
+    <label class="campo" for="p2">Tu pregunta 2 — de una familia distinta</label>
+    <textarea id="p2" placeholder="Elige deliberadamente otra familia: obliga a mirar el mismo problema con otro método…"></textarea>
+  </section>
+
+  <!-- ===== 4 · TU MARÍA LUISA ========================================= -->
+  <section class="envoltura">
+    <h2>4 · Tu María Luisa</h2>
+    <p class="intro">
+      Este es el entregable de la sesión, y el caso que te acompañará todo el semestre.
+      Elige a una persona que hayas acompañado y que te haya marcado.
+    </p>
+    <p class="nota">
+      <strong>Anonimiza siempre.</strong> Cambia el nombre y cualquier dato que permita
+      identificarla. Escribe lo suficiente para que se entienda a la persona, no para que se
+      la reconozca. Nunca incluyas número de historia clínica, documento ni institución.
+    </p>
+
+    <label class="campo" for="e1">Preséntala como persona, no como caso</label>
+    <textarea id="e1" placeholder="Quién era antes de enfermar: oficio, aficiones, vínculos, lo que la hacía ella…"></textarea>
+
+    <label class="campo" for="e2">¿Qué pasó? La trayectoria</label>
+    <textarea id="e2" placeholder="Desde los primeros síntomas hasta el final: qué encontró y qué no encontró en el camino…"></textarea>
+
+    <label class="campo" for="e3">Su red multicausal en las cuatro capas</label>
+    <textarea id="e3" style="min-height:8rem" placeholder="Biológicos:&#10;Comportamentales y culturales:&#10;Del sistema de salud:&#10;Sociales y estructurales:"></textarea>
+
+    <label class="campo" for="e4">¿Qué habría hecho falta? ¿Qué era evitable?</label>
+    <textarea id="e4" placeholder="Nombra lo que estaba en manos del sistema y no ocurrió…"></textarea>
+
+    <div class="btn-fila">
+      <button class="btn btn--solido" id="descargar" type="button">Descargar mi trabajo</button>
+      <span class="aviso-guardado" id="estado-descarga"></span>
+    </div>
+    <p class="nota">
+      <strong>Entrega:</strong> 300-400 palabras, APA 7. La descarga genera un archivo de
+      texto con todo lo que escribiste aquí, para que lo pases a tu documento.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p><strong>Epidemiología del Cuidado Paliativo</strong> · 37542002 · Sesión 1</p>
+    <p>Maestría en Cuidados Paliativos · <a href="https://www.uan.edu.co">Universidad Antonio Nariño</a></p>
+    <p><a href="../../index.html">Volver al índice del curso</a></p>
+  </div>
+</footer>
+
+<script>
+/* ===========================================================================
+   Sesión 1 · paquete del estudiante
+   Sin telemetría: esta sesión no tuvo tablero en vivo. Todo queda en el
+   navegador (sessionStorage) y se exporta a un .txt.
+   =========================================================================== */
+const SKEY = 'uan_ses01_estado';
+
+/* --- Los 16 factores de la historia de María Luisa ---------------------- */
+const FACTORES = [
+  { t:'Cáncer de cérvix en estadio avanzado', c:'bio',
+    e:'Es la enfermedad de base. Explica que estuviera muriendo; no explica que muriera con dolor.' },
+  { t:'Invasión del plexo nervioso', c:'bio',
+    e:'Mecanismo biológico del dolor. Hace el dolor esperable, pero no lo hace inevitable: existía tratamiento.' },
+  { t:'Respuesta individual al dolor', c:'bio',
+    e:'Variabilidad biológica en el umbral y la percepción. Explica diferencias entre personas, no la ausencia de morfina.' },
+  { t:'Esperar tres meses antes de consultar', c:'cul',
+    e:'Conducta, no biología. Y no es un fallo personal: responde a lo que aprendió sobre cuándo su malestar merecía atención.' },
+  { t:'Pensar «no molestar al médico»', c:'cul',
+    e:'Creencia interiorizada sobre el propio derecho a ser atendida. Es cultural y tiene género.' },
+  { t:'Creer que «son achaques de la edad»', c:'cul',
+    e:'Normalización del síntoma. Retrasa la consulta y, con ella, el estadio al diagnóstico.' },
+  { t:'Cuidar a otros antes que a sí misma', c:'cul',
+    e:'Rol de género interiorizado a lo largo de una vida. Aparece como elección y es un patrón poblacional.' },
+  { t:'Sin detección temprana en su zona rural', c:'sis',
+    e:'La citología existe y es barata. Que no llegara a su municipio es una decisión de organización de servicios.' },
+  { t:'Diagnóstico tardío', c:'sis',
+    e:'Resultado del cruce entre la demora en consultar y la ausencia de tamizaje. El sistema aporta su mitad.' },
+  { t:'Ausencia de programa de cuidados paliativos', c:'sis',
+    e:'No había a quién remitirla. La falta de oferta es del sistema, no de la paciente.' },
+  { t:'Morfina no disponible en el municipio', c:'sis',
+    e:'El factor más directamente responsable de que muriera con dolor. Y el más fácil de corregir.' },
+  { t:'«No hay nada más que hacer», sin ofrecer paliación', c:'sis',
+    e:'Una práctica comunicativa concreta. Confunde el fin del tratamiento curativo con el fin del cuidado.' },
+  { t:'Ruralidad y distancia geográfica', c:'est',
+    e:'Cuatro horas hasta la capital departamental. Ninguna decisión clínica corrige una carretera.' },
+  { t:'Inequidad en la distribución de servicios', c:'est',
+    e:'Los servicios se concentran donde hay más capacidad de pago, no donde hay más necesidad.' },
+  { t:'Barreras regulatorias al acceso a opioides', c:'est',
+    e:'El control de opioides está diseñado para prevenir desvío, y su efecto colateral es dolor no tratado.' },
+  { t:'Naturalización del dolor femenino', c:'est',
+    e:'Está en la capa cultural y también en la estructural: organiza cómo el sistema atiende el dolor de las mujeres.' },
+];
+
+const NOMBRES = { bio:'Biológicos', cul:'Comportamentales y culturales',
+                  sis:'Del sistema de salud', est:'Sociales y estructurales' };
+
+const $ = id => document.getElementById(id);
+const estado = cargar();
+
+function cargar(){
+  try { return JSON.parse(sessionStorage.getItem(SKEY) || '{}'); } catch { return {}; }
+}
+function guardar(){
+  try { sessionStorage.setItem(SKEY, JSON.stringify(estado)); } catch {}
+}
+
+/* --- Pintado de los factores -------------------------------------------- */
+const cont = $('factores');
+estado.resp = estado.resp || {};
+
+FACTORES.forEach((f, i) => {
+  const div = document.createElement('div');
+  div.className = 'factor';
+  div.id = 'f' + i;
+  div.innerHTML =
+    '<p class="factor__texto">' + (i+1) + ' · ' + f.t + '</p>' +
+    '<div class="opciones">' +
+      Object.entries(NOMBRES).map(([k, n]) =>
+        '<button class="opcion" type="button" data-cat="' + k + '" data-i="' + i + '" aria-pressed="false">' + n + '</button>'
+      ).join('') +
+    '</div>' +
+    '<div class="factor__fb" id="fb' + i + '"></div>';
+  cont.appendChild(div);
+});
+
+cont.addEventListener('click', e => {
+  const b = e.target.closest('.opcion');
+  if (!b) return;
+  const i = Number(b.dataset.i), cat = b.dataset.cat, f = FACTORES[i];
+  const div = $('f' + i), fb = $('fb' + i);
+
+  div.querySelectorAll('.opcion').forEach(o => o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+
+  const ok = cat === f.c;
+  estado.resp[i] = cat;
+  guardar();
+
+  fb.className = 'factor__fb visible ' + (ok ? 'factor__fb--ok' : 'factor__fb--no');
+  fb.innerHTML = ok
+    ? '<strong>Sí.</strong> ' + f.e
+    : '<strong>Mira otra vez.</strong> Lo situaste en «' + NOMBRES[cat] + '», pero encaja mejor en «' +
+      NOMBRES[f.c] + '». ' + f.e;
+  div.classList.toggle('factor--ok', ok);
+
+  pintarRed();
+});
+
+/* --- La red que se va construyendo -------------------------------------- */
+function pintarRed(){
+  const porCapa = { bio:[], cul:[], sis:[], est:[] };
+  // Solo entran en la red los factores bien clasificados: la red es la correcta,
+  // no la que el estudiante creyó. Así el error enseña sin quedar consolidado.
+  FACTORES.forEach((f, i) => { if (estado.resp[i] === f.c) porCapa[f.c].push(f.t); });
+
+  Object.keys(porCapa).forEach(k => {
+    const ul = $('cap-' + k), vacia = $('vac-' + k);
+    ul.innerHTML = porCapa[k].map(t => '<li>' + t + '</li>').join('');
+    vacia.style.display = porCapa[k].length ? 'none' : '';
+  });
+
+  const n = Object.keys(estado.resp).filter(i => estado.resp[i] === FACTORES[i].c).length;
+  $('progreso-txt').textContent = n + ' de ' + FACTORES.length + ' clasificados';
+  $('progreso-barra').style.width = (n / FACTORES.length * 100) + '%';
+}
+
+/* --- Contrafáctico ------------------------------------------------------- */
+const CF = {
+  bio: 'Sin el tumor no habría habido enfermedad terminal. Pero esa es justamente la capa ' +
+       'que no podíamos cambiar: no elegimos quién enferma de cáncer. Un contrafáctico que ' +
+       'exige suprimir la enfermedad no orienta ninguna política.',
+  cul: 'Si hubiera consultado a tiempo, quizá el estadio habría sido menor. Pero seguiría ' +
+       'sin haber morfina en su municipio: habría llegado antes al mismo vacío. Y culpar a ' +
+       'la demora traslada la responsabilidad a quien menos poder tenía.',
+  sis: 'Aquí cambia todo. Con tamizaje, con un equipo de cuidados paliativos y con morfina ' +
+       'disponible, María Luisa habría muerto igualmente de cáncer, pero no con dolor. Es la ' +
+       'única capa que estaba enteramente en manos del sistema de salud.',
+  est: 'Sin la distancia, sin la inequidad territorial y sin las barreras a los opioides, la ' +
+       'capa del sistema se corrige sola. Es la más determinante y la más lenta de cambiar: ' +
+       'no se resuelve en una consulta ni en un semestre.',
+};
+document.querySelectorAll('[data-cf]').forEach(b => {
+  b.addEventListener('click', () => {
+    $('resultado-cf').textContent = CF[b.dataset.cf];
+  });
+});
+
+/* --- Reiniciar ----------------------------------------------------------- */
+$('reiniciar').addEventListener('click', () => {
+  estado.resp = {};
+  guardar();
+  document.querySelectorAll('.factor').forEach(d => d.classList.remove('factor--ok'));
+  document.querySelectorAll('.opcion').forEach(o => o.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('.factor__fb').forEach(f => { f.className = 'factor__fb'; f.innerHTML = ''; });
+  pintarRed();
+});
+
+/* --- Campos de texto y nombre ------------------------------------------- */
+const CAMPOS = ['equipo','p1','p2','e1','e2','e3','e4'];
+CAMPOS.forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  if (estado[id]) el.value = estado[id];
+  el.addEventListener('input', () => { estado[id] = el.value; guardar(); });
+});
+
+/* --- Descarga ------------------------------------------------------------ */
+$('descargar').addEventListener('click', () => {
+  const linea = '─'.repeat(64);
+  const red = Object.keys(NOMBRES).map(k => {
+    const items = FACTORES.filter((f,i) => estado.resp[i] === f.c && f.c === k).map(f => '  · ' + f.t);
+    return NOMBRES[k] + '\n' + (items.length ? items.join('\n') : '  (sin factores clasificados)');
+  }).join('\n\n');
+
+  const txt = [
+    'EPIDEMIOLOGÍA DEL CUIDADO PALIATIVO · 37542002',
+    'Sesión 1 · Modelos epidemiológicos y componentes causales',
+    'Universidad Antonio Nariño · 6 de febrero de 2026',
+    linea,
+    'Estudiante: ' + (estado.equipo || '(sin nombre)'),
+    linea,
+    '',
+    '1 · RED MULTICAUSAL DE MARÍA LUISA',
+    '',
+    red,
+    '',
+    linea,
+    '2 · PREGUNTAS DE INVESTIGACIÓN',
+    '',
+    'Pregunta 1: ' + (estado.p1 || '(sin respuesta)'),
+    '',
+    'Pregunta 2: ' + (estado.p2 || '(sin respuesta)'),
+    '',
+    linea,
+    '3 · TU MARÍA LUISA',
+    '',
+    'Quién era: '        + (estado.e1 || '(sin respuesta)'),
+    '',
+    'Trayectoria: '      + (estado.e2 || '(sin respuesta)'),
+    '',
+    'Red multicausal: '  + (estado.e3 || '(sin respuesta)'),
+    '',
+    'Qué era evitable: ' + (estado.e4 || '(sin respuesta)'),
+    '',
+  ].join('\n');
+
+  const blob = new Blob([txt], { type:'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sesion1-' + (estado.equipo || 'trabajo').replace(/[^\w.-]+/g,'-').toLowerCase() + '.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  $('estado-descarga').textContent = 'Descargado. Revísalo antes de entregarlo.';
+});
+
+/* --- Restaurar la sesión anterior --------------------------------------- */
+Object.entries(estado.resp || {}).forEach(([i, cat]) => {
+  const div = $('f' + i); if (!div) return;
+  const b = div.querySelector('.opcion[data-cat="' + cat + '"]');
+  if (b) b.setAttribute('aria-pressed','true');
+  if (cat === FACTORES[i].c) div.classList.add('factor--ok');
+});
+pintarRed();
+</script>
+</body>
+</html>
