@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación 2 — Tu reporte de caso · Sesión 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracota:#B5532A;
+  --terracota-dark:#8A3F1F;
+  --terracota-light:#D4785A;
+  --arena:#F0E6D2;
+  --arena-light:#F9F5EC;
+  --arena-ultra:#FCFAF4;
+  --salvia:#7B9A7E;
+  --salvia-dark:#4F6B52;
+  --salvia-light:#A8C0AA;
+  --ambar:#D4922B;
+  --ambar-light:#FBE8C4;
+  --rojo-alerta:#A03E2B;
+  --verde-ok:#5A8A5F;
+  --gris-texto:#2C2A26;
+  --gris-medio:#6B6862;
+  --gris-claro:#CCCCCC;
+  --blanco:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Source Sans 3',-apple-system,sans-serif;
+  background:var(--arena-light);
+  color:var(--gris-texto);
+  font-size:16px;line-height:1.6;
+  min-height:100vh;
+  padding:24px 12px 60px;
+}
+.container{max-width:960px;margin:0 auto}
+
+/* Header */
+.station-header{
+  background:linear-gradient(135deg,var(--salvia-dark) 0%,var(--salvia) 100%);
+  color:var(--blanco);
+  padding:28px 36px;border-radius:12px 12px 0 0;
+  position:relative;overflow:hidden;
+}
+.station-header::after{
+  content:"E2";position:absolute;right:36px;top:50%;
+  transform:translateY(-50%);font-family:'Crimson Pro',serif;
+  font-size:120px;font-weight:700;opacity:0.12;line-height:1;
+}
+.station-header .kicker{
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  opacity:.9;margin-bottom:8px;font-weight:600;
+}
+.station-header h1{
+  font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;
+  line-height:1.15;margin-bottom:10px;
+}
+.station-header .meta{
+  font-size:14px;opacity:.95;display:flex;gap:24px;flex-wrap:wrap;
+  margin-top:14px;
+}
+
+/* Progress */
+.progress-wrapper{
+  background:var(--arena);padding:14px 36px;
+  border-bottom:1px solid rgba(0,0,0,.05);
+}
+.progress-track{
+  height:8px;background:var(--arena-ultra);border-radius:4px;
+  overflow:hidden;position:relative;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--salvia),var(--terracota));
+  width:0%;transition:width .4s ease;border-radius:4px;
+}
+.progress-label{
+  display:flex;justify-content:space-between;font-size:12px;
+  color:var(--gris-medio);margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Steps */
+.steps{background:var(--blanco);padding:32px 40px 40px;border-radius:0 0 12px 12px}
+.step{
+  padding-bottom:32px;margin-bottom:32px;
+  border-bottom:1px dashed var(--arena);
+}
+.step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.step.locked{opacity:.35;pointer-events:none;filter:grayscale(.4)}
+.step-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--salvia-dark);color:var(--blanco);
+  font-family:'Crimson Pro',serif;font-weight:700;font-size:18px;
+  margin-right:14px;vertical-align:middle;
+}
+.step-title{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;
+  color:var(--terracota-dark);display:inline-block;vertical-align:middle;
+  line-height:1.2;
+}
+.step-intro{
+  color:var(--gris-medio);font-size:15px;margin:10px 0 18px;
+  padding-left:48px;
+}
+
+/* Callouts */
+.callout{
+  padding:16px 22px;border-radius:8px;margin:14px 0;
+  border-left:4px solid var(--salvia);
+  background:var(--arena-ultra);
+}
+.callout.political{
+  border-left-color:var(--terracota);
+  background:rgba(181,83,42,.06);
+}
+.callout.amber{
+  border-left-color:var(--ambar);
+  background:var(--ambar-light);
+}
+.callout h4{
+  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.callout.political h4{color:var(--terracota)}
+.callout.amber h4{color:var(--terracota-dark)}
+.callout p{font-size:14px;margin-bottom:6px}
+.callout p:last-child{margin-bottom:0}
+
+/* CARE checklist counter */
+.care-counter{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:18px 0;
+}
+.counter-tile{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:10px;padding:14px;text-align:center;
+  transition:border-color .3s;
+}
+.counter-tile.filled{border-color:var(--verde-ok)}
+.counter-tile.nd{border-color:var(--ambar)}
+.counter-tile.empty{border-color:var(--gris-claro)}
+.counter-tile .num{
+  font-family:'Crimson Pro',serif;font-size:38px;font-weight:700;
+  line-height:1;color:var(--gris-texto);
+}
+.counter-tile.filled .num{color:var(--verde-ok)}
+.counter-tile.nd .num{color:var(--ambar)}
+.counter-tile.empty .num{color:var(--gris-claro)}
+.counter-tile .label{
+  font-size:11px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--gris-medio);margin-top:6px;font-weight:600;
+}
+
+/* CARE domain cards */
+.care-domain{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:10px;padding:16px 20px;margin-bottom:12px;
+  transition:border-color .2s,background .2s;
+}
+.care-domain.filled{border-color:var(--salvia-light);background:rgba(168,192,170,.06)}
+.care-domain.nd{border-color:var(--ambar);background:var(--ambar-light)}
+.care-domain.highlight{
+  border-color:var(--terracota);
+  background:rgba(181,83,42,.05);
+  box-shadow:0 0 0 1px var(--terracota-light);
+}
+.care-domain .domain-header{
+  display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;
+}
+.care-domain .domain-num{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  background:var(--salvia-dark);color:var(--blanco);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;
+}
+.care-domain.highlight .domain-num{background:var(--terracota)}
+.care-domain .domain-title-block{flex:1}
+.care-domain .domain-title{
+  font-family:'Crimson Pro',serif;font-size:17px;font-weight:600;
+  color:var(--terracota-dark);line-height:1.3;
+}
+.care-domain.highlight .domain-title{color:var(--terracota)}
+.care-domain .domain-hint{
+  font-size:12.5px;color:var(--gris-medio);margin-top:2px;font-style:italic;
+}
+.care-domain .political-flag{
+  display:inline-block;background:var(--terracota);color:var(--blanco);
+  padding:2px 10px;border-radius:12px;font-size:10px;
+  text-transform:uppercase;letter-spacing:1px;font-weight:600;
+  margin-top:4px;
+}
+.care-domain textarea{
+  width:100%;min-height:68px;padding:10px 12px;
+  border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  resize:vertical;background:var(--blanco);
+  color:var(--gris-texto);margin-top:4px;
+}
+.care-domain textarea:focus{outline:none;border-color:var(--salvia)}
+.care-domain textarea.has-content{border-color:var(--salvia-light)}
+.care-domain .domain-actions{
+  display:flex;gap:10px;margin-top:10px;align-items:center;
+  font-size:13px;
+}
+.nd-button{
+  background:var(--arena-ultra);border:1.5px solid var(--ambar);
+  padding:6px 14px;border-radius:16px;cursor:pointer;
+  font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;
+  color:var(--terracota-dark);transition:all .15s;
+}
+.nd-button:hover{background:var(--ambar);color:var(--blanco)}
+.nd-button.active{background:var(--ambar);color:var(--blanco)}
+.nd-reason{
+  display:none;width:100%;margin-top:8px;
+  padding:8px 12px;font-size:13px;
+  border:1.5px dashed var(--ambar);background:rgba(212,146,43,.05);
+  border-radius:6px;color:var(--gris-texto);
+  font-family:'Source Sans 3',sans-serif;
+}
+.care-domain.nd .nd-reason{display:block}
+
+/* Example paper analysis */
+.example-paper{
+  background:var(--arena-ultra);border:1.5px solid var(--arena);
+  border-radius:10px;padding:20px 24px;margin:16px 0;
+}
+.example-paper h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:16px;margin-bottom:10px;
+}
+.example-paper .abstract{
+  background:var(--blanco);padding:16px 18px;border-radius:6px;
+  font-size:13.5px;line-height:1.6;color:var(--gris-texto);
+  border-left:3px solid var(--salvia);margin-bottom:14px;
+  font-family:'Crimson Pro',serif;
+}
+.example-paper .citation{
+  font-size:11px;color:var(--gris-medio);font-style:italic;
+  text-align:right;margin-top:8px;
+}
+.checker-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:10px;margin-top:14px;
+}
+.checker-item{
+  background:var(--blanco);border:1.5px solid var(--arena);
+  border-radius:6px;padding:10px 14px;font-size:13px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;cursor:pointer;transition:border-color .2s;
+}
+.checker-item:hover{border-color:var(--salvia)}
+.checker-item.present{
+  border-color:var(--verde-ok);
+  background:rgba(90,138,95,.06);
+}
+.checker-item.absent{
+  border-color:var(--rojo-alerta);
+  background:rgba(160,62,43,.06);
+}
+.checker-item .mark{
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+  background:var(--arena);color:var(--gris-medio);
+}
+.checker-item.present .mark{background:var(--verde-ok);color:var(--blanco)}
+.checker-item.absent .mark{background:var(--rojo-alerta);color:var(--blanco)}
+
+/* Gap visualization */
+.gap-map{
+  background:var(--blanco);border-radius:10px;padding:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);margin:16px 0;
+  display:none;
+}
+.gap-map.show{display:block}
+.gap-map h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:18px;margin-bottom:14px;text-align:center;
+}
+.gap-map-legend{
+  display:flex;gap:14px;justify-content:center;
+  font-size:12px;margin-bottom:16px;
+}
+.gap-map-legend .item{display:flex;align-items:center;gap:6px}
+.gap-map-legend .swatch{
+  width:14px;height:14px;border-radius:3px;
+}
+.gap-grid{
+  display:grid;grid-template-columns:repeat(13,1fr);
+  gap:4px;margin:14px 0;
+}
+.gap-cell{
+  aspect-ratio:1;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  transition:transform .15s;cursor:help;
+}
+.gap-cell.filled{background:var(--verde-ok);color:var(--blanco)}
+.gap-cell.nd{background:var(--ambar);color:var(--blanco)}
+.gap-cell.empty{background:var(--gris-claro);color:var(--gris-medio)}
+.gap-cell:hover{transform:scale(1.15);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+.gap-interpretation{
+  background:var(--arena-ultra);border-left:4px solid var(--terracota);
+  padding:14px 18px;border-radius:6px;font-size:13.5px;margin-top:14px;
+}
+.gap-interpretation strong{color:var(--terracota-dark)}
+
+/* Bitácora */
+.bitacora{
+  background:var(--arena-ultra);border:2px dashed var(--terracota-light);
+  border-radius:10px;padding:20px 24px;margin:14px 0;
+}
+.bitacora h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.bitacora p{font-size:13.5px;color:var(--gris-medio);margin-bottom:10px}
+.bitacora textarea{
+  width:100%;min-height:90px;padding:12px 14px;
+  border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  resize:vertical;background:var(--blanco);
+  color:var(--gris-texto);
+}
+.bitacora textarea:focus{outline:none;border-color:var(--terracota)}
+
+/* Rubric */
+.rubric{
+  background:var(--blanco);border-radius:10px;padding:22px 26px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);margin:18px 0;
+}
+.rubric h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:20px;margin-bottom:14px;
+}
+.rubric table{width:100%;border-collapse:collapse;font-size:13px}
+.rubric th{
+  background:var(--salvia-dark);color:var(--blanco);
+  padding:10px 12px;text-align:left;font-weight:600;font-size:12px;
+}
+.rubric td{
+  padding:9px 12px;border-bottom:1px solid var(--arena);
+  vertical-align:top;
+}
+.rubric tr:last-child td{border-bottom:none}
+.rubric tr:nth-child(even) td{background:var(--arena-ultra)}
+.rubric .criterion{font-weight:600;color:var(--salvia-dark)}
+
+/* Action button */
+.action-btn{
+  background:var(--salvia-dark);color:var(--blanco);
+  border:none;padding:12px 28px;border-radius:24px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-weight:600;letter-spacing:.5px;cursor:pointer;
+  transition:background .2s;margin-top:10px;
+}
+.action-btn:hover{background:var(--salvia)}
+.action-btn:disabled{background:var(--gris-claro);cursor:not-allowed}
+.action-btn.ghost{
+  background:transparent;color:var(--terracota);
+  border:1.5px solid var(--terracota);
+}
+.action-btn.ghost:hover{background:var(--arena);color:var(--terracota-dark)}
+.action-btn.primary{background:var(--terracota)}
+.action-btn.primary:hover{background:var(--terracota-dark)}
+
+.final-actions{
+  display:flex;justify-content:center;gap:14px;margin-top:32px;
+  padding-top:24px;border-top:2px dashed var(--arena);flex-wrap:wrap;
+}
+
+@media print{
+  body{background:var(--blanco)}
+  .step.locked{opacity:1;pointer-events:auto;filter:none}
+  .gap-map{display:block}
+  .action-btn,.final-actions,.nd-button{display:none}
+  .station-header::after{display:none}
+  .care-domain textarea{border:1px solid var(--gris-claro)}
+}
+
+@media (max-width:700px){
+  .station-header{padding:20px 24px}
+  .station-header h1{font-size:26px}
+  .steps{padding:20px}
+  .care-counter{grid-template-columns:repeat(3,1fr);gap:8px}
+  .counter-tile .num{font-size:30px}
+  .gap-grid{grid-template-columns:repeat(7,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="station-header">
+    <div class="kicker">Sesión 6 · 24 abril 2026 · Bloque C</div>
+    <h1>Estación 2<br>Tu reporte de caso</h1>
+    <div class="meta">
+      <span>⏱ 15 minutos</span>
+      <span>📋 Checklist CARE · 13 dominios</span>
+      <span>✍️ Aplicación a "Tu María Luisa"</span>
+    </div>
+  </header>
+
+  <div class="progress-wrapper">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label">
+      <span>Progreso de la estación</span>
+      <span id="progressText">0 / 5 pasos</span>
+    </div>
+  </div>
+
+  <main class="steps">
+
+    <!-- PASO 1: Objetivo -->
+    <section class="step" id="step-1" data-step="1">
+      <h2><span class="step-number">1</span><span class="step-title">¿Qué harán aquí?</span></h2>
+      <p class="step-intro">Esta estación les pide pasar de la narrativa de "Tu María Luisa" a la estructura epidemiológica del reporte de caso.</p>
+
+      <div class="callout">
+        <h4>Pregunta vertebral</h4>
+        <p>¿Qué hace visible y qué invisibiliza el formato CARE cuando lo aplicamos a una paciente real de nuestro territorio?</p>
+      </div>
+
+      <div class="callout political">
+        <h4>Regla de honestidad epistémica</h4>
+        <p>Si un dominio CARE no tiene información disponible — porque nadie se lo preguntó a la paciente, porque no hay registro, porque la persona no pudo narrar su experiencia — márquenlo <strong>ND (No Disponible)</strong>. El vacío es dato. <em>No inventen.</em></p>
+      </div>
+
+      <div class="callout amber">
+        <h4>Advertencia: dominio 11 — Perspectiva de la paciente</h4>
+        <p>Este dominio suele activar emociones fuertes si están reportando un caso reciente propio. Pueden elegir no leerlo en voz alta durante la estación. Completarlo por escrito es suficiente.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(2)">Ir al checklist CARE →</button>
+    </section>
+
+    <!-- PASO 2: CARE checklist -->
+    <section class="step locked" id="step-2" data-step="2">
+      <h2><span class="step-number">2</span><span class="step-title">Mi reporte en 13 dominios</span></h2>
+      <p class="step-intro">Completen cada dominio con los datos reales de "Tu María Luisa". Si no hay información, marquen ND y anoten por qué falta.</p>
+
+      <div class="care-counter" id="careCounter">
+        <div class="counter-tile empty" id="tile-empty"><div class="num" id="count-empty">13</div><div class="label">Sin completar</div></div>
+        <div class="counter-tile filled" id="tile-filled"><div class="num" id="count-filled">0</div><div class="label">Con datos</div></div>
+        <div class="counter-tile nd" id="tile-nd"><div class="num" id="count-nd">0</div><div class="label">ND — vacío dato</div></div>
+      </div>
+
+      <div id="careDomains"></div>
+
+      <button class="action-btn" onclick="unlockStep(3)" style="margin-top:18px">Analizar un reporte publicado →</button>
+    </section>
+
+    <!-- PASO 3: Example paper analysis -->
+    <section class="step locked" id="step-3" data-step="3">
+      <h2><span class="step-number">3</span><span class="step-title">Leer un reporte publicado con ojo crítico</span></h2>
+      <p class="step-intro">Marquen cuáles de los 13 dominios CARE están presentes en este resumen y cuáles están ausentes.</p>
+
+      <div class="example-paper">
+        <h4>Resumen del reporte de caso (construcción pedagógica)</h4>
+        <div class="abstract">
+          Se presenta el caso de una mujer de 62 años, con diagnóstico de cáncer de páncreas estadio IV, atendida en un hospital de tercer nivel en Bogotá. La paciente ingresó por dolor abdominal severo y deterioro nutricional. Se inició rotación opioide de morfina a hidromorfona con mejoría parcial del dolor. Posteriormente se añadió ketamina subcutánea con buena respuesta analgésica. La paciente falleció en la unidad de cuidados paliativos 18 días después del ingreso. El caso ilustra la utilidad de la ketamina como adyuvante en dolor oncológico refractario. Los autores concluyen que esta intervención podría considerarse en casos similares.
+          <div class="citation">Construcción pedagógica — no es un paper real publicado. Adaptado para fines didácticos.</div>
+        </div>
+
+        <p style="font-size:13.5px;margin-bottom:6px"><strong>¿Qué dominios CARE están presentes o ausentes?</strong> Hagan clic para alternar: Presente / Ausente / Sin revisar.</p>
+        <div class="checker-grid" id="checkerGrid"></div>
+      </div>
+
+      <div class="callout political">
+        <h4>Preguntas para discutir en grupo</h4>
+        <p>¿Qué dominios aparecen sistemáticamente en reportes "exitosos" publicados? ¿Cuáles casi nunca aparecen? ¿El dominio 11 (perspectiva de la paciente) está presente? ¿Qué dice eso sobre qué cuenta como "caso reportable" en la literatura clínica?</p>
+      </div>
+
+      <button class="action-btn" onclick="showGapMap();unlockStep(4)">Ver el mapa de mis vacíos →</button>
+    </section>
+
+    <!-- PASO 4: Gap visualization and reflection -->
+    <section class="step locked" id="step-4" data-step="4">
+      <h2><span class="step-number">4</span><span class="step-title">El mapa de tus vacíos</span></h2>
+      <p class="step-intro">Esta visualización muestra qué dominios CARE pudieron completar con datos, cuáles quedaron como ND, y cuáles todavía sin revisar.</p>
+
+      <div class="gap-map show" id="gapMap">
+        <h4>Tu reporte — mapa visual</h4>
+        <div class="gap-map-legend">
+          <div class="item"><div class="swatch" style="background:var(--verde-ok)"></div>Con datos</div>
+          <div class="item"><div class="swatch" style="background:var(--ambar)"></div>ND (no disponible)</div>
+          <div class="item"><div class="swatch" style="background:var(--gris-claro)"></div>Sin completar</div>
+        </div>
+        <div class="gap-grid" id="gapGrid"></div>
+        <div class="gap-interpretation" id="gapInterpretation">
+          Completen el checklist del Paso 2 para ver aquí la interpretación de sus vacíos.
+        </div>
+      </div>
+
+      <div class="bitacora">
+        <h4>Reflexión de bitácora</h4>
+        <p>El patrón de ND que ven arriba <strong>no es fracaso</strong> de ustedes como investigadoras — es el síntoma del sistema que atendió (o dejó de atender) a esa persona.</p>
+        <p style="font-size:13.5px"><strong>¿Qué dice el patrón de vacíos sobre el sistema que atendió a 'Tu María Luisa'?</strong></p>
+        <textarea id="bitacora-gaps" placeholder="Los dominios vacíos en mi reporte muestran que..."></textarea>
+      </div>
+
+      <div class="bitacora">
+        <h4>Dominio más incómodo</h4>
+        <p style="font-size:13.5px"><strong>¿Qué dominio CARE resultó más incómodo de completar y por qué?</strong></p>
+        <textarea id="bitacora-incomodo" placeholder="El dominio que me resultó más difícil completar fue... porque..."></textarea>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(5)">Ver la rúbrica →</button>
+    </section>
+
+    <!-- PASO 5: Rubric -->
+    <section class="step locked" id="step-5" data-step="5">
+      <h2><span class="step-number">5</span><span class="step-title">Con qué seremos evaluadas</span></h2>
+      <p class="step-intro">Esta estación vale 2 puntos de los 10 del taller.</p>
+
+      <div class="rubric">
+        <h4>Rúbrica Estación 2 (2 puntos)</h4>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">Criterio</th>
+              <th style="width:24%">Logrado (0.5)</th>
+              <th style="width:24%">En desarrollo (0.3)</th>
+              <th style="width:24%">No logrado (0.1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="criterion">Completitud honesta del checklist</td>
+              <td>Completa dominios con datos reales + marca ND los ausentes</td>
+              <td>Completa parcialmente sin marcar ND</td>
+              <td>Inventa datos o deja todo en blanco</td>
+            </tr>
+            <tr>
+              <td class="criterion">Análisis crítico del extracto ejemplar</td>
+              <td>Identifica al menos 2 dominios presentes y 2 ausentes con precisión</td>
+              <td>Identifica menos de 4 dominios con precisión</td>
+              <td>No identifica dominios</td>
+            </tr>
+            <tr>
+              <td class="criterion">Reflexión sobre vacíos estructurales</td>
+              <td>Articula que los ND dicen algo sobre el sistema, no sobre la paciente</td>
+              <td>Nombra el vacío pero no lo interpreta</td>
+              <td>Interpreta los vacíos como culpa de la paciente/familia</td>
+            </tr>
+            <tr>
+              <td class="criterion">Bitácora</td>
+              <td>Articula el dominio más incómodo con precisión situada</td>
+              <td>Nombra el dominio sin articular por qué</td>
+              <td>Sin entrada o entrada genérica</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout amber">
+        <h4>Principio rector</h4>
+        <p><strong>La honestidad de los vacíos vale más que la completitud fingida.</strong> Un reporte con 7 dominios completos y 6 ND articulados vale más que uno con 13 dominios con datos inventados.</p>
+      </div>
+
+      <div class="final-actions">
+        <button class="action-btn ghost" onclick="window.print()">🖨 Imprimir mi bitácora</button>
+        <button class="action-btn primary" onclick="alert('¡Listas para la siguiente estación! Rota el grupo al siguiente color.')">He terminado la estación ✓</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:var(--gris-medio);font-size:12px;font-style:italic">
+    Epidemiología del Cuidado Paliativo · UAN · Maestría en Cuidados Paliativos · Sesión 6 — 24 abril 2026
+  </footer>
+</div>
+
+<script>
+// =================================================
+// 13 CARE DOMAINS
+// =================================================
+const careDomains = [
+  {id:1,title:"Información identificatoria",hint:"Edad, sexo, región, afiliación al sistema, contexto territorial",placeholder:"Mujer de XX años, región de..."},
+  {id:2,title:"Información clínica principal",hint:"Diagnóstico principal, estadio, fecha aproximada del diagnóstico",placeholder:"Cáncer cervicouterino estadio..."},
+  {id:3,title:"Historia clínica relevante",hint:"Comorbilidades, antecedentes familiares, factores predisponentes",placeholder:"Antecedentes de..."},
+  {id:4,title:"Hallazgos físicos/clínicos",hint:"Examen físico, escalas de síntomas, hallazgos relevantes al ingreso",placeholder:"Al examen físico presentó..."},
+  {id:5,title:"Evaluación diagnóstica",hint:"Estudios, imágenes, laboratorios que confirmaron el diagnóstico",placeholder:"Los estudios diagnósticos incluyeron..."},
+  {id:6,title:"Diagnóstico (incluye diagnóstico diferencial)",hint:"Diagnóstico final, diagnósticos alternativos considerados",placeholder:"Se estableció diagnóstico de..."},
+  {id:7,title:"Intervenciones terapéuticas",hint:"Medicamentos, dosis, vías, no farmacológicas, cuidados paliativos",placeholder:"Se inició morfina... Se ofreció acompañamiento..."},
+  {id:8,title:"Seguimiento y desenlaces",hint:"Evolución, respuesta a intervenciones, desenlace final",placeholder:"En el seguimiento..."},
+  {id:9,title:"Tiempos y cronología",hint:"Línea temporal del caso — diagnóstico → intervenciones → desenlace",placeholder:"Mes 0: diagnóstico. Mes 3: ..."},
+  {id:10,title:"Discusión y literatura",hint:"Comparación con casos similares publicados, lecciones aprendidas",placeholder:"Comparado con la literatura..."},
+  {id:11,title:"Perspectiva de la paciente",hint:"Cómo narró ella misma su experiencia, sus prioridades, sus temores",placeholder:"La paciente expresó...",highlight:true,political:true},
+  {id:12,title:"Consentimiento informado",hint:"Consentimiento para publicación, aprobación ética",placeholder:"Se obtuvo consentimiento de... (o: No fue posible obtenerlo porque...)"},
+  {id:13,title:"Información adicional relevante",hint:"Conflictos de interés, fuentes de financiación, notas contextuales",placeholder:"No hubo conflictos... / Contexto adicional..."}
+];
+
+// Render domain cards
+const domainsContainer = document.getElementById('careDomains');
+careDomains.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'care-domain' + (d.highlight ? ' highlight' : '');
+  card.id = 'domain-'+d.id;
+  card.innerHTML = `
+    <div class="domain-header">
+      <div class="domain-num">${d.id}</div>
+      <div class="domain-title-block">
+        <div class="domain-title">${d.title}</div>
+        <div class="domain-hint">${d.hint}</div>
+        ${d.political ? '<span class="political-flag">⚠ Dominio con carga emocional</span>' : ''}
+      </div>
+    </div>
+    <textarea id="textarea-${d.id}" placeholder="${d.placeholder}" oninput="onDomainInput(${d.id})"></textarea>
+    <div class="domain-actions">
+      <button class="nd-button" id="nd-btn-${d.id}" onclick="toggleND(${d.id})">ND — No disponible</button>
+      <span id="nd-indicator-${d.id}" style="font-size:12px;color:var(--gris-medio);display:none">— Marcado como ND</span>
+    </div>
+    <input type="text" class="nd-reason" id="nd-reason-${d.id}" placeholder="¿Por qué falta este dato? (ej: no hay registro, la paciente falleció antes, no había acceso al servicio...)">
+  `;
+  domainsContainer.appendChild(card);
+});
+
+// Render checker items for example paper
+const checkerGrid = document.getElementById('checkerGrid');
+careDomains.forEach(d => {
+  const item = document.createElement('div');
+  item.className = 'checker-item';
+  item.id = 'checker-'+d.id;
+  item.dataset.domainId = d.id;
+  item.innerHTML = `
+    <span style="font-size:12px">${d.id}. ${d.title}</span>
+    <span class="mark">?</span>
+  `;
+  item.addEventListener('click', () => toggleChecker(d.id));
+  checkerGrid.appendChild(item);
+});
+
+const checkerState = {};
+
+function toggleChecker(id){
+  const item = document.getElementById('checker-'+id);
+  const mark = item.querySelector('.mark');
+  const current = checkerState[id] || 'unchecked';
+  let next;
+  if(current === 'unchecked') next = 'present';
+  else if(current === 'present') next = 'absent';
+  else next = 'unchecked';
+  checkerState[id] = next;
+  item.classList.remove('present','absent');
+  if(next === 'present'){ item.classList.add('present'); mark.textContent = '✓'; }
+  else if(next === 'absent'){ item.classList.add('absent'); mark.textContent = '✗'; }
+  else { mark.textContent = '?'; }
+}
+
+// =================================================
+// DOMAIN STATE MANAGEMENT
+// =================================================
+const domainState = {}; // id -> 'empty' | 'filled' | 'nd'
+careDomains.forEach(d => { domainState[d.id] = 'empty'; });
+
+function onDomainInput(id){
+  const textarea = document.getElementById('textarea-'+id);
+  const card = document.getElementById('domain-'+id);
+  const ndBtn = document.getElementById('nd-btn-'+id);
+  const ndIndicator = document.getElementById('nd-indicator-'+id);
+
+  // If user types content, remove ND automatically
+  if(textarea.value.trim().length > 0){
+    domainState[id] = 'filled';
+    textarea.classList.add('has-content');
+    card.classList.remove('nd');
+    card.classList.add('filled');
+    ndBtn.classList.remove('active');
+    ndIndicator.style.display = 'none';
+  } else {
+    // Only mark empty if not explicitly ND
+    if(domainState[id] !== 'nd'){
+      domainState[id] = 'empty';
+      textarea.classList.remove('has-content');
+      card.classList.remove('filled');
+    }
+  }
+  updateCounters();
+}
+
+function toggleND(id){
+  const textarea = document.getElementById('textarea-'+id);
+  const card = document.getElementById('domain-'+id);
+  const ndBtn = document.getElementById('nd-btn-'+id);
+  const ndIndicator = document.getElementById('nd-indicator-'+id);
+
+  if(domainState[id] === 'nd'){
+    // Toggle OFF
+    domainState[id] = textarea.value.trim().length > 0 ? 'filled' : 'empty';
+    card.classList.remove('nd');
+    ndBtn.classList.remove('active');
+    ndIndicator.style.display = 'none';
+    if(domainState[id] === 'filled') card.classList.add('filled');
+  } else {
+    // Toggle ON - clear textarea, mark ND
+    domainState[id] = 'nd';
+    textarea.value = '';
+    textarea.classList.remove('has-content');
+    card.classList.remove('filled');
+    card.classList.add('nd');
+    ndBtn.classList.add('active');
+    ndIndicator.style.display = 'inline';
+  }
+  updateCounters();
+}
+
+function updateCounters(){
+  let filled = 0, nd = 0, empty = 0;
+  Object.values(domainState).forEach(s => {
+    if(s === 'filled') filled++;
+    else if(s === 'nd') nd++;
+    else empty++;
+  });
+  document.getElementById('count-filled').textContent = filled;
+  document.getElementById('count-nd').textContent = nd;
+  document.getElementById('count-empty').textContent = empty;
+}
+
+// =================================================
+// GAP MAP VISUALIZATION
+// =================================================
+function showGapMap(){
+  const grid = document.getElementById('gapGrid');
+  const interp = document.getElementById('gapInterpretation');
+  grid.innerHTML = '';
+  careDomains.forEach(d => {
+    const cell = document.createElement('div');
+    const state = domainState[d.id];
+    cell.className = 'gap-cell ' + state;
+    cell.textContent = d.id;
+    cell.title = `${d.id}. ${d.title} — ${state === 'filled' ? 'Con datos' : state === 'nd' ? 'ND' : 'Sin completar'}`;
+    grid.appendChild(cell);
+  });
+
+  const filled = Object.values(domainState).filter(s => s === 'filled').length;
+  const nd = Object.values(domainState).filter(s => s === 'nd').length;
+  const empty = Object.values(domainState).filter(s => s === 'empty').length;
+
+  // Detect pattern of gaps for the political domains
+  const political = [3,4,10,11,12].filter(id => domainState[id] === 'nd').length; // history, findings, literature, patient perspective, consent
+  const clinical = [2,5,6,7,8].filter(id => domainState[id] === 'nd').length; // core clinical
+
+  let msg = `Completaron <strong>${filled} dominios con datos</strong>, marcaron <strong>${nd} como ND</strong>, y dejaron <strong>${empty} sin revisar</strong>. `;
+
+  if(domainState[11] === 'nd'){
+    msg += 'El dominio 11 (perspectiva de la paciente) quedó como ND — esto es muy común, y es un dato epidemiológico clave: la voz de las personas vulnerabilizadas rara vez queda registrada. ';
+  }
+  if(nd >= 5){
+    msg += 'El alto número de vacíos no refleja fallas del reporte — refleja las fracturas del sistema que atendió a esta persona. ';
+  }
+  if(clinical >= 2 && political === 0){
+    msg += 'Los vacíos están concentrados en lo clínico, no en lo narrativo — ¿el caso no alcanzó un nivel de atención que generara registros formales?';
+  }
+  if(political >= 2 && clinical === 0){
+    msg += 'Los vacíos están concentrados en lo narrativo y contextual — lo clínico se documentó, pero la voz y el entorno quedaron fuera. Patrón muy común en registros hospitalarios.';
+  }
+
+  interp.innerHTML = msg;
+}
+
+// =================================================
+// STEP UNLOCKING
+// =================================================
+let currentStep = 1;
+const totalSteps = 5;
+
+function unlockStep(n){
+  const step = document.getElementById('step-'+n);
+  if(!step) return;
+  step.classList.remove('locked');
+  currentStep = Math.max(currentStep, n);
+  updateProgress();
+  step.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function updateProgress(){
+  const pct = (currentStep / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = currentStep + ' / ' + totalSteps + ' pasos';
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

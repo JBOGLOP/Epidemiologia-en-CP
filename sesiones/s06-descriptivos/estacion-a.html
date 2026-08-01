@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación 1 — Del caso a la cohorte · Sesión 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracota:#B5532A;
+  --terracota-dark:#8A3F1F;
+  --terracota-light:#D4785A;
+  --arena:#F0E6D2;
+  --arena-light:#F9F5EC;
+  --arena-ultra:#FCFAF4;
+  --salvia:#7B9A7E;
+  --salvia-dark:#4F6B52;
+  --salvia-light:#A8C0AA;
+  --ambar:#D4922B;
+  --ambar-light:#FBE8C4;
+  --rojo-alerta:#A03E2B;
+  --verde-ok:#5A8A5F;
+  --gris-texto:#2C2A26;
+  --gris-medio:#6B6862;
+  --gris-claro:#CCCCCC;
+  --blanco:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Source Sans 3',-apple-system,sans-serif;
+  background:var(--arena-light);
+  color:var(--gris-texto);
+  font-size:16px;line-height:1.6;
+  min-height:100vh;
+  padding:24px 12px 60px;
+}
+.container{max-width:960px;margin:0 auto}
+
+/* Header */
+.station-header{
+  background:linear-gradient(135deg,var(--terracota) 0%,var(--terracota-dark) 100%);
+  color:var(--blanco);
+  padding:28px 36px;border-radius:12px 12px 0 0;
+  position:relative;overflow:hidden;
+}
+.station-header::after{
+  content:"E1";position:absolute;right:36px;top:50%;
+  transform:translateY(-50%);font-family:'Crimson Pro',serif;
+  font-size:120px;font-weight:700;opacity:0.12;line-height:1;
+}
+.station-header .kicker{
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  opacity:.85;margin-bottom:8px;font-weight:600;
+}
+.station-header h1{
+  font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;
+  line-height:1.15;margin-bottom:10px;
+}
+.station-header .meta{
+  font-size:14px;opacity:.9;display:flex;gap:24px;flex-wrap:wrap;
+  margin-top:14px;
+}
+.station-header .meta span{display:flex;align-items:center;gap:6px}
+
+/* Progress bar */
+.progress-wrapper{
+  background:var(--arena);padding:14px 36px;
+  border-bottom:1px solid rgba(0,0,0,.05);
+}
+.progress-track{
+  height:8px;background:var(--arena-ultra);border-radius:4px;
+  overflow:hidden;position:relative;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--salvia),var(--terracota));
+  width:0%;transition:width .4s ease;border-radius:4px;
+}
+.progress-label{
+  display:flex;justify-content:space-between;font-size:12px;
+  color:var(--gris-medio);margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Steps */
+.steps{background:var(--blanco);padding:32px 40px 40px;border-radius:0 0 12px 12px}
+.step{
+  padding-bottom:32px;margin-bottom:32px;
+  border-bottom:1px dashed var(--arena);
+}
+.step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.step.locked{opacity:.35;pointer-events:none;filter:grayscale(.4)}
+.step-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--terracota);color:var(--blanco);
+  font-family:'Crimson Pro',serif;font-weight:700;font-size:18px;
+  margin-right:14px;vertical-align:middle;
+}
+.step-title{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;
+  color:var(--terracota-dark);display:inline-block;vertical-align:middle;
+  line-height:1.2;
+}
+.step-intro{
+  color:var(--gris-medio);font-size:15px;margin:10px 0 18px;
+  padding-left:48px;
+}
+
+/* Objective box */
+.objective-box{
+  background:var(--arena-ultra);border-left:4px solid var(--salvia);
+  padding:16px 22px;border-radius:6px;margin-bottom:20px;
+}
+.objective-box h4{
+  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-size:16px;margin-bottom:6px;
+}
+.objective-box p{font-size:14px;color:var(--gris-texto)}
+
+/* Decision tree */
+.decision-tree{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:22px;margin:18px 0;
+}
+.decision-tree h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:18px;margin-bottom:14px;text-align:center;
+}
+.tree-question{
+  padding:10px 14px;margin:8px 0;
+  background:var(--arena-ultra);border-radius:6px;
+  border-left:3px solid var(--ambar);
+  font-size:14px;
+}
+.tree-question strong{color:var(--terracota-dark)}
+.tree-branches{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin:10px 0 10px 20px;
+}
+.tree-branch{
+  padding:8px 12px;font-size:13px;
+  background:var(--blanco);border:1px solid var(--arena);
+  border-radius:4px;
+}
+.tree-branch.yes{border-left:3px solid var(--verde-ok)}
+.tree-branch.no{border-left:3px solid var(--rojo-alerta)}
+
+/* Card classifier */
+.classifier{margin:18px 0}
+.classifier-instructions{
+  background:var(--ambar-light);padding:14px 20px;border-radius:8px;
+  font-size:14px;margin-bottom:18px;border-left:4px solid var(--ambar);
+}
+.classifier-instructions strong{color:var(--terracota-dark)}
+
+.card-list{display:flex;flex-direction:column;gap:12px}
+.q-card{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:10px;padding:18px 20px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.q-card.answered{border-color:var(--salvia-light)}
+.q-card.correct{border-color:var(--verde-ok);background:rgba(90,138,95,.05)}
+.q-card.incorrect{border-color:var(--rojo-alerta);background:rgba(160,62,43,.05)}
+.q-card .q-header{
+  display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;
+}
+.q-card .q-number{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  background:var(--terracota);color:var(--blanco);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;font-family:'Source Sans 3',sans-serif;
+}
+.q-card .q-text{flex:1;font-size:14.5px;line-height:1.5;color:var(--gris-texto)}
+.q-card .q-text em{color:var(--terracota-dark);font-style:italic}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.options button{
+  background:var(--arena-ultra);border:1.5px solid var(--arena);
+  padding:9px 8px;border-radius:6px;cursor:pointer;
+  font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-weight:500;
+  color:var(--gris-texto);transition:all .15s;
+  line-height:1.3;
+}
+.options button:hover:not(:disabled){
+  background:var(--ambar-light);border-color:var(--ambar);
+}
+.options button.selected{
+  background:var(--terracota);color:var(--blanco);border-color:var(--terracota-dark);
+}
+.options button.correct-answer{
+  background:var(--verde-ok);color:var(--blanco);border-color:var(--verde-ok);
+}
+.options button.wrong-pick{
+  background:rgba(160,62,43,.15);border-color:var(--rojo-alerta);color:var(--rojo-alerta);
+}
+.options button:disabled{cursor:default}
+.feedback{
+  margin-top:12px;padding:12px 14px;border-radius:6px;font-size:13.5px;
+  display:none;line-height:1.5;
+}
+.feedback.show{display:block}
+.feedback.ok{background:rgba(90,138,95,.1);border-left:3px solid var(--verde-ok);color:var(--verde-ok)}
+.feedback.err{background:rgba(160,62,43,.08);border-left:3px solid var(--rojo-alerta);color:var(--rojo-alerta)}
+.feedback strong{color:inherit}
+
+/* Score summary */
+.score-box{
+  background:var(--arena-ultra);border:2px solid var(--arena);
+  border-radius:10px;padding:20px;margin:20px 0;
+  display:none;
+}
+.score-box.show{display:block}
+.score-box h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-size:18px;margin-bottom:10px;
+}
+.score-display{
+  font-family:'Crimson Pro',serif;font-size:40px;font-weight:700;
+  color:var(--terracota);text-align:center;margin:12px 0;
+}
+
+/* Bitácora */
+.bitacora{
+  background:var(--arena-ultra);border:2px dashed var(--terracota-light);
+  border-radius:10px;padding:20px 24px;margin:18px 0;
+}
+.bitacora h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-size:18px;margin-bottom:8px;
+}
+.bitacora p{font-size:14px;color:var(--gris-medio);margin-bottom:12px}
+.bitacora textarea{
+  width:100%;min-height:100px;padding:12px 14px;
+  border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  resize:vertical;background:var(--blanco);
+  color:var(--gris-texto);
+}
+.bitacora textarea:focus{outline:none;border-color:var(--terracota)}
+
+/* Rubric */
+.rubric{
+  background:var(--blanco);border-radius:10px;padding:22px 26px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);margin:18px 0;
+}
+.rubric h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:20px;margin-bottom:14px;
+}
+.rubric table{width:100%;border-collapse:collapse;font-size:13px}
+.rubric th{
+  background:var(--terracota);color:var(--blanco);
+  padding:10px 12px;text-align:left;font-weight:600;font-size:12px;
+}
+.rubric td{
+  padding:9px 12px;border-bottom:1px solid var(--arena);
+  vertical-align:top;
+}
+.rubric tr:last-child td{border-bottom:none}
+.rubric tr:nth-child(even) td{background:var(--arena-ultra)}
+.rubric .criterion{font-weight:600;color:var(--terracota-dark)}
+
+/* Action button */
+.action-btn{
+  background:var(--terracota);color:var(--blanco);
+  border:none;padding:12px 28px;border-radius:24px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-weight:600;letter-spacing:.5px;cursor:pointer;
+  transition:background .2s;margin-top:10px;
+}
+.action-btn:hover{background:var(--terracota-dark)}
+.action-btn:disabled{background:var(--gris-claro);cursor:not-allowed}
+.action-btn.ghost{
+  background:transparent;color:var(--terracota);
+  border:1.5px solid var(--terracota);
+}
+.action-btn.ghost:hover{background:var(--arena);color:var(--terracota-dark)}
+
+/* Hierarchy reference */
+.hierarchy-ref{
+  background:var(--arena-ultra);border-radius:10px;padding:18px;
+  margin:16px 0;font-size:13px;
+}
+.hierarchy-ref h4{
+  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-size:16px;margin-bottom:10px;
+}
+.design-chips{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
+}
+.chip{
+  padding:6px 14px;border-radius:16px;font-size:12px;
+  font-weight:600;background:var(--blanco);border:1px solid var(--arena);
+}
+.chip.descriptive{background:var(--arena);color:var(--terracota-dark)}
+.chip.analytic{background:rgba(212,120,90,.15);color:var(--terracota-dark)}
+.chip.experimental{background:var(--salvia-light);color:var(--salvia-dark)}
+
+/* Final print button */
+.final-actions{
+  display:flex;justify-content:center;gap:14px;margin-top:32px;
+  padding-top:24px;border-top:2px dashed var(--arena);
+}
+
+@media print{
+  body{background:var(--blanco)}
+  .step.locked{opacity:1;pointer-events:auto;filter:none}
+  .feedback{display:block !important}
+  .action-btn,.final-actions{display:none}
+  .station-header::after{display:none}
+}
+
+@media (max-width:700px){
+  .station-header{padding:20px 24px}
+  .station-header h1{font-size:26px}
+  .steps{padding:20px}
+  .options{grid-template-columns:1fr 1fr}
+  .tree-branches{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="station-header">
+    <div class="kicker">Sesión 6 · 24 abril 2026 · Bloque C</div>
+    <h1>Estación 1<br>Del caso a la cohorte</h1>
+    <div class="meta">
+      <span>⏱ 15 minutos</span>
+      <span>📚 Jerarquía de diseños · Árbol de decisión</span>
+      <span>👥 Grupo de 4–5 personas</span>
+    </div>
+  </header>
+
+  <div class="progress-wrapper">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label">
+      <span>Progreso de la estación</span>
+      <span id="progressText">0 / 4 pasos</span>
+    </div>
+  </div>
+
+  <main class="steps">
+
+    <!-- PASO 1: Objetivo y contexto -->
+    <section class="step" id="step-1" data-step="1">
+      <h2><span class="step-number">1</span><span class="step-title">Objetivo y reglas del juego</span></h2>
+      <p class="step-intro">Lean con atención antes de empezar. El reloj corre: tienen 15 minutos.</p>
+
+      <div class="objective-box">
+        <h4>Pregunta vertebral de esta estación</h4>
+        <p>Dada una pregunta clínica concreta, ¿qué diseño de estudio la responde mejor? No se trata de recitar definiciones — se trata de elegir, justificar y debatir.</p>
+      </div>
+
+      <div class="hierarchy-ref">
+        <h4>Los diseños disponibles hoy</h4>
+        <p>Las 12 tarjetas que vienen a continuación pueden clasificarse en alguna de estas categorías. Fíjense en los colores: los descriptivos son el foco de la sesión, pero algunas preguntas requieren otro diseño — y saber reconocerlo es parte del aprendizaje.</p>
+        <div class="design-chips">
+          <span class="chip descriptive">Reporte de caso</span>
+          <span class="chip descriptive">Serie de casos</span>
+          <span class="chip descriptive">Transversal</span>
+          <span class="chip descriptive">Ecológico</span>
+          <span class="chip analytic">Casos-controles</span>
+          <span class="chip analytic">Cohorte</span>
+          <span class="chip experimental">Ensayo clínico</span>
+        </div>
+      </div>
+
+      <div class="decision-tree">
+        <h4>Árbol de decisión — úsenlo cuando duden</h4>
+        <div class="tree-question">
+          <strong>Pregunta 1:</strong> ¿El investigador <em>manipula</em> la exposición (la asigna)?
+          <div class="tree-branches">
+            <div class="tree-branch yes">Sí → Experimental (ensayo clínico)</div>
+            <div class="tree-branch no">No → observacional → sigue</div>
+          </div>
+        </div>
+        <div class="tree-question">
+          <strong>Pregunta 2:</strong> ¿Hay un <em>grupo de comparación</em>?
+          <div class="tree-branches">
+            <div class="tree-branch no">No → descriptivo (reporte, serie, transversal simple, ecológico)</div>
+            <div class="tree-branch yes">Sí → analítico → sigue</div>
+          </div>
+        </div>
+        <div class="tree-question">
+          <strong>Pregunta 3:</strong> ¿Cuál es la <em>dirección temporal</em>?
+          <div class="tree-branches">
+            <div class="tree-branch">De exposición a desenlace → cohorte</div>
+            <div class="tree-branch">De desenlace a exposición → casos y controles</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(2)">Empezar a clasificar tarjetas →</button>
+    </section>
+
+    <!-- PASO 2: Classifier -->
+    <section class="step locked" id="step-2" data-step="2">
+      <h2><span class="step-number">2</span><span class="step-title">Clasifiquen las 12 preguntas</span></h2>
+      <p class="step-intro">Para cada pregunta clínica, elijan el diseño que mejor la responde. Recibirán retroalimentación inmediata después de cada respuesta.</p>
+
+      <div class="classifier-instructions">
+        <strong>Modo de trabajo:</strong> Primero, cada integrante toma 3 tarjetas al azar y las clasifica <em>individualmente</em> durante 4 minutos. Luego discuten grupalmente los desacuerdos.
+      </div>
+
+      <div class="classifier" id="classifier">
+        <div class="card-list" id="cardList"></div>
+      </div>
+
+      <div class="score-box" id="scoreBox">
+        <h4>Su resultado</h4>
+        <div class="score-display" id="scoreDisplay">0 / 12</div>
+        <p id="scoreMessage" style="text-align:center;font-size:14px;color:var(--gris-medio)"></p>
+        <button class="action-btn" onclick="unlockStep(3)" style="display:block;margin:16px auto 0">Continuar a la reflexión →</button>
+      </div>
+    </section>
+
+    <!-- PASO 3: Bitácora -->
+    <section class="step locked" id="step-3" data-step="3">
+      <h2><span class="step-number">3</span><span class="step-title">Bitácora individual</span></h2>
+      <p class="step-intro">Antes de pasar a la siguiente estación, cada estudiante completa esta entrada en su bitácora. Escriban en sus propias palabras — el criterio es autenticidad, no extensión.</p>
+
+      <div class="bitacora">
+        <h4>¿Qué tarjeta les costó más clasificar y por qué?</h4>
+        <p>Identifiquen <strong>una</strong> pregunta que generó debate o duda en el grupo. Escriban: cuál era, qué diseños se discutieron, y con qué argumento se resolvió (o por qué quedó abierta).</p>
+        <textarea id="bitacora1" placeholder="Mi tarjeta más difícil fue la número... porque..."></textarea>
+      </div>
+
+      <div class="bitacora">
+        <h4>¿Qué pregunta les gustaría <em>hacer ustedes</em> sobre 'Tu María Luisa' y con qué diseño la responderían?</h4>
+        <p>Una pregunta original, situada en su propio caso. Indiquen el diseño y justifíquenlo en una línea.</p>
+        <textarea id="bitacora2" placeholder="Mi pregunta sería... y usaría un diseño de tipo... porque..."></textarea>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(4)">Ver la rúbrica →</button>
+    </section>
+
+    <!-- PASO 4: Rúbrica -->
+    <section class="step locked" id="step-4" data-step="4">
+      <h2><span class="step-number">4</span><span class="step-title">Con qué seremos evaluadas</span></h2>
+      <p class="step-intro">Esta estación vale 2 puntos de los 10 del taller. Así se distribuyen.</p>
+
+      <div class="rubric">
+        <h4>Rúbrica Estación 1 (2 puntos)</h4>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">Criterio</th>
+              <th style="width:24%">Logrado (0.5)</th>
+              <th style="width:24%">En desarrollo (0.3)</th>
+              <th style="width:24%">No logrado (0.1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="criterion">Clasificación correcta de las 12 tarjetas</td>
+              <td>11–12 correctas con justificación</td>
+              <td>8–10 correctas</td>
+              <td>7 o menos</td>
+            </tr>
+            <tr>
+              <td class="criterion">Uso del árbol de decisión</td>
+              <td>El grupo resuelve desacuerdos usando las 3 preguntas del árbol</td>
+              <td>Usa parcialmente el árbol</td>
+              <td>Resuelve por votación o intuición</td>
+            </tr>
+            <tr>
+              <td class="criterion">Bitácora individual</td>
+              <td>Identifica una tarjeta difícil y articula el porqué con precisión</td>
+              <td>Identifica pero no articula</td>
+              <td>Sin registro o registro vacío</td>
+            </tr>
+            <tr>
+              <td class="criterion">Participación en la discusión</td>
+              <td>Aporta argumentos, escucha y matiza</td>
+              <td>Interviene poco</td>
+              <td>No interviene</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="objective-box" style="border-left-color:var(--ambar);background:var(--ambar-light)">
+        <h4 style="color:var(--terracota-dark)">Principio rector</h4>
+        <p><strong>Autenticidad sobre extensión.</strong> Una bitácora breve, territorialmente precisa, con lenguaje propio, vale más que una extensa y genérica. Lo que se evalúa es si fueron <em>pensando</em>, no si escribieron mucho.</p>
+      </div>
+
+      <div class="final-actions">
+        <button class="action-btn ghost" onclick="window.print()">🖨 Imprimir mi bitácora</button>
+        <button class="action-btn" onclick="alert('¡Listas para la siguiente estación! Rota el grupo al siguiente color.')">He terminado la estación ✓</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:var(--gris-medio);font-size:12px;font-style:italic">
+    Epidemiología del Cuidado Paliativo · UAN · Maestría en Cuidados Paliativos · Sesión 6 — 24 abril 2026
+  </footer>
+</div>
+
+<script>
+// =================================================
+// 12 CLINICAL QUESTION CARDS
+// =================================================
+const cards = [
+  {id:1,text:"¿Cuál es la prevalencia de delirium en pacientes hospitalizados en la unidad de cuidados paliativos del Hospital X durante el año 2025?",correct:"transversal",explanation:"Transversal de prevalencia: mide la proporción de pacientes con delirium en un momento/período definido, sin grupo de comparación ni seguimiento."},
+  {id:2,text:"Una paciente de 58 años desarrolló toxicidad neurológica grave tras iniciar metadona en rotación opioide.",correct:"reporte",explanation:"Reporte de caso: un evento clínico único, inusual o instructivo documentado con detalle (CARE)."},
+  {id:3,text:"¿Los pacientes con cáncer avanzado que reciben sedación paliativa tienen menor sobrevida que los que no la reciben?",correct:"cohorte",explanation:"Cohorte observacional: hay grupo de comparación (sedados vs. no sedados), dirección temporal prospectiva (o retrospectiva) de exposición a desenlace."},
+  {id:4,text:"¿En qué medida el consumo de morfina por departamento en Colombia se asocia con la densidad de servicios paliativos registrados?",correct:"ecologico",explanation:"Ecológico de correlación: la unidad de análisis es el departamento (no el paciente). Útil para políticas — pero NO autoriza inferencia individual (falacia ecológica)."},
+  {id:5,text:"Descripción clínica y demográfica de 23 pacientes pediátricos con cáncer terminal atendidos en casa por un programa de cuidados paliativos domiciliarios entre 2020 y 2024.",correct:"serie",explanation:"Serie de casos: varios pacientes con rasgo común, criterios explícitos, sin grupo de comparación."},
+  {id:6,text:"¿El uso de escala ESAS al ingreso hospitalario reduce la intensidad del dolor a las 48 horas, comparado con el manejo sin escala?",correct:"ensayo",explanation:"Ensayo clínico / experimental: el investigador asigna la exposición (uso de escala) y compara desenlaces. Incluye ECA pragmáticos."},
+  {id:7,text:"¿Qué proporción de pacientes Wayúu con enfermedad terminal en La Guajira accede al menos a una consulta con un servicio paliativo formal?",correct:"transversal",explanation:"Transversal de prevalencia: estima la proporción con/sin acceso en un momento dado, sin seguimiento longitudinal."},
+  {id:8,text:"¿Los cuidadores de pacientes con demencia avanzada presentan más síntomas depresivos que los cuidadores de pacientes con cáncer?",correct:"transversal",explanation:"Transversal analítico (también aceptable: casos-controles). Exposición (tipo de enfermedad cuidada) y desenlace (depresión) se miden simultáneamente. No permite inferir causalidad por causalidad reversa."},
+  {id:9,text:"Un paciente presentó remisión sostenida de náuseas refractarias con cannabis medicinal tras fallar con tres antieméticos convencionales.",correct:"reporte",explanation:"Reporte de caso: evento único con desenlace instructivo — aquí con valor de generar hipótesis para futuros diseños."},
+  {id:10,text:"¿Cuál es la relación entre el producto interno bruto per cápita y la tasa de consumo de opioides con fines médicos en 20 países latinoamericanos?",correct:"ecologico",explanation:"Ecológico de correlación: unidad = país. Clásico de políticas globales (tipo Knaul et al., 2018). Riesgo de falacia ecológica si se extrapola a individuos."},
+  {id:11,text:"Caracterización clínica y sociodemográfica de 147 pacientes con ELA atendidos en cinco unidades paliativas de Bogotá entre 2015 y 2023.",correct:"serie",explanation:"Serie de casos: conjunto de pacientes con rasgo común (diagnóstico ELA), sin grupo de comparación formal."},
+  {id:12,text:"¿La presencia de un familiar en el momento de la comunicación de malas noticias se asocia con menor ansiedad del paciente a las 24 horas?",correct:"cohorte",explanation:"Cohorte corta (también aceptable: transversal analítico). Mejor diseño es cohorte con seguimiento de 24 h porque permite establecer dirección temporal exposición→desenlace."}
+];
+
+const designLabels = {
+  reporte:"Reporte de caso",
+  serie:"Serie de casos",
+  transversal:"Transversal (desc./analítico)",
+  ecologico:"Ecológico",
+  casos_controles:"Casos y controles",
+  cohorte:"Cohorte",
+  ensayo:"Ensayo clínico"
+};
+
+// Render cards
+const cardList = document.getElementById('cardList');
+cards.forEach(card => {
+  const cardEl = document.createElement('div');
+  cardEl.className = 'q-card';
+  cardEl.id = 'card-' + card.id;
+  cardEl.innerHTML = `
+    <div class="q-header">
+      <div class="q-number">${card.id}</div>
+      <div class="q-text">${card.text}</div>
+    </div>
+    <div class="options">
+      ${Object.entries(designLabels).map(([key,label]) =>
+        `<button data-option="${key}" onclick="selectAnswer(${card.id},'${key}')">${label}</button>`
+      ).join('')}
+    </div>
+    <div class="feedback" id="feedback-${card.id}"></div>
+  `;
+  cardList.appendChild(cardEl);
+});
+
+// Track answers
+const answers = {};
+let answeredCount = 0;
+
+function selectAnswer(cardId, picked){
+  if(answers[cardId]) return; // Can't change once answered
+  const card = cards.find(c => c.id === cardId);
+  const cardEl = document.getElementById('card-'+cardId);
+  const feedback = document.getElementById('feedback-'+cardId);
+  const buttons = cardEl.querySelectorAll('.options button');
+
+  answers[cardId] = {picked, correct: picked === card.correct};
+  answeredCount++;
+
+  // Mark buttons
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    const opt = btn.dataset.option;
+    if(opt === card.correct){
+      btn.classList.add('correct-answer');
+    } else if(opt === picked && opt !== card.correct){
+      btn.classList.add('wrong-pick');
+    }
+  });
+
+  // Card state
+  if(picked === card.correct){
+    cardEl.classList.add('correct');
+    feedback.className = 'feedback ok show';
+    feedback.innerHTML = `<strong>Correcto.</strong> ${card.explanation}`;
+  } else {
+    cardEl.classList.add('incorrect');
+    feedback.className = 'feedback err show';
+    feedback.innerHTML = `<strong>Revisen.</strong> La respuesta esperada es <em>${designLabels[card.correct]}</em>. ${card.explanation}`;
+  }
+
+  // Show score when all answered
+  if(answeredCount === cards.length){
+    showScore();
+  }
+}
+
+function showScore(){
+  const correct = Object.values(answers).filter(a => a.correct).length;
+  const scoreBox = document.getElementById('scoreBox');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  const scoreMessage = document.getElementById('scoreMessage');
+  scoreDisplay.textContent = correct + ' / 12 correctas';
+  let msg = '';
+  if(correct >= 11) msg = 'Excelente clasificación. Están listas para debatir los matices.';
+  else if(correct >= 8) msg = 'Buen trabajo. Revisen las que fallaron — el árbol de decisión ayuda.';
+  else msg = 'Vale la pena volver al árbol de decisión y discutir las 3 preguntas fundamentales antes de seguir.';
+  scoreMessage.textContent = msg;
+  scoreBox.classList.add('show');
+  scoreBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// =================================================
+// STEP UNLOCKING
+// =================================================
+let currentStep = 1;
+const totalSteps = 4;
+
+function unlockStep(n){
+  const step = document.getElementById('step-'+n);
+  if(!step) return;
+  step.classList.remove('locked');
+  currentStep = Math.max(currentStep, n);
+  updateProgress();
+  step.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function updateProgress(){
+  const pct = (currentStep / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = currentStep + ' / ' + totalSteps + ' pasos';
+}
+
+updateProgress();
+
+// Save bitácora to sessionStorage-free (memory) — just keep in DOM
+</script>
+
+</body>
+</html>

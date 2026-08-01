@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta pedagógica Tema 1 — Epidemiología descriptiva en CP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracota:#B5532A;
+  --terracota-dark:#8A3F1F;
+  --terracota-light:#D4785A;
+  --arena:#F0E6D2;
+  --arena-light:#F9F5EC;
+  --arena-ultra:#FCFAF4;
+  --salvia:#7B9A7E;
+  --salvia-dark:#4F6B52;
+  --salvia-light:#A8C0AA;
+  --ambar:#D4922B;
+  --ambar-light:#FBE8C4;
+  --rojo-alerta:#A03E2B;
+  --verde-ok:#5A8A5F;
+  --gris-texto:#2C2A26;
+  --gris-medio:#6B6862;
+  --gris-claro:#CCCCCC;
+  --blanco:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Source Sans 3',-apple-system,sans-serif;
+  background:var(--arena-light);
+  color:var(--gris-texto);
+  font-size:18px;line-height:1.55;
+}
+.presentation{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  padding:56px 72px 88px;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease;
+  overflow-y:auto;
+  background:var(--arena-ultra);
+}
+.slide.active{opacity:1;pointer-events:auto;z-index:2}
+
+h1{font-family:'Crimson Pro',serif;font-weight:600;color:var(--terracota);line-height:1.15;margin-bottom:14px}
+h2{font-family:'Crimson Pro',serif;font-weight:600;color:var(--terracota-dark);line-height:1.2;margin-bottom:20px}
+h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);margin-bottom:12px}
+.slide-kicker{
+  font-family:'Source Sans 3',sans-serif;
+  font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;
+  color:var(--terracota);margin-bottom:8px;
+}
+.slide h1{font-size:42px}
+.slide h2{font-size:32px}
+.slide h3{font-size:22px}
+.slide p{margin-bottom:14px;font-size:18px;color:var(--gris-texto)}
+.slide p.lead{font-size:20px;color:var(--gris-medio);font-style:italic;max-width:900px}
+
+.nav-controls{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:16px;z-index:10;
+  background:rgba(255,255,255,.92);
+  padding:10px 20px;border-radius:32px;
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
+  border:1px solid var(--arena);
+}
+.nav-btn{
+  background:var(--terracota);color:var(--blanco);border:none;
+  width:36px;height:36px;border-radius:50%;cursor:pointer;
+  font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.nav-btn:hover{background:var(--terracota-dark)}
+.nav-btn:disabled{background:var(--gris-claro);cursor:not-allowed}
+.slide-counter{
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:var(--gris-medio);min-width:56px;text-align:center;
+}
+
+.progress-bar{
+  position:fixed;top:0;left:0;height:4px;
+  background:linear-gradient(90deg,var(--terracota),var(--ambar));
+  transition:width .3s;z-index:20;
+}
+.slide-badge{
+  position:absolute;top:24px;right:32px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--gris-medio);letter-spacing:1px;
+}
+
+/* Portada */
+.portada{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;padding:40px 80px;
+  background:linear-gradient(135deg,var(--arena-ultra) 0%,var(--arena) 100%);
+  position:relative;
+}
+.portada::before{content:"";position:absolute;top:0;left:0;width:100%;height:8px;background:var(--terracota)}
+.portada::after{content:"";position:absolute;bottom:0;right:0;width:60%;height:4px;background:var(--salvia)}
+.portada .institution{
+  font-size:14px;text-transform:uppercase;letter-spacing:3px;
+  color:var(--salvia-dark);font-weight:600;margin-bottom:8px;
+}
+.portada .faculty{
+  font-size:13px;color:var(--gris-medio);margin-bottom:40px;font-style:italic;
+}
+.portada h1{font-size:52px;text-align:center;max-width:1000px;margin-bottom:20px}
+.portada .subtitle{
+  font-family:'Crimson Pro',serif;font-style:italic;font-size:22px;
+  color:var(--terracota-dark);text-align:center;max-width:860px;line-height:1.45;
+  margin-bottom:30px;
+}
+.portada .session-badges{
+  display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;justify-content:center;
+}
+.session-badge{
+  background:var(--blanco);border:2px solid var(--terracota);
+  padding:10px 22px;border-radius:24px;
+  font-size:14px;font-weight:600;color:var(--terracota-dark);
+}
+.session-badge.current{background:var(--terracota);color:var(--blanco)}
+
+/* Session route diagram */
+.route-diagram{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;margin:30px 0;
+}
+.route-node{
+  background:var(--blanco);border-radius:12px;padding:20px 18px;
+  box-shadow:0 3px 12px rgba(0,0,0,.06);
+  border-top:5px solid var(--terracota);
+  position:relative;
+}
+.route-node.session7{border-top-color:var(--ambar)}
+.route-node.session8{border-top-color:var(--salvia)}
+.route-node.wip{border-top-color:var(--terracota-dark)}
+.route-node .sesh-num{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:700;
+  color:var(--terracota);line-height:1;margin-bottom:4px;
+}
+.route-node.session7 .sesh-num{color:var(--ambar)}
+.route-node.session8 .sesh-num{color:var(--salvia-dark)}
+.route-node.wip .sesh-num{color:var(--terracota-dark)}
+.route-node .sesh-date{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--gris-medio);margin-bottom:10px;
+}
+.route-node .sesh-title{
+  font-size:15px;font-weight:700;color:var(--gris-texto);
+  margin-bottom:8px;line-height:1.25;
+}
+.route-node .sesh-method{
+  font-size:12px;color:var(--salvia-dark);
+  font-style:italic;margin-bottom:6px;
+}
+.route-node .sesh-deliver{
+  font-size:11px;color:var(--gris-medio);
+  padding-top:8px;border-top:1px dashed var(--arena);
+}
+
+/* Methodologies grid */
+.methodologies{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:20px;
+}
+.method-card{
+  background:var(--blanco);border-radius:10px;padding:18px 20px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+  border-left:4px solid var(--salvia);
+}
+.method-card .num{
+  display:inline-block;background:var(--salvia);color:var(--blanco);
+  width:26px;height:26px;border-radius:50%;text-align:center;
+  font-weight:700;font-size:13px;line-height:26px;margin-bottom:8px;
+}
+.method-card h4{
+  font-family:'Crimson Pro',serif;font-size:17px;color:var(--terracota-dark);
+  margin-bottom:6px;
+}
+.method-card p{font-size:13px;color:var(--gris-medio);line-height:1.5;margin-bottom:6px}
+.method-card .where{
+  font-size:11px;color:var(--salvia-dark);font-weight:600;
+  text-transform:uppercase;letter-spacing:1px;margin-top:6px;
+}
+
+/* NECPAL highlight */
+.necpal-block{
+  background:linear-gradient(135deg,var(--arena-ultra) 0%,var(--arena) 100%);
+  border:2px solid var(--terracota-light);
+  border-radius:12px;padding:24px 28px;margin-top:16px;
+}
+.necpal-block h3{color:var(--terracota);font-size:22px;margin-bottom:8px}
+.necpal-origin{
+  font-size:12px;color:var(--gris-medio);font-style:italic;
+  margin-bottom:16px;
+}
+.necpal-components-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.necpal-comp-card{
+  background:var(--blanco);border-radius:8px;padding:14px;
+  border-top:3px solid var(--salvia);
+}
+.necpal-comp-card.surprise{border-top-color:var(--terracota);background:rgba(181,83,42,.03)}
+.necpal-comp-card .num{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:700;
+  color:var(--salvia);line-height:1;
+}
+.necpal-comp-card.surprise .num{color:var(--terracota)}
+.necpal-comp-card .title{
+  font-size:13px;font-weight:600;color:var(--terracota-dark);
+  margin:6px 0;line-height:1.3;
+}
+.necpal-comp-card .desc{font-size:11.5px;color:var(--gris-medio);line-height:1.5}
+
+/* Data sources grid */
+.data-sources{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.source-card{
+  background:var(--blanco);border-radius:8px;padding:14px 16px;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+  border-left:3px solid var(--ambar);
+}
+.source-card .name{
+  font-family:'Crimson Pro',serif;font-size:16px;font-weight:700;
+  color:var(--terracota);margin-bottom:4px;
+}
+.source-card .desc{font-size:12px;color:var(--gris-texto);line-height:1.45;margin-bottom:6px}
+.source-card .url{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  color:var(--salvia-dark);
+}
+
+/* Callouts */
+.callout{
+  padding:18px 22px;border-radius:8px;margin:16px 0;
+  border-left:4px solid var(--salvia);
+  background:rgba(168,192,170,.12);
+}
+.callout.amber{border-left-color:var(--ambar);background:var(--ambar-light)}
+.callout.terracota{border-left-color:var(--terracota);background:rgba(181,83,42,.08)}
+.callout h4{
+  font-family:'Crimson Pro',serif;font-weight:600;font-size:17px;
+  color:var(--salvia-dark);margin-bottom:8px;
+}
+.callout.amber h4{color:var(--terracota-dark)}
+.callout.terracota h4{color:var(--terracota)}
+.callout p{font-size:16px;margin-bottom:6px}
+.callout p:last-child{margin-bottom:0}
+
+/* Kolb cycle */
+.kolb-cycle{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;margin:20px 0;
+}
+.kolb-stage{
+  background:var(--blanco);border-radius:10px;padding:18px 16px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+  border-top:4px solid var(--salvia);
+  text-align:center;
+}
+.kolb-stage:nth-child(1){border-top-color:var(--terracota)}
+.kolb-stage:nth-child(2){border-top-color:var(--ambar)}
+.kolb-stage:nth-child(3){border-top-color:var(--salvia)}
+.kolb-stage:nth-child(4){border-top-color:var(--terracota-dark)}
+.kolb-stage .step-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--gris-medio);margin-bottom:4px;
+}
+.kolb-stage h4{
+  font-family:'Crimson Pro',serif;font-size:15px;color:var(--terracota-dark);
+  margin-bottom:8px;
+}
+.kolb-stage p{font-size:12px;color:var(--gris-texto);line-height:1.5}
+
+/* Rubric table */
+.rubric-table{
+  background:var(--blanco);border-radius:10px;overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);margin-top:10px;
+}
+.rubric-table table{width:100%;border-collapse:collapse;font-size:13px}
+.rubric-table th{
+  background:var(--terracota);color:var(--blanco);padding:10px 12px;
+  text-align:left;font-weight:600;font-size:12px;
+}
+.rubric-table td{padding:9px 12px;border-bottom:1px solid var(--arena);vertical-align:top}
+.rubric-table tr:nth-child(even) td{background:var(--arena-ultra)}
+.rubric-table .crit{font-weight:600;color:var(--terracota-dark)}
+
+/* Closing quote */
+.closing-quote{
+  font-family:'Crimson Pro',serif;font-style:italic;font-size:22px;
+  color:var(--terracota-dark);text-align:center;
+  padding:36px 50px;
+  border-top:3px solid var(--salvia);border-bottom:3px solid var(--salvia);
+  max-width:900px;margin:30px auto;line-height:1.5;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="presentation" id="presentation">
+
+<!-- ============ SLIDE 1: PORTADA ============ -->
+<section class="slide portada active" data-slide="1">
+  <div class="institution">Universidad Antonio Nariño</div>
+  <div class="faculty">Facultad de Enfermería · Maestría en Cuidados Paliativos</div>
+  <h1>Ruta pedagógica Tema 1</h1>
+  <div class="subtitle">Epidemiología descriptiva en cuidados paliativos — cómo convertir una sesión panorámica en una ruta de tres sesiones con metodologías activas y herramientas colombianas</div>
+  <div class="session-badges">
+    <span class="session-badge current">Sesión 6 — panorámica</span>
+    <span class="session-badge">Sesión 7 — NECPAL</span>
+    <span class="session-badge">Sesión 8 — ecológico</span>
+    <span class="session-badge">Seminario WIP 1</span>
+  </div>
+  <p style="font-size:13px;color:var(--gris-medio);margin-top:30px;font-family:'JetBrains Mono',monospace">Prof. Jorge Wilhelm Bogoya López · Abril 2026</p>
+</section>
+
+<!-- ============ SLIDE 2: EL PRINCIPIO ============ -->
+<section class="slide" data-slide="2">
+  <div class="slide-kicker">PUNTO DE PARTIDA</div>
+  <h2>El principio pedagógico rector</h2>
+  <p class="lead">Un solo enunciado organiza todo el Tema 1. Si se respeta, las metodologías activas no son decoración: son consecuencia del principio.</p>
+  <div class="closing-quote">"Cada diseño se enseña desde una pregunta clínica-epidemiológica que solo ese diseño puede responder. Las metodologías activas son el vehículo. El diseño de estudio es la consecuencia."</div>
+  <div class="callout terracota">
+    <h4>¿Qué cambia con este principio?</h4>
+    <p>El estudiante no memoriza "qué es un transversal". Responde: <em>¿cuántos pacientes como éste hay en mi hospital ahora mismo?</em> — y descubre que la pregunta exige un transversal. El diseño es respuesta, no categoría.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3: LA RUTA DE 3 SESIONES ============ -->
+<section class="slide" data-slide="3">
+  <div class="slide-kicker">ARQUITECTURA DE LA UNIDAD</div>
+  <h2>Cuatro momentos — tres sesiones + seminario</h2>
+  <p class="lead">Sesión 6 deja de ser punto final y se convierte en abridora. La ruta se extiende con dos sesiones asincrónicas de profundización y un seminario presencial de cierre.</p>
+  <div class="route-diagram">
+    <div class="route-node">
+      <div class="sesh-num">S6</div>
+      <div class="sesh-date">24 abril · 2 h presencial</div>
+      <div class="sesh-title">Panorámica de 4 diseños descriptivos</div>
+      <div class="sesh-method">Narrativa progresiva + socrático + estaciones</div>
+      <div class="sesh-deliver"><strong>Entregable:</strong> bitácora de 4 estaciones + PICO inicial</div>
+    </div>
+    <div class="route-node session7">
+      <div class="sesh-num">S7</div>
+      <div class="sesh-date">Semana 2 · 4 h asincrónicas</div>
+      <div class="sesh-title">Transversal con NECPAL</div>
+      <div class="sesh-method">Research-Based Learning + Journal Club AXIS</div>
+      <div class="sesh-deliver"><strong>Entregable:</strong> aplicación NECPAL a 5-10 pacientes + borrador protocolo</div>
+    </div>
+    <div class="route-node session8">
+      <div class="sesh-num">S8</div>
+      <div class="sesh-date">Semana 3 · 4 h asincrónicas</div>
+      <div class="sesh-title">Ecológico con datos colombianos</div>
+      <div class="sesh-method">Datos secundarios DANE/SISPRO + Legal Design</div>
+      <div class="sesh-deliver"><strong>Entregable:</strong> tabla de municipios Ricaurte + one-pager</div>
+    </div>
+    <div class="route-node wip">
+      <div class="sesh-num">WIP1</div>
+      <div class="sesh-date">Semana 4 · presencial</div>
+      <div class="sesh-title">Seminario del mini-protocolo</div>
+      <div class="sesh-method">Seminario WIP + retroalimentación de pares</div>
+      <div class="sesh-deliver"><strong>Entregable:</strong> mini-protocolo PICO consolidado</div>
+    </div>
+  </div>
+  <div class="callout amber">
+    <h4>La lógica del puente</h4>
+    <p>Sesión 6 abre el horizonte, Sesión 7 profundiza en el transversal (diseño más frecuente en investigación paliativa), Sesión 8 amplía al ecológico territorial, y el Seminario WIP 1 consolida el aprendizaje en un entregable propio: <strong>el germen de la tesis</strong>.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4: LAS 6 METODOLOGÍAS ============ -->
+<section class="slide" data-slide="4">
+  <div class="slide-kicker">INGENIERÍA PEDAGÓGICA</div>
+  <h2>Seis metodologías activas articuladas</h2>
+  <p class="lead">Cada una se activa en un momento específico. No son etiquetas: son disparadores concretos del aprendizaje inductivo.</p>
+  <div class="methodologies">
+    <div class="method-card">
+      <div class="num">1</div>
+      <h4>Método socrático</h4>
+      <p>El docente nunca define antes de preguntar. La definición emerge de la reflexión del estudiante.</p>
+      <div class="where">Conduce las 3 sesiones</div>
+    </div>
+    <div class="method-card">
+      <div class="num">2</div>
+      <h4>Narrativa clínica progresiva</h4>
+      <p>Casos que se revelan en episodios cronológicos, forzando razonamiento en tiempo real.</p>
+      <div class="where">Sesión 6 · Estación 2 reforzada</div>
+    </div>
+    <div class="method-card">
+      <div class="num">3</div>
+      <h4>Research-Based Learning</h4>
+      <p>El mini-protocolo de transversal NECPAL es el entregable real, no un ejercicio.</p>
+      <div class="where">Sesión 7 · puente a WIP 1</div>
+    </div>
+    <div class="method-card">
+      <div class="num">4</div>
+      <h4>Journal Club con AXIS</h4>
+      <p>Lectura crítica estructurada de paper transversal con checklist de 20 ítems.</p>
+      <div class="where">Sesión 7 · Fase 3</div>
+    </div>
+    <div class="method-card">
+      <div class="num">5</div>
+      <h4>Ciclo de Kolb</h4>
+      <p>Experiencia → Reflexión → Conceptualización → Experimentación articuladas en las 3 sesiones.</p>
+      <div class="where">Marco transversal</div>
+    </div>
+    <div class="method-card">
+      <div class="num">6</div>
+      <h4>Legal Design adaptado</h4>
+      <p>One-pager para Secretaría de Salud: traducir sin traicionar la evidencia epidemiológica.</p>
+      <div class="where">Sesión 8 · entregable final</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5: CICLO DE KOLB EXPLÍCITO ============ -->
+<section class="slide" data-slide="5">
+  <div class="slide-kicker">METODOLOGÍA 5 EN DETALLE</div>
+  <h2>Ciclo de Kolb — los 4 momentos articulados</h2>
+  <p class="lead">El aprendizaje efectivo recorre cuatro momentos. Este cuadro muestra cómo ocurren a lo largo de las 3 sesiones del Tema 1.</p>
+  <div class="kolb-cycle">
+    <div class="kolb-stage">
+      <div class="step-num">MOMENTO 1</div>
+      <h4>Experiencia concreta</h4>
+      <p><strong>S6:</strong> casos de María Luisa, Don Aurelio, Doña Carmen (narrativa progresiva).<br><br><strong>S7:</strong> aplicación de NECPAL a 5-10 pacientes propios en trabajo asincrónico.</p>
+    </div>
+    <div class="kolb-stage">
+      <div class="step-num">MOMENTO 2</div>
+      <h4>Observación reflexiva</h4>
+      <p><strong>S6:</strong> bitácoras individuales + discusión de sesgos en cada estación.<br><br><strong>S7:</strong> Journal Club con AXIS; resultados propios vs. literatura.</p>
+    </div>
+    <div class="kolb-stage">
+      <div class="step-num">MOMENTO 3</div>
+      <h4>Conceptualización abstracta</h4>
+      <p><strong>S6:</strong> Bloques A y B — diseños, jerarquía, medidas (OR/PR/RR).<br><br><strong>S8:</strong> falacia ecológica, Simpson, kappa inter-observador.</p>
+    </div>
+    <div class="kolb-stage">
+      <div class="step-num">MOMENTO 4</div>
+      <h4>Experimentación activa</h4>
+      <p><strong>S6:</strong> PICO inicial en bitácora de Estación 2.<br><br><strong>Seminario WIP 1:</strong> mini-protocolo completo presentado oralmente con retroalimentación.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <h4>Por qué hacerlo explícito</h4>
+    <p>Cuando el estudiante <em>reconoce</em> el ciclo de Kolb como método, lo usa conscientemente en su propia tesis. Pasa de ser estudiante de epidemiología a ser epidemióloga en formación.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6: NECPAL INSTRUMENTO CENTRAL ============ -->
+<section class="slide" data-slide="6">
+  <div class="slide-kicker">SESIÓN 7 · INSTRUMENTO</div>
+  <h2>NECPAL CCOMS-ICO© — el instrumento central</h2>
+  <p class="lead">Adaptado al español colombiano con IVC 0.96. Cuatro componentes articulados; resultado no dicotómico sino un <em>perfil de necesidad</em>.</p>
+  <div class="necpal-block">
+    <h3>Arquitectura del instrumento</h3>
+    <div class="necpal-origin">Observatorio QUALY / Instituto Catalán de Oncología (Centro Colaborador OMS) · Primer instrumento en español para identificar necesidades paliativas en enfermedades crónicas avanzadas</div>
+    <div class="necpal-components-grid">
+      <div class="necpal-comp-card surprise">
+        <div class="num">1</div>
+        <div class="title">Pregunta sorpresa</div>
+        <div class="desc">"¿Me sorprendería que este paciente falleciera en los próximos 12 meses?" Punto de entrada; si no sorprende, se activa el tamizaje completo.</div>
+      </div>
+      <div class="necpal-comp-card">
+        <div class="num">2</div>
+        <div class="title">Demanda percibida</div>
+        <div class="desc">Solicitud del paciente o familia de atención paliativa o limitación del esfuerzo terapéutico.</div>
+      </div>
+      <div class="necpal-comp-card">
+        <div class="num">3</div>
+        <div class="title">Severidad general</div>
+        <div class="desc">Deterioro funcional, pérdida de peso, hospitalizaciones frecuentes, síndromes geriátricos, dependencia progresiva.</div>
+      </div>
+      <div class="necpal-comp-card">
+        <div class="num">4</div>
+        <div class="title">Específicos por patología</div>
+        <div class="desc">Criterios particulares para oncológica, pulmonar, cardíaca, renal, hepática y neurológica.</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout amber">
+    <h4>Por qué este instrumento y no otro</h4>
+    <p>Primer instrumento creado en español · validado en Colombia (IVC 0.96) · concordancia inter-observador kappa ~0.47 (moderada) en estudios españoles · compatible con la filosofía del curso: <strong>cuanti-cualitativo, multifactorial e indicativo — no dicotómico</strong>.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7: DATOS COLOMBIANOS ============ -->
+<section class="slide" data-slide="7">
+  <div class="slide-kicker">SESIÓN 8 · FUENTES DE DATOS</div>
+  <h2>Seis fuentes públicas colombianas para el análisis ecológico</h2>
+  <p class="lead">Todas gratuitas, todas públicas, todas usables por el estudiante desde su laptop en trabajo asincrónico.</p>
+  <div class="data-sources">
+    <div class="source-card">
+      <div class="name">DANE — Estadísticas Vitales</div>
+      <div class="desc">Tasas de mortalidad por cáncer, EPOC, insuficiencia cardíaca y demás condiciones paliativas, por municipio y departamento.</div>
+      <div class="url">dane.gov.co</div>
+    </div>
+    <div class="source-card">
+      <div class="name">SISPRO</div>
+      <div class="desc">Sistema Integral de Información de la Protección Social. Egresos hospitalarios, consultas, por municipio y causa CIE-10.</div>
+      <div class="url">sispro.gov.co</div>
+    </div>
+    <div class="source-card">
+      <div class="name">Cuenta de Alto Costo</div>
+      <div class="desc">Prevalencia e incidencia de cáncer, ERC, insuficiencia cardíaca por departamento y régimen.</div>
+      <div class="url">cuentadealtocosto.org</div>
+    </div>
+    <div class="source-card">
+      <div class="name">Terridata — DNP</div>
+      <div class="desc">Indicadores socioeconómicos por municipio: pobreza, ruralidad, acceso a servicios básicos.</div>
+      <div class="url">terridata.dnp.gov.co</div>
+    </div>
+    <div class="source-card">
+      <div class="name">MSPS Bodega de Datos</div>
+      <div class="desc">Disponibilidad y consumo de morfina por departamento; capacidad instalada de servicios paliativos.</div>
+      <div class="url">minsalud.gov.co</div>
+    </div>
+    <div class="source-card">
+      <div class="name">INCB Reports</div>
+      <div class="desc">Consumo nacional de opioides con fines médicos, comparable internacionalmente.</div>
+      <div class="url">incb.org</div>
+    </div>
+  </div>
+  <div class="callout">
+    <h4>Territorio de aplicación sugerido</h4>
+    <p>La Provincia de Ricaurte (Boyacá) agrupa diez municipios con variabilidad significativa en indicadores de salud. Es un terreno ideal para que la estudiante construya una tabla comparativa y formule su propia pregunta ecológica.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8: AJUSTES A SESIÓN 6 ============ -->
+<section class="slide" data-slide="8">
+  <div class="slide-kicker">COMPATIBILIDAD CON LO YA PRODUCIDO</div>
+  <h2>Tres ajustes menores a los materiales existentes</h2>
+  <p class="lead">Los seis archivos ya producidos para Sesión 6 funcionan sin modificaciones estructurales. Tres ajustes puntuales potencian su articulación con este marco.</p>
+
+  <div class="methodologies" style="margin-top:10px">
+    <div class="method-card" style="border-left-color:var(--terracota)">
+      <div class="num" style="background:var(--terracota)">A</div>
+      <h4>Slide 20 · Tarea 4</h4>
+      <p>Agregar el mini-protocolo WIP 1 como cuarta tarea post-sesión: PICO + NECPAL + tamaño muestral + 3 sesgos + pregunta de tesis.</p>
+      <div class="where" style="color:var(--terracota-dark)">Cambio: 1 tarea más</div>
+    </div>
+    <div class="method-card" style="border-left-color:var(--ambar)">
+      <div class="num" style="background:var(--ambar)">B</div>
+      <h4>Estación 2 · Caso progresivo</h4>
+      <p>Intercalar el caso de Doña Carmen en tres episodios al inicio de la estación, antes de aplicar CARE a la propia María Luisa.</p>
+      <div class="where" style="color:var(--terracota-dark)">Cambio: reforzar narrativa</div>
+    </div>
+    <div class="method-card" style="border-left-color:var(--salvia-dark)">
+      <div class="num" style="background:var(--salvia-dark)">C</div>
+      <h4>Estación 3 · Versión NECPAL</h4>
+      <p>Nueva versión de la Estación 3 con NECPAL como instrumento central: pregunta sorpresa + kappa + prevalencia NECPAL+ + Journal Club AXIS.</p>
+      <div class="where" style="color:var(--terracota-dark)">Producto nuevo entregado hoy</div>
+    </div>
+  </div>
+
+  <div class="callout terracota">
+    <h4>Ninguno de estos ajustes implica rehacer materiales</h4>
+    <p>La guía docente DOCX, la presentación HTML, y las Estaciones 1, 2 y 4 permanecen vigentes sin modificaciones. La Estación 3 versión NECPAL se entrega como <em>alternativa</em> que el docente puede usar en lugar de la original, o complementariamente para la Sesión 7.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9: RÚBRICA INTEGRADA ============ -->
+<section class="slide" data-slide="9">
+  <div class="slide-kicker">EVALUACIÓN ARTICULADA</div>
+  <h2>Rúbrica integrada del Tema 1</h2>
+  <p class="lead">Seis criterios que evalúan al estudiante a lo largo de las 3 sesiones + Seminario WIP 1. Cada uno con 4 niveles.</p>
+  <div class="rubric-table">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Criterio</th>
+          <th style="width:18%">Inicial</th>
+          <th style="width:18%">En desarrollo</th>
+          <th style="width:18%">Logrado</th>
+          <th style="width:18%">Sobresaliente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="crit">Elige diseño apropiado</td>
+          <td>Confunde o no justifica</td>
+          <td>Identifica sin justificar</td>
+          <td>Justifica según la pregunta</td>
+          <td>Argumenta por qué otros no sirven</td>
+        </tr>
+        <tr>
+          <td class="crit">Formula PICO</td>
+          <td>Pregunta vaga</td>
+          <td>Elementos presentes sin precisión</td>
+          <td>PICO clara y relevante</td>
+          <td>PICO con especificidad territorial</td>
+        </tr>
+        <tr>
+          <td class="crit">Identifica sesgos del diseño</td>
+          <td>No menciona</td>
+          <td>Sesgos genéricos</td>
+          <td>Específicos del contexto CP colombiano</td>
+          <td>Propone estrategias de control</td>
+        </tr>
+        <tr>
+          <td class="crit">Aplica NECPAL correctamente</td>
+          <td>No aplica o comete errores graves</td>
+          <td>Aplica con apoyo y errores</td>
+          <td>Aplica y calcula prevalencia</td>
+          <td>Aplica, calcula, discute limitaciones</td>
+        </tr>
+        <tr>
+          <td class="crit">Reconoce falacia ecológica</td>
+          <td>La confunde con Simpson</td>
+          <td>La define en abstracto</td>
+          <td>La identifica con datos Ricaurte</td>
+          <td>La explica con ejemplo propio</td>
+        </tr>
+        <tr>
+          <td class="crit">Conecta con tesis</td>
+          <td>Sin conexión</td>
+          <td>Esboza pregunta</td>
+          <td>Pregunta viable con diseño consistente</td>
+          <td>Pregunta + diseño + limitaciones anticipadas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10: CIERRE ============ -->
+<section class="slide" data-slide="10">
+  <div class="slide-kicker">LA APUESTA DE FONDO</div>
+  <h2>Epidemiología con rostro humano</h2>
+  <p class="lead">La ruta integrada no cambia la esencia del curso: la refuerza. Cada instrumento (NECPAL, SISPRO, DANE, AXIS) se subordina a una exigencia epistémica.</p>
+  <div class="closing-quote">"La epidemiología en cuidados paliativos no se aprende memorizando, sino haciéndole preguntas a la realidad territorial colombiana —con María Luisa, con Don Aurelio, con Doña Carmen, con los pacientes reales que las estudiantes atienden— y eligiendo, en cada momento, el método que menos traiciona la pregunta que esa persona trajo consigo."</div>
+  <div class="callout" style="margin-top:30px">
+    <h4>Productos entregados en esta integración</h4>
+    <p style="margin-bottom:6px"><strong>1.</strong> Documento Integrador Pedagógico (Word, ~15 páginas) — marco rector completo con ruta de 3 sesiones, ajustes específicos y rúbrica integrada.</p>
+    <p style="margin-bottom:6px"><strong>2.</strong> Estación 3 versión NECPAL (HTML) — rediseñada con pregunta sorpresa, kappa, prevalencia NECPAL+ y Journal Club AXIS.</p>
+    <p style="margin-bottom:6px"><strong>3.</strong> Presentación HTML de ruta (este archivo) — vista panorámica para compartir con colegas o institución.</p>
+    <p><strong>4.</strong> Ajuste a Slide 20 de la presentación principal de Sesión 6 — tarea WIP 1 como cuarta entrega.</p>
+  </div>
+  <p style="text-align:center;font-size:14px;color:var(--gris-medio);margin-top:30px;font-style:italic">Prof. Jorge Wilhelm Bogoya López · Maestría en Cuidados Paliativos · UAN · Abril 2026</p>
+</section>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav-controls">
+  <button class="nav-btn" id="prevBtn" title="Slide anterior (←)">◀</button>
+  <span class="slide-counter" id="slideCounter">1 / 10</span>
+  <button class="nav-btn" id="nextBtn" title="Slide siguiente (→)">▶</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+let currentSlide = 0;
+
+const progressBar = document.getElementById('progressBar');
+const slideCounter = document.getElementById('slideCounter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function showSlide(index){
+  slides.forEach((s,i) => s.classList.toggle('active', i === index));
+  progressBar.style.width = ((index+1)/totalSlides*100) + '%';
+  slideCounter.textContent = (index+1) + ' / ' + totalSlides;
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === totalSlides-1;
+}
+
+prevBtn.addEventListener('click', () => { if(currentSlide > 0){ currentSlide--; showSlide(currentSlide); } });
+nextBtn.addEventListener('click', () => { if(currentSlide < totalSlides-1){ currentSlide++; showSlide(currentSlide); } });
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight' || e.key === ' '){ if(currentSlide < totalSlides-1){ currentSlide++; showSlide(currentSlide); } e.preventDefault(); }
+  else if(e.key === 'ArrowLeft'){ if(currentSlide > 0){ currentSlide--; showSlide(currentSlide); } e.preventDefault(); }
+  else if(e.key === 'Home'){ currentSlide = 0; showSlide(currentSlide); e.preventDefault(); }
+  else if(e.key === 'End'){ currentSlide = totalSlides-1; showSlide(currentSlide); e.preventDefault(); }
+});
+
+showSlide(0);
+</script>
+
+</body>
+</html>

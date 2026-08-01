@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación 3 v2 — Transversal con NECPAL · Sesión 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracota:#B5532A;
+  --terracota-dark:#8A3F1F;
+  --terracota-light:#D4785A;
+  --arena:#F0E6D2;
+  --arena-light:#F9F5EC;
+  --arena-ultra:#FCFAF4;
+  --salvia:#7B9A7E;
+  --salvia-dark:#4F6B52;
+  --salvia-light:#A8C0AA;
+  --ambar:#D4922B;
+  --ambar-light:#FBE8C4;
+  --rojo-alerta:#A03E2B;
+  --verde-ok:#5A8A5F;
+  --gris-texto:#2C2A26;
+  --gris-medio:#6B6862;
+  --gris-claro:#CCCCCC;
+  --blanco:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Source Sans 3',-apple-system,sans-serif;
+  background:var(--arena-light);
+  color:var(--gris-texto);
+  font-size:16px;line-height:1.6;
+  min-height:100vh;
+  padding:24px 12px 60px;
+}
+.container{max-width:980px;margin:0 auto}
+
+.station-header{
+  background:linear-gradient(135deg,var(--ambar) 0%,#B8781F 100%);
+  color:var(--blanco);
+  padding:28px 36px;border-radius:12px 12px 0 0;
+  position:relative;overflow:hidden;
+}
+.station-header::after{
+  content:"E3";position:absolute;right:36px;top:50%;
+  transform:translateY(-50%);font-family:'Crimson Pro',serif;
+  font-size:120px;font-weight:700;opacity:0.14;line-height:1;
+}
+.station-header .kicker{
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  opacity:.9;margin-bottom:8px;font-weight:600;
+}
+.station-header h1{
+  font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;
+  line-height:1.15;margin-bottom:10px;
+}
+.station-header .version-tag{
+  display:inline-block;background:var(--blanco);color:var(--terracota-dark);
+  padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;
+  letter-spacing:1.5px;margin-bottom:8px;
+}
+.station-header .meta{
+  font-size:14px;opacity:.95;display:flex;gap:24px;flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.progress-wrapper{background:var(--arena);padding:14px 36px}
+.progress-track{height:8px;background:var(--arena-ultra);border-radius:4px;overflow:hidden}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--ambar),var(--terracota));
+  width:0%;transition:width .4s ease;border-radius:4px;
+}
+.progress-label{
+  display:flex;justify-content:space-between;font-size:12px;
+  color:var(--gris-medio);margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+.steps{background:var(--blanco);padding:32px 40px 40px;border-radius:0 0 12px 12px}
+.step{
+  padding-bottom:32px;margin-bottom:32px;
+  border-bottom:1px dashed var(--arena);
+}
+.step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.step.locked{opacity:.35;pointer-events:none;filter:grayscale(.4)}
+.step-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--ambar);color:var(--blanco);
+  font-family:'Crimson Pro',serif;font-weight:700;font-size:18px;
+  margin-right:14px;vertical-align:middle;
+}
+.step-title{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;
+  color:var(--terracota-dark);display:inline-block;vertical-align:middle;
+  line-height:1.2;
+}
+.step-intro{
+  color:var(--gris-medio);font-size:15px;margin:10px 0 18px;
+  padding-left:48px;
+}
+
+.callout{
+  padding:16px 22px;border-radius:8px;margin:14px 0;
+  border-left:4px solid var(--salvia);
+  background:var(--arena-ultra);
+}
+.callout.amber{border-left-color:var(--ambar);background:var(--ambar-light)}
+.callout.alert{border-left-color:var(--rojo-alerta);background:rgba(160,62,43,.06)}
+.callout.terracota{border-left-color:var(--terracota);background:rgba(181,83,42,.06)}
+.callout h4{
+  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.callout.amber h4{color:var(--terracota-dark)}
+.callout.alert h4{color:var(--rojo-alerta)}
+.callout.terracota h4{color:var(--terracota)}
+.callout p{font-size:14px;margin-bottom:6px}
+.callout p:last-child{margin-bottom:0}
+
+/* NECPAL instrument block */
+.necpal-overview{
+  background:linear-gradient(135deg,var(--arena-ultra) 0%,var(--arena) 100%);
+  border:2px solid var(--terracota-light);
+  border-radius:12px;padding:22px 26px;margin:14px 0;
+}
+.necpal-overview h3{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:20px;margin-bottom:10px;
+}
+.necpal-overview .origin{
+  font-size:12px;color:var(--gris-medio);font-style:italic;margin-bottom:16px;
+}
+.necpal-components{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px;
+}
+.necpal-comp{
+  background:var(--blanco);border-radius:8px;padding:14px 16px;
+  border-top:3px solid var(--salvia);
+}
+.necpal-comp.surprise{border-top-color:var(--terracota)}
+.necpal-comp .label{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--salvia-dark);font-weight:700;margin-bottom:6px;
+}
+.necpal-comp.surprise .label{color:var(--terracota)}
+.necpal-comp .title{
+  font-family:'Crimson Pro',serif;font-size:15px;font-weight:600;
+  color:var(--terracota-dark);margin-bottom:4px;
+}
+.necpal-comp .desc{font-size:13px;color:var(--gris-texto);line-height:1.5}
+
+/* Surprise question simulator */
+.surprise-simulator{
+  background:var(--blanco);border:2px solid var(--terracota);
+  border-radius:12px;padding:22px 26px;margin:14px 0;
+  box-shadow:0 3px 14px rgba(181,83,42,.08);
+}
+.surprise-simulator h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:18px;margin-bottom:10px;
+}
+.surprise-question{
+  font-family:'Crimson Pro',serif;font-style:italic;font-size:18px;
+  color:var(--terracota-dark);padding:14px 18px;
+  background:var(--arena-ultra);border-radius:8px;
+  border-left:4px solid var(--salvia);margin:12px 0;
+  line-height:1.5;
+}
+.patient-cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.patient-card{
+  background:var(--arena-ultra);border:1.5px solid var(--arena);
+  border-radius:8px;padding:14px 18px;transition:border-color .2s;
+}
+.patient-card.answered{border-color:var(--salvia-light)}
+.patient-card .patient-info{
+  font-size:13.5px;color:var(--gris-texto);line-height:1.5;margin-bottom:10px;
+}
+.patient-card .patient-info strong{color:var(--terracota-dark)}
+.patient-card .response-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.response-buttons button{
+  padding:8px 16px;border:1.5px solid var(--arena);
+  background:var(--blanco);border-radius:20px;cursor:pointer;
+  font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;
+  color:var(--gris-texto);transition:all .2s;
+}
+.response-buttons button:hover:not(:disabled){
+  background:var(--ambar-light);border-color:var(--ambar);
+}
+.response-buttons button.picked.no-surprise{
+  background:var(--terracota);color:var(--blanco);border-color:var(--terracota-dark);
+}
+.response-buttons button.picked.surprise{
+  background:var(--salvia);color:var(--blanco);border-color:var(--salvia-dark);
+}
+.response-buttons button:disabled{cursor:default;opacity:.7}
+.patient-feedback{
+  margin-top:10px;padding:10px 14px;border-radius:6px;
+  font-size:13px;display:none;line-height:1.5;
+}
+.patient-feedback.show{display:block}
+.patient-feedback.activates{background:rgba(181,83,42,.08);border-left:3px solid var(--terracota);color:var(--terracota-dark)}
+.patient-feedback.no-activates{background:rgba(168,192,170,.1);border-left:3px solid var(--salvia);color:var(--salvia-dark)}
+.patient-feedback strong{color:inherit}
+
+/* Inter-observer kappa calculator */
+.kappa-container{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:22px 26px;margin:14px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+.kappa-container h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:19px;margin-bottom:14px;
+}
+.kappa-grid-wrapper{display:grid;grid-template-columns:1fr 260px;gap:20px}
+.kappa-grid{
+  display:grid;grid-template-columns:120px 1fr 1fr 80px;gap:4px;
+}
+.kappa-grid .cell{
+  padding:10px 12px;text-align:center;border-radius:4px;
+  font-family:'JetBrains Mono',monospace;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+}
+.kappa-grid .label-cell{
+  background:var(--salvia-dark);color:var(--blanco);font-weight:600;font-size:11px;
+  text-align:left;padding:10px 10px;justify-content:flex-start;
+}
+.kappa-grid .header-cell{
+  background:var(--terracota);color:var(--blanco);font-weight:600;font-size:11px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.kappa-grid .data-cell{background:var(--arena-ultra);border:1.5px solid var(--arena)}
+.kappa-grid .data-cell input{
+  width:100%;border:none;background:transparent;
+  font-family:'JetBrains Mono',monospace;font-size:16px;
+  font-weight:700;color:var(--terracota-dark);text-align:center;padding:4px;
+}
+.kappa-grid .data-cell input:focus{outline:none}
+.kappa-grid .total-cell{background:var(--arena);color:var(--gris-texto);font-weight:700}
+.kappa-results{display:flex;flex-direction:column;gap:10px}
+.kappa-card{
+  padding:12px 16px;background:var(--arena-ultra);border-radius:8px;
+  border-left:3px solid var(--terracota);
+}
+.kappa-card .label{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--gris-medio);font-weight:600;
+}
+.kappa-card .value{
+  font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;
+  color:var(--terracota-dark);line-height:1.1;
+}
+.kappa-interpretation{
+  margin-top:12px;padding:14px 18px;border-radius:8px;
+  background:var(--ambar-light);border-left:4px solid var(--ambar);
+  font-size:13.5px;
+}
+.kappa-interpretation strong{color:var(--terracota-dark)}
+
+/* Prevalence calculator */
+.calculator{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:22px 26px;margin:16px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+.calc-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--arena);
+}
+.calc-header h4{font-family:'Crimson Pro',serif;color:var(--terracota);font-size:19px}
+
+.input-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;
+}
+.input-field{display:flex;flex-direction:column;gap:6px}
+.input-field label{
+  font-size:12px;font-weight:600;color:var(--salvia-dark);
+  text-transform:uppercase;letter-spacing:1px;
+}
+.input-field input{
+  width:100%;padding:10px 14px;border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;
+  color:var(--gris-texto);background:var(--arena-ultra);
+}
+.input-field input:focus{outline:none;border-color:var(--ambar);background:var(--blanco)}
+.input-field .hint{font-size:11px;color:var(--gris-medio);font-style:italic}
+
+.calc-result{
+  margin-top:16px;padding:18px 22px;
+  background:linear-gradient(135deg,var(--ambar-light) 0%,rgba(251,232,196,.4) 100%);
+  border:2px solid var(--ambar);border-radius:10px;text-align:center;
+}
+.calc-result .label{
+  font-size:12px;text-transform:uppercase;letter-spacing:2px;
+  color:var(--terracota-dark);font-weight:700;margin-bottom:6px;
+}
+.calc-result .value{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:700;
+  color:var(--terracota-dark);line-height:1.2;
+}
+.calc-result .interpretation{
+  font-size:13px;color:var(--gris-texto);margin-top:10px;line-height:1.5;
+  max-width:560px;margin-left:auto;margin-right:auto;
+}
+
+/* AXIS checklist */
+.axis-intro{
+  background:var(--arena-ultra);border-left:4px solid var(--salvia);
+  padding:16px 20px;border-radius:8px;margin-bottom:16px;
+}
+.axis-intro h4{font-family:'Crimson Pro',serif;color:var(--salvia-dark);font-size:17px;margin-bottom:6px}
+.axis-intro p{font-size:13.5px}
+
+.axis-items{display:flex;flex-direction:column;gap:10px}
+.axis-item{
+  background:var(--blanco);border:1.5px solid var(--arena);
+  border-radius:8px;padding:14px 18px;transition:border-color .2s;
+}
+.axis-item.marked-yes{border-color:var(--verde-ok);background:rgba(90,138,95,.04)}
+.axis-item.marked-no{border-color:var(--rojo-alerta);background:rgba(160,62,43,.04)}
+.axis-item.marked-unclear{border-color:var(--ambar);background:rgba(212,146,43,.04)}
+.axis-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.axis-num{
+  flex-shrink:0;width:24px;height:24px;border-radius:50%;
+  background:var(--salvia-dark);color:var(--blanco);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:11px;font-family:'Source Sans 3',sans-serif;
+}
+.axis-question{flex:1;font-size:13.5px;color:var(--gris-texto);line-height:1.5}
+.axis-options{display:flex;gap:8px;margin-top:6px}
+.axis-options button{
+  padding:6px 14px;border:1.5px solid var(--arena);
+  background:var(--arena-ultra);border-radius:16px;cursor:pointer;
+  font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;
+  color:var(--gris-texto);transition:all .15s;
+}
+.axis-options button:hover{background:var(--arena);border-color:var(--salvia)}
+.axis-options button.picked-yes{background:var(--verde-ok);color:var(--blanco);border-color:var(--verde-ok)}
+.axis-options button.picked-no{background:var(--rojo-alerta);color:var(--blanco);border-color:var(--rojo-alerta)}
+.axis-options button.picked-unclear{background:var(--ambar);color:var(--blanco);border-color:var(--ambar)}
+.axis-summary{
+  background:var(--arena-ultra);padding:14px 18px;border-radius:8px;
+  margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+}
+.axis-summary .stat{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.axis-summary .stat-num{
+  font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;
+}
+.axis-summary .stat-num.yes{color:var(--verde-ok)}
+.axis-summary .stat-num.no{color:var(--rojo-alerta)}
+.axis-summary .stat-num.unclear{color:var(--ambar)}
+.axis-summary .stat-label{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--gris-medio);font-weight:600;
+}
+
+/* Article abstract */
+.article-box{
+  background:var(--arena-ultra);border:1.5px solid var(--arena);
+  border-radius:10px;padding:18px 22px;margin:14px 0;
+}
+.article-box h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-size:16px;margin-bottom:8px;
+}
+.article-box .citation{
+  font-size:11px;color:var(--gris-medio);font-style:italic;margin-bottom:10px;
+}
+.article-box .abstract{
+  background:var(--blanco);padding:14px 16px;border-radius:6px;
+  border-left:3px solid var(--salvia);font-family:'Crimson Pro',serif;
+  font-size:14px;line-height:1.65;color:var(--gris-texto);
+}
+
+/* Bitácora */
+.bitacora{
+  background:var(--arena-ultra);border:2px dashed var(--terracota-light);
+  border-radius:10px;padding:20px 24px;margin:14px 0;
+}
+.bitacora h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.bitacora p{font-size:13.5px;color:var(--gris-medio);margin-bottom:10px}
+.bitacora textarea{
+  width:100%;min-height:90px;padding:12px 14px;
+  border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  resize:vertical;background:var(--blanco);color:var(--gris-texto);
+}
+.bitacora textarea:focus{outline:none;border-color:var(--terracota)}
+
+/* Rubric */
+.rubric{
+  background:var(--blanco);border-radius:10px;padding:22px 26px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);margin:18px 0;
+}
+.rubric h4{font-family:'Crimson Pro',serif;color:var(--terracota);font-size:20px;margin-bottom:14px}
+.rubric table{width:100%;border-collapse:collapse;font-size:13px}
+.rubric th{
+  background:var(--ambar);color:var(--blanco);
+  padding:10px 12px;text-align:left;font-weight:600;font-size:12px;
+}
+.rubric td{padding:9px 12px;border-bottom:1px solid var(--arena);vertical-align:top}
+.rubric tr:last-child td{border-bottom:none}
+.rubric tr:nth-child(even) td{background:var(--arena-ultra)}
+.rubric .criterion{font-weight:600;color:var(--terracota-dark)}
+
+.action-btn{
+  background:var(--ambar);color:var(--blanco);border:none;
+  padding:12px 28px;border-radius:24px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-weight:600;letter-spacing:.5px;cursor:pointer;
+  transition:background .2s;margin-top:10px;
+}
+.action-btn:hover{background:#B8781F}
+.action-btn.ghost{background:transparent;color:var(--terracota);border:1.5px solid var(--terracota)}
+.action-btn.ghost:hover{background:var(--arena);color:var(--terracota-dark)}
+.action-btn.primary{background:var(--terracota)}
+.action-btn.primary:hover{background:var(--terracota-dark)}
+
+.final-actions{
+  display:flex;justify-content:center;gap:14px;margin-top:32px;
+  padding-top:24px;border-top:2px dashed var(--arena);flex-wrap:wrap;
+}
+
+@media print{
+  body{background:var(--blanco)}
+  .step.locked{opacity:1;pointer-events:auto;filter:none}
+  .action-btn,.final-actions{display:none}
+  .station-header::after{display:none}
+  .patient-feedback{display:block !important}
+}
+
+@media (max-width:700px){
+  .station-header{padding:20px 24px}
+  .station-header h1{font-size:26px}
+  .steps{padding:20px}
+  .necpal-components{grid-template-columns:1fr}
+  .input-grid{grid-template-columns:1fr}
+  .kappa-grid-wrapper{grid-template-columns:1fr}
+  .kappa-grid{grid-template-columns:90px 1fr 1fr 60px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="station-header">
+    <div class="kicker">Sesión 6 · 24 abril 2026 · Bloque C</div>
+    <span class="version-tag">VERSIÓN NECPAL</span>
+    <h1>Estación 3<br>Transversal de prevalencia con NECPAL</h1>
+    <div class="meta">
+      <span>⏱ 15 minutos</span>
+      <span>🧰 NECPAL CCOMS-ICO© · AXIS · Cálculo de prevalencia</span>
+      <span>📷 Transversal</span>
+    </div>
+  </header>
+
+  <div class="progress-wrapper">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label">
+      <span>Progreso de la estación</span>
+      <span id="progressText">0 / 6 pasos</span>
+    </div>
+  </div>
+
+  <main class="steps">
+
+    <!-- PASO 1: Introducción a NECPAL -->
+    <section class="step" id="step-1" data-step="1">
+      <h2><span class="step-number">1</span><span class="step-title">NECPAL CCOMS-ICO© — la herramienta central</span></h2>
+      <p class="step-intro">Antes de calcular una prevalencia necesitamos decidir cómo vamos a medir. NECPAL es el instrumento más usado en investigación de prevalencia paliativa en español.</p>
+
+      <div class="callout">
+        <h4>Pregunta vertebral</h4>
+        <p>¿Cómo estimamos, en un servicio real, cuántos pacientes necesitan cuidado paliativo — sin reducir la necesidad a una casilla dicotómica?</p>
+      </div>
+
+      <div class="necpal-overview">
+        <h3>¿Qué es NECPAL CCOMS-ICO©?</h3>
+        <div class="origin">Desarrollado por el Observatorio QUALY / Instituto Catalán de Oncología (Centro Colaborador de la OMS) · Primer instrumento en español para identificar necesidades paliativas en enfermedades crónicas avanzadas · Adaptación transcultural a Colombia: IVC 0.96</div>
+
+        <p style="font-size:14px;color:var(--gris-texto);margin-bottom:10px"><strong>Arquitectura:</strong> combina cuatro componentes. El resultado no es sí/no dicotómico, sino un <em>perfil de necesidad</em> que orienta la acción clínica.</p>
+
+        <div class="necpal-components">
+          <div class="necpal-comp surprise">
+            <div class="label">Componente 1 · punto de entrada</div>
+            <div class="title">Pregunta sorpresa</div>
+            <div class="desc">"¿Me sorprendería que este paciente falleciera en los próximos 12 meses?" Si la respuesta es <em>no me sorprendería</em>, se activa el tamizaje completo.</div>
+          </div>
+          <div class="necpal-comp">
+            <div class="label">Componente 2</div>
+            <div class="title">Demanda y necesidades percibidas</div>
+            <div class="desc">¿El paciente o la familia han solicitado atención paliativa o limitación del esfuerzo terapéutico?</div>
+          </div>
+          <div class="necpal-comp">
+            <div class="label">Componente 3</div>
+            <div class="title">Indicadores generales de severidad</div>
+            <div class="desc">Deterioro funcional, pérdida de peso, hospitalizaciones frecuentes, síndromes geriátricos, dependencia progresiva.</div>
+          </div>
+          <div class="necpal-comp">
+            <div class="label">Componente 4</div>
+            <div class="title">Indicadores específicos por patología</div>
+            <div class="desc">Criterios particulares para oncológica, pulmonar, cardíaca, renal, hepática y neurológica.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout terracota">
+        <h4>Regla pedagógica clave</h4>
+        <p>NECPAL es <strong>cuanti-cualitativo, multifactorial e indicativo</strong> — NO dicotómico. Reducirlo a un checkbox vacía su valor. Un paciente puede ser NECPAL+ con perfil leve o severo; lo que el instrumento produce es una <em>orientación</em>, no un diagnóstico.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(2)">Practicar la pregunta sorpresa →</button>
+    </section>
+
+    <!-- PASO 2: Pregunta sorpresa simulator -->
+    <section class="step locked" id="step-2" data-step="2">
+      <h2><span class="step-number">2</span><span class="step-title">La pregunta sorpresa en acción</span></h2>
+      <p class="step-intro">Cinco pacientes. Para cada uno, decidan si la respuesta activa el tamizaje NECPAL completo o no. Piensen como clínicas experimentadas: esta pregunta apela a la intuición, no a la certeza.</p>
+
+      <div class="surprise-simulator">
+        <h4>Ejercicio: apliquen la pregunta sorpresa</h4>
+        <div class="surprise-question">"¿Me sorprendería que este paciente falleciera en los próximos 12 meses?"</div>
+
+        <div class="patient-cards" id="patientCards"></div>
+
+        <div id="surpriseScore" style="display:none;margin-top:18px;padding:14px 18px;background:var(--arena-ultra);border-radius:8px;text-align:center">
+          <span style="font-family:'Crimson Pro',serif;font-size:20px;font-weight:700;color:var(--terracota-dark)">Pacientes con tamizaje NECPAL activado: <span id="activatedCount">0</span> de 5</span>
+        </div>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(3)">Analizar variabilidad inter-observador →</button>
+    </section>
+
+    <!-- PASO 3: Kappa calculator -->
+    <section class="step locked" id="step-3" data-step="3">
+      <h2><span class="step-number">3</span><span class="step-title">El problema de la concordancia — kappa de Cohen</span></h2>
+      <p class="step-intro">Si la pregunta sorpresa es subjetiva, distintos clínicos pueden responder distinto al mismo paciente. Kappa mide cuánto coinciden más allá del azar. Los estudios españoles reportan kappa ~0.47 (concordancia moderada).</p>
+
+      <div class="callout amber">
+        <h4>Por qué importa la concordancia inter-observador</h4>
+        <p>Si dos clínicos evaluando al mismo paciente obtienen resultados distintos, la prevalencia que calculemos dependerá de quién midió. Reportar kappa en cualquier estudio que use NECPAL es una exigencia metodológica. Sin kappa, la prevalencia es un artefacto del evaluador.</p>
+      </div>
+
+      <div class="kappa-container">
+        <h4>Calculadora: acuerdo entre dos evaluadores (médico vs. enfermera)</h4>
+        <p style="font-size:13px;color:var(--gris-medio);margin-bottom:14px">Datos por defecto: estudio hipotético de 100 pacientes evaluados por un médico y una enfermera con pregunta sorpresa. Modifiquen los valores: vean cómo cambia el kappa.</p>
+
+        <div class="kappa-grid-wrapper">
+          <div class="kappa-grid">
+            <div class="cell"></div>
+            <div class="cell header-cell">Enfermera: No sorprende</div>
+            <div class="cell header-cell">Enfermera: Sí sorprende</div>
+            <div class="cell header-cell">Total</div>
+
+            <div class="cell label-cell">Médico: No sorprende</div>
+            <div class="cell data-cell"><input type="number" id="ka" value="42" min="0" oninput="updateKappa()"></div>
+            <div class="cell data-cell"><input type="number" id="kb" value="14" min="0" oninput="updateKappa()"></div>
+            <div class="cell total-cell" id="kRow1">56</div>
+
+            <div class="cell label-cell">Médico: Sí sorprende</div>
+            <div class="cell data-cell"><input type="number" id="kc" value="9" min="0" oninput="updateKappa()"></div>
+            <div class="cell data-cell"><input type="number" id="kd" value="35" min="0" oninput="updateKappa()"></div>
+            <div class="cell total-cell" id="kRow2">44</div>
+          </div>
+
+          <div class="kappa-results">
+            <div class="kappa-card">
+              <div class="label">Acuerdo observado</div>
+              <div class="value" id="poValue">—</div>
+            </div>
+            <div class="kappa-card">
+              <div class="label">Acuerdo esperado (azar)</div>
+              <div class="value" id="peValue">—</div>
+            </div>
+            <div class="kappa-card">
+              <div class="label">Kappa de Cohen</div>
+              <div class="value" id="kappaValue" style="color:var(--ambar)">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kappa-interpretation" id="kappaInterp">
+          Modifiquen los valores para ver cómo cambia la interpretación. <strong>Escala de Landis y Koch:</strong> &lt;0.20 pobre · 0.21–0.40 leve · 0.41–0.60 moderada · 0.61–0.80 sustancial · &gt;0.80 casi perfecta.
+        </div>
+      </div>
+
+      <div class="callout">
+        <h4>Preguntas para la discusión grupal</h4>
+        <p>Si en su institución dos clínicos evalúan al mismo paciente con NECPAL y obtienen resultados distintos, ¿qué implica para la validez de la prevalencia que reporten? ¿Cómo entrenarían a un equipo para mejorar la concordancia antes de iniciar el estudio?</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(4)">Calcular la prevalencia NECPAL+ →</button>
+    </section>
+
+    <!-- PASO 4: Prevalence with NECPAL -->
+    <section class="step locked" id="step-4" data-step="4">
+      <h2><span class="step-number">4</span><span class="step-title">Calcular prevalencia NECPAL+ con IC 95%</span></h2>
+      <p class="step-intro">Imaginen un estudio transversal en 240 pacientes hospitalizados en el Hospital Regional de Moniquirá. 84 resultaron NECPAL+. Modifiquen los valores: es su estudio.</p>
+
+      <div class="calculator">
+        <div class="calc-header">
+          <h4>Calculadora: prevalencia NECPAL+ e IC 95% (Wald)</h4>
+        </div>
+
+        <div class="input-grid">
+          <div class="input-field">
+            <label for="cal-necpal-pos">Pacientes NECPAL+ (x)</label>
+            <input type="number" id="cal-necpal-pos" value="84" min="0" oninput="updateNecpalPrev()">
+            <div class="hint">Identificados con necesidad paliativa</div>
+          </div>
+          <div class="input-field">
+            <label for="cal-necpal-tot">Total evaluados (n)</label>
+            <input type="number" id="cal-necpal-tot" value="240" min="1" oninput="updateNecpalPrev()">
+            <div class="hint">Pacientes hospitalizados evaluados</div>
+          </div>
+          <div class="input-field">
+            <label for="cal-necpal-z">Z (nivel de confianza)</label>
+            <input type="number" id="cal-necpal-z" value="1.96" step="0.01" oninput="updateNecpalPrev()">
+            <div class="hint">1.96 = 95%</div>
+          </div>
+        </div>
+
+        <div class="calc-result" id="necpalResult"></div>
+      </div>
+
+      <div class="callout terracota">
+        <h4>Interpretación en contexto paliativo colombiano</h4>
+        <p>Con una prevalencia NECPAL+ del 35% (IC95% 29.0–41.0%), el hospital debería tener capacidad instalada para atender aproximadamente a <strong>un tercio de sus pacientes hospitalizados</strong> con abordaje paliativo. Si el equipo de cuidado paliativo solo ve al 5% de los hospitalizados, la brecha es estructural. Esta es exactamente la fotografía que el estudio transversal permite capturar — aunque no explique las causas.</p>
+      </div>
+
+      <div class="callout amber">
+        <h4>Alerta pedagógica de Sesión 5 (OR vs. PR)</h4>
+        <p>Si el estudio compara NECPAL+ entre oncológicos y no oncológicos (por ejemplo 55% vs. 25%) y reporta un <strong>OR</strong>, el OR sobreestimará la razón de prevalencias real (PR = 2.2 vs. OR = 3.7). Con prevalencias superiores al 10%, la medida correcta en transversales es la <strong>razón de prevalencias (PR)</strong>, no el odds ratio.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(5)">Journal Club con AXIS →</button>
+    </section>
+
+    <!-- PASO 5: AXIS mini Journal Club -->
+    <section class="step locked" id="step-5" data-step="5">
+      <h2><span class="step-number">5</span><span class="step-title">Mini Journal Club — lectura crítica con AXIS</span></h2>
+      <p class="step-intro">Lean el resumen del siguiente estudio transversal hipotético y apliquen una versión breve de la herramienta AXIS (Downes et al., 2016). Marquen cada ítem como ✓ Sí, ✗ No o ? Poco claro.</p>
+
+      <div class="article-box">
+        <h4>Prevalencia de necesidad paliativa en un hospital regional de Boyacá</h4>
+        <div class="citation">Construcción pedagógica — no es un paper real publicado. Adaptado para fines didácticos.</div>
+        <div class="abstract">
+          <strong>Objetivo:</strong> Estimar la prevalencia de necesidades paliativas en pacientes hospitalizados en un hospital regional de tercer nivel en Boyacá mediante NECPAL CCOMS-ICO©. <strong>Métodos:</strong> Estudio transversal realizado entre marzo y mayo de 2024. Se evaluó a los pacientes hospitalizados más de 72 horas en servicios médicos. La evaluación fue realizada por enfermeras entrenadas. Se recolectaron edad, sexo, diagnóstico principal y régimen de afiliación. <strong>Resultados:</strong> De 312 pacientes elegibles, 298 fueron evaluados (94.8% de respuesta). La prevalencia NECPAL+ fue del 42.6% (IC95% 36.9–48.4). Los pacientes oncológicos presentaron mayor prevalencia que los no oncológicos (OR 3.8, IC95% 2.1–6.9). <strong>Conclusiones:</strong> Casi la mitad de los pacientes hospitalizados tienen necesidades paliativas no identificadas por los sistemas habituales. Se recomienda la implementación sistemática de NECPAL al ingreso.
+        </div>
+      </div>
+
+      <div class="axis-intro">
+        <h4>Checklist AXIS — versión breve de 8 ítems</h4>
+        <p>La herramienta AXIS completa tiene 20 ítems. Aquí trabajamos con 8 críticos. Cliqueen para marcar cada respuesta.</p>
+      </div>
+
+      <div class="axis-items" id="axisItems"></div>
+
+      <div class="axis-summary" id="axisSummary">
+        <div class="stat"><div class="stat-num yes" id="axisYes">0</div><div class="stat-label">Sí</div></div>
+        <div class="stat"><div class="stat-num no" id="axisNo">0</div><div class="stat-label">No</div></div>
+        <div class="stat"><div class="stat-num unclear" id="axisUnclear">0</div><div class="stat-label">Poco claro</div></div>
+        <div class="stat"><div class="stat-num" id="axisPending" style="color:var(--gris-medio)">8</div><div class="stat-label">Por responder</div></div>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(6)" style="margin-top:16px">Cerrar con bitácora y rúbrica →</button>
+    </section>
+
+    <!-- PASO 6: Bitácora + Rúbrica -->
+    <section class="step locked" id="step-6" data-step="6">
+      <h2><span class="step-number">6</span><span class="step-title">Bitácora y rúbrica</span></h2>
+      <p class="step-intro">Antes de rotar, completen estas tres entradas. Luego revisen con qué criterios serán evaluadas.</p>
+
+      <div class="bitacora">
+        <h4>Pregunta sorpresa en tu institución</h4>
+        <p><strong>Piensen en un paciente real de su servicio.</strong> Si hoy aplicaran la pregunta sorpresa, ¿qué respondería? ¿Por qué? ¿Qué activaría en el sistema de cuidado si esa respuesta se registrara?</p>
+        <textarea id="bit-sorpresa" placeholder="Un paciente de mi servicio que me viene a la mente es... Si aplicara la pregunta sorpresa hoy, respondería... porque..."></textarea>
+      </div>
+
+      <div class="bitacora">
+        <h4>El ángulo muerto del transversal</h4>
+        <p>Aunque NECPAL sea riguroso, el diseño transversal tiene <strong>sesgos inherentes</strong>. ¿Cuál les parece más importante considerar en su contexto: sesgo de supervivencia, de prevalencia-incidencia (Neyman), de corte temporal, o variabilidad inter-observador?</p>
+        <textarea id="bit-sesgo" placeholder="El sesgo más importante en mi contexto es... porque..."></textarea>
+      </div>
+
+      <div class="bitacora">
+        <h4>Hacia el mini-protocolo WIP 1</h4>
+        <p>Esta estación les entrega los elementos para empezar su <strong>mini-protocolo de investigación WIP 1</strong> (entrega semana 4). Escriban en una frase su pregunta PICO provisional sobre prevalencia NECPAL+ en su servicio.</p>
+        <textarea id="bit-wip" placeholder="Mi pregunta PICO es: ¿En [P=población], cuál es la prevalencia de NECPAL+ [I=condición] medida con [instrumento], [O=resultado principal]?"></textarea>
+      </div>
+
+      <div class="rubric">
+        <h4>Rúbrica Estación 3 v2 (2 puntos)</h4>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">Criterio</th>
+              <th style="width:24%">Logrado (0.5)</th>
+              <th style="width:24%">En desarrollo (0.3)</th>
+              <th style="width:24%">No logrado (0.1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="criterion">Aplicación correcta de pregunta sorpresa</td>
+              <td>Identifica los 3 pacientes con tamizaje activado con justificación</td>
+              <td>Identifica con dudas pero comprende el umbral</td>
+              <td>Aplica mecánicamente sin comprender el uso</td>
+            </tr>
+            <tr>
+              <td class="criterion">Interpretación de kappa</td>
+              <td>Interpreta con la escala de Landis y Koch y conecta con la validez</td>
+              <td>Interpreta sin conectar con validez</td>
+              <td>No interpreta o malentiende el valor</td>
+            </tr>
+            <tr>
+              <td class="criterion">Cálculo de prevalencia con IC 95%</td>
+              <td>Correcto con interpretación en contexto paliativo</td>
+              <td>Cálculo correcto, interpretación débil</td>
+              <td>Error aritmético o sin interpretación</td>
+            </tr>
+            <tr>
+              <td class="criterion">Lectura crítica con AXIS</td>
+              <td>Identifica correctamente al menos 6 de 8 ítems con justificación</td>
+              <td>Identifica 4–5 ítems</td>
+              <td>Menos de 4 ítems o sin justificación</td>
+            </tr>
+            <tr>
+              <td class="criterion">Bitácora WIP 1 con PICO</td>
+              <td>Formula PICO específica con instrumento y contexto propio</td>
+              <td>PICO parcial o genérica</td>
+              <td>Sin formulación o sin elementos PICO</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout terracota">
+        <h4>Principio rector</h4>
+        <p>Saber calcular es necesario. Saber <strong>qué mide el instrumento, cómo varía entre observadores, y qué queda fuera de la fotografía</strong> es lo que distingue a una epidemióloga que entiende el transversal de una que lo usa como receta.</p>
+      </div>
+
+      <div class="final-actions">
+        <button class="action-btn ghost" onclick="window.print()">🖨 Imprimir mi bitácora</button>
+        <button class="action-btn primary" onclick="alert('¡Listas para la siguiente estación! Rota el grupo al siguiente color.')">He terminado la estación ✓</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:var(--gris-medio);font-size:12px;font-style:italic">
+    Epidemiología del Cuidado Paliativo · UAN · Maestría en Cuidados Paliativos · Sesión 6 — 24 abril 2026 · Versión NECPAL
+  </footer>
+</div>
+
+<script>
+// =================================================
+// STEP UNLOCKING
+// =================================================
+let currentStep = 1;
+const totalSteps = 6;
+
+function unlockStep(n){
+  const step = document.getElementById('step-'+n);
+  if(!step) return;
+  step.classList.remove('locked');
+  currentStep = Math.max(currentStep, n);
+  updateProgress();
+  step.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function updateProgress(){
+  const pct = (currentStep / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = currentStep + ' / ' + totalSteps + ' pasos';
+}
+updateProgress();
+
+// =================================================
+// SURPRISE QUESTION SIMULATOR
+// =================================================
+const patients = [
+  {
+    id:1,
+    info:'<strong>Paciente A</strong> — Mujer de 78 años con EPOC GOLD D, dos hospitalizaciones por exacerbación en los últimos 6 meses. Índice de Charlson ajustado 7. Requiere oxígeno domiciliario 24 horas. Dependiente para 3 de 6 actividades básicas.',
+    activates: true,
+    explanation: 'No me sorprendería. EPOC avanzada, hospitalizaciones recurrentes, dependencia funcional y oxígeno-dependencia son criterios clásicos que orientan a deterioro progresivo.'
+  },
+  {
+    id:2,
+    info:'<strong>Paciente B</strong> — Hombre de 45 años, hospitalizado por colecistitis aguda, sin otros antecedentes. Responde a antibióticos. Alta prevista en 72 horas.',
+    activates: false,
+    explanation: 'Me sorprendería. Patología aguda autolimitada, sin enfermedad crónica avanzada. No cumple criterio de sospecha para tamizaje NECPAL.'
+  },
+  {
+    id:3,
+    info:'<strong>Paciente C</strong> — Mujer de 52 años con cáncer de mama metastásico, tres líneas de quimioterapia, progresión ósea y hepática documentada hace un mes. ECOG 3. Pérdida de peso del 12% en 6 meses.',
+    activates: true,
+    explanation: 'No me sorprendería. Enfermedad oncológica avanzada con progresión documentada, ECOG alto y pérdida significativa de peso. Cumple criterios específicos oncológicos del NECPAL.'
+  },
+  {
+    id:4,
+    info:'<strong>Paciente D</strong> — Hombre de 83 años, Wayúu, residente rural en La Guajira, ingresa por insuficiencia cardíaca descompensada NYHA IV. Tercera hospitalización en el año. Edemas intratables, creatinina 2.8, fracción de eyección 22%.',
+    activates: true,
+    explanation: 'No me sorprendería. ICC clase IV con hospitalizaciones frecuentes, disfunción renal asociada, refractario a tratamiento óptimo. Además, contexto estructural de acceso limitado agrava la situación.'
+  },
+  {
+    id:5,
+    info:'<strong>Paciente E</strong> — Mujer de 28 años con diabetes tipo 1 bien controlada, HbA1c 6.8%, sin complicaciones. Ingresa por fractura de tibia por traumatismo deportivo.',
+    activates: false,
+    explanation: 'Me sorprendería. Paciente joven con enfermedad crónica controlada y lesión traumática aguda. No hay criterios de progresión ni severidad que justifiquen tamizaje paliativo.'
+  }
+];
+
+const patientCards = document.getElementById('patientCards');
+const surpriseState = {};
+
+patients.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'patient-card';
+  card.id = 'patient-'+p.id;
+  card.innerHTML = `
+    <div class="patient-info">${p.info}</div>
+    <div class="response-buttons">
+      <button data-response="no-surprise" onclick="pickSurprise(${p.id},'no-surprise')">No me sorprendería → activa tamizaje</button>
+      <button data-response="surprise" onclick="pickSurprise(${p.id},'surprise')">Me sorprendería → NO activa</button>
+    </div>
+    <div class="patient-feedback" id="patient-feedback-${p.id}"></div>
+  `;
+  patientCards.appendChild(card);
+});
+
+function pickSurprise(pid, response){
+  if(surpriseState[pid]) return;
+  const p = patients.find(x => x.id === pid);
+  const card = document.getElementById('patient-'+pid);
+  const feedback = document.getElementById('patient-feedback-'+pid);
+  const buttons = card.querySelectorAll('.response-buttons button');
+
+  // Map response: no-surprise == "would not surprise me" == activates tamizaje
+  const activatesChosen = (response === 'no-surprise');
+  surpriseState[pid] = {response, correct: activatesChosen === p.activates};
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if(btn.dataset.response === response){
+      btn.classList.add('picked', response);
+    }
+  });
+  card.classList.add('answered');
+
+  // Feedback regardless of correctness because this is a judgment exercise
+  if(activatesChosen === p.activates){
+    feedback.className = p.activates ? 'patient-feedback activates show' : 'patient-feedback no-activates show';
+    feedback.innerHTML = `<strong>Buena intuición clínica.</strong> ${p.explanation}`;
+  } else {
+    feedback.className = 'patient-feedback activates show';
+    feedback.innerHTML = `<strong>Discutible — la intuición experta suele decir:</strong> ${p.explanation}`;
+  }
+
+  // Update counter
+  const activatedCount = Object.values(surpriseState).filter((s,idx) => {
+    return s.response === 'no-surprise';
+  }).length;
+  document.getElementById('activatedCount').textContent = activatedCount;
+
+  if(Object.keys(surpriseState).length === patients.length){
+    document.getElementById('surpriseScore').style.display = 'block';
+  }
+}
+
+// =================================================
+// KAPPA CALCULATOR
+// =================================================
+function updateKappa(){
+  const a = parseFloat(document.getElementById('ka').value);
+  const b = parseFloat(document.getElementById('kb').value);
+  const c = parseFloat(document.getElementById('kc').value);
+  const d = parseFloat(document.getElementById('kd').value);
+
+  if(isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) return;
+
+  const n = a+b+c+d;
+  if(n === 0) return;
+
+  const row1 = a+b, row2 = c+d;
+  const col1 = a+c, col2 = b+d;
+  document.getElementById('kRow1').textContent = row1;
+  document.getElementById('kRow2').textContent = row2;
+
+  // Observed agreement
+  const po = (a+d)/n;
+  // Expected agreement
+  const pe = ((row1*col1) + (row2*col2)) / (n*n);
+  // Kappa
+  const kappa = (po - pe) / (1 - pe);
+
+  document.getElementById('poValue').textContent = po.toFixed(3);
+  document.getElementById('peValue').textContent = pe.toFixed(3);
+  document.getElementById('kappaValue').textContent = isFinite(kappa) ? kappa.toFixed(3) : '—';
+
+  // Interpretation (Landis & Koch)
+  let interp = '';
+  let color = 'var(--ambar)';
+  if(!isFinite(kappa)){
+    interp = 'Concordancia no computable (acuerdo perfecto o valores inválidos).';
+  } else if(kappa < 0.20){
+    interp = '<strong>Pobre</strong> — los evaluadores prácticamente no coinciden más allá del azar. El instrumento necesita replantearse o el entrenamiento es insuficiente.';
+    color = 'var(--rojo-alerta)';
+  } else if(kappa < 0.40){
+    interp = '<strong>Leve</strong> — coincidencia baja. Revisar el entrenamiento de los evaluadores antes de iniciar el estudio.';
+    color = 'var(--rojo-alerta)';
+  } else if(kappa < 0.60){
+    interp = '<strong>Moderada</strong> — coincidencia aceptable para estudios exploratorios. Es el rango típico reportado con NECPAL (kappa ~0.47 en estudios españoles).';
+    color = 'var(--ambar)';
+  } else if(kappa < 0.80){
+    interp = '<strong>Sustancial</strong> — coincidencia alta. Apropiada para investigación robusta.';
+    color = 'var(--verde-ok)';
+  } else {
+    interp = '<strong>Casi perfecta</strong> — coincidencia excelente. Sospechar sobreentrenamiento o selección de casos extremos si el valor es muy alto.';
+    color = 'var(--verde-ok)';
+  }
+  document.getElementById('kappaValue').style.color = color;
+  const interpBox = document.getElementById('kappaInterp');
+  interpBox.innerHTML = interp + '<br><br><strong>Escala de Landis y Koch:</strong> &lt;0.20 pobre · 0.21–0.40 leve · 0.41–0.60 moderada · 0.61–0.80 sustancial · &gt;0.80 casi perfecta.';
+}
+updateKappa();
+
+// =================================================
+// PREVALENCE CALCULATOR
+// =================================================
+function updateNecpalPrev(){
+  const x = parseFloat(document.getElementById('cal-necpal-pos').value);
+  const n = parseFloat(document.getElementById('cal-necpal-tot').value);
+  const z = parseFloat(document.getElementById('cal-necpal-z').value);
+
+  if(isNaN(x) || isNaN(n) || isNaN(z) || n <= 0 || x < 0 || x > n){
+    document.getElementById('necpalResult').innerHTML = '<div class="label">Esperando datos válidos</div><div class="value" style="font-size:16px">Ingresen valores (0 ≤ NECPAL+ ≤ total)</div>';
+    return;
+  }
+
+  const P = x/n;
+  const se = Math.sqrt(P*(1-P)/n);
+  const margin = z*se;
+  const lower = Math.max(0, P-margin);
+  const upper = Math.min(1, P+margin);
+
+  const Ppct = (P*100).toFixed(1);
+  const lpct = (lower*100).toFixed(1);
+  const upct = (upper*100).toFixed(1);
+
+  document.getElementById('necpalResult').innerHTML = `
+    <div class="label">Prevalencia NECPAL+</div>
+    <div class="value">${Ppct}%<br>IC 95% [${lpct}% ; ${upct}%]</div>
+    <div class="interpretation">
+      De cada 100 pacientes hospitalizados, aproximadamente <strong>${Math.round(P*100)}</strong> tienen identificación positiva de necesidad paliativa. Con 95% de confianza, la prevalencia poblacional está entre <strong>${lpct}%</strong> y <strong>${upct}%</strong>. Este es un punto de partida para estimar la brecha con la capacidad instalada del servicio de CP.
+    </div>
+  `;
+}
+updateNecpalPrev();
+
+// =================================================
+// AXIS CHECKLIST (8 items version)
+// =================================================
+const axisItems = [
+  {id:1, text:"¿Los objetivos y la pregunta de investigación están claramente definidos?"},
+  {id:2, text:"¿El diseño del estudio es apropiado para responder la pregunta?"},
+  {id:3, text:"¿El tamaño muestral está justificado (cálculo formal)?"},
+  {id:4, text:"¿La población objetivo (base del muestreo) está claramente definida?"},
+  {id:5, text:"¿Las mediciones (instrumentos, escalas) son reproducibles y fiables? ¿Se reporta concordancia inter-observador?"},
+  {id:6, text:"¿Se discuten o abordan los sesgos propios del diseño transversal (supervivencia, Neyman)?"},
+  {id:7, text:"¿Se usa la medida apropiada (razón de prevalencias cuando el desenlace es frecuente), o se reporta OR inapropiado?"},
+  {id:8, text:"¿Las conclusiones están respaldadas por los resultados y no sobreextienden la inferencia?"}
+];
+
+const axisContainer = document.getElementById('axisItems');
+const axisState = {};
+
+axisItems.forEach(item => {
+  const el = document.createElement('div');
+  el.className = 'axis-item';
+  el.id = 'axis-'+item.id;
+  el.innerHTML = `
+    <div class="axis-header">
+      <div class="axis-num">${item.id}</div>
+      <div class="axis-question">${item.text}</div>
+    </div>
+    <div class="axis-options">
+      <button onclick="markAxis(${item.id},'yes')">✓ Sí</button>
+      <button onclick="markAxis(${item.id},'no')">✗ No</button>
+      <button onclick="markAxis(${item.id},'unclear')">? Poco claro</button>
+    </div>
+  `;
+  axisContainer.appendChild(el);
+});
+
+function markAxis(id, value){
+  axisState[id] = value;
+  const el = document.getElementById('axis-'+id);
+  el.classList.remove('marked-yes','marked-no','marked-unclear');
+  el.classList.add('marked-'+value);
+  const buttons = el.querySelectorAll('.axis-options button');
+  buttons.forEach(b => b.classList.remove('picked-yes','picked-no','picked-unclear'));
+  const idx = value === 'yes' ? 0 : value === 'no' ? 1 : 2;
+  buttons[idx].classList.add('picked-'+value);
+  updateAxisSummary();
+}
+
+function updateAxisSummary(){
+  const values = Object.values(axisState);
+  const yes = values.filter(v => v === 'yes').length;
+  const no = values.filter(v => v === 'no').length;
+  const unclear = values.filter(v => v === 'unclear').length;
+  const pending = axisItems.length - values.length;
+  document.getElementById('axisYes').textContent = yes;
+  document.getElementById('axisNo').textContent = no;
+  document.getElementById('axisUnclear').textContent = unclear;
+  document.getElementById('axisPending').textContent = pending;
+}
+</script>
+
+</body>
+</html>
