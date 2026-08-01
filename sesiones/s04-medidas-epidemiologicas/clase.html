@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 4 · Medidas de frecuencia, asociación e impacto — Epidemiología del Cuidado Paliativo</title>
+<!-- ============================================================================
+     Sesión 4 · 20 de marzo de 2026 · Unidad 2 · segundo corte
+     Homologada al sistema de diseño del curso en julio de 2026:
+       · fuera Google Fonts y Chart.js → fuentes del sistema y SVG en línea
+       · paleta propia mapeada a los tokens de _shared/tokens.css
+     Ver CLAUDE.md (regla de portabilidad) y _shared/README.md.
+     ========================================================================= -->
+<style>
+:root {
+  /* === tokens.css · sistema de diseño del curso. NO MODIFICAR LOS HEX ===== */
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --shadow-medium:0 6px 20px rgba(45,45,45,.12);
+  --radius:12px; --radius-sm:8px;
+
+  /* Acento de la Unidad 2 (sesiones 4 y 5): ámbar */
+  --acento:      var(--ambar);
+  --acento-dark: var(--ambar-dark);
+  --acento-soft: var(--ambar-soft);
+
+  /* --- Alias heredados de la versión original de esta sesión --------------
+     Se conservan los NOMBRES para no tocar las ~1.900 líneas de reglas que
+     ya los usan, pero apuntan a los tokens del curso. Así la homologación
+     es un solo bloque y no una reescritura que arriesgue el contenido.
+     El antiguo verde azulado pasa a la rampa ámbar, que es el color de la
+     Unidad 2; se usan los tonos oscuros donde había texto blanco encima,
+     para no perder contraste.                                              */
+  --sand:            var(--crema);
+  --sand-dark:       var(--arena-soft);
+  --terracotta:      var(--terracota);
+  --terracotta-light:var(--terracota-soft);
+  --terracotta-dark: var(--terracota-dark);
+  --teal:            var(--ambar-dark);
+  --teal-light:      var(--ambar-soft);
+  --teal-dark:       var(--ambar-deep);
+  --sage:            var(--salvia);
+  --sage-light:      var(--salvia-soft);
+  --amber:           var(--ambar);
+  --amber-light:     var(--ambar-soft);
+  --gray:            var(--gris);
+  --gray-light:      var(--gris-claro);
+  --white:           var(--blanco);
+
+  /* Fuentes del sistema: Google Fonts rompe la regla de uso sin conexión */
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --mono:  'Courier New', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 18px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--sand);
+  color: var(--charcoal);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 8vw;
+  background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal) 40%, var(--sage) 100%);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 80vw;
+  height: 80vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.15;
+  max-width: 800px;
+  animation: fadeUp 0.8s ease 0.1s both;
+}
+
+.hero .subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 300;
+  opacity: 0.85;
+  margin-top: 1rem;
+  max-width: 650px;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.hero-stat .num {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.hero-stat .lbl {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  max-width: 160px;
+  margin-top: 4px;
+}
+
+.hero-stat .src {
+  font-size: 0.65rem;
+  opacity: 0.5;
+  margin-top: 2px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  animation: bounce 2s infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ═══ STICKY NAV ═══ */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--sand-dark);
+  padding: 0 4vw;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.nav-btn {
+  padding: 14px 20px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gray);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover { color: var(--teal); }
+.nav-btn.active { color: var(--teal-dark); border-bottom-color: var(--terracotta); }
+
+.nav-progress {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--gray-light);
+  white-space: nowrap;
+  padding-right: 12px;
+}
+
+/* ═══ CONTENT ═══ */
+.content {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+}
+
+/* ═══ SECTION ═══ */
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 60px;
+}
+
+.section-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--teal);
+  color: var(--white);
+  padding: 6px 18px 6px 12px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+}
+
+.section-phase .phase-num {
+  background: rgba(255,255,255,0.25);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+h2.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: var(--charcoal);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.section-time {
+  font-size: 0.82rem;
+  color: var(--gray-light);
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--teal-dark);
+  margin: 2rem 0 0.8rem;
+}
+
+p { margin-bottom: 1rem; }
+
+/* ═══ ACCORDION ═══ */
+.accordion {
+  border: 1px solid var(--sand-dark);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  background: var(--white);
+}
+
+.accordion-item { border-bottom: 1px solid var(--sand-dark); }
+.accordion-item:last-child { border-bottom: none; }
+
+.accordion-header {
+  width: 100%;
+  padding: 18px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.accordion-header:hover { background: var(--sand); }
+
+.accordion-header .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.accordion-header .arrow {
+  margin-left: auto;
+  font-size: 1.2rem;
+  color: var(--gray-light);
+  transition: transform 0.3s;
+}
+
+.accordion-item.open .accordion-header .arrow { transform: rotate(180deg); }
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.accordion-item.open .accordion-body {
+  max-height: 3000px;
+  padding: 0 24px 24px;
+}
+
+/* ═══ SPECIAL ELEMENTS ═══ */
+.narrative {
+  background: var(--teal-light);
+  border-left: 4px solid var(--teal);
+  padding: 1.2rem 1.5rem;
+  border-radius: 0 10px 10px 0;
+  margin: 1.2rem 0;
+  font-style: italic;
+  font-size: 1.02rem;
+}
+
+.question {
+  background: var(--amber-light);
+  border-left: 4px solid var(--amber);
+  padding: 1.2rem 1.5rem;
+  border-radius: 0 10px 10px 0;
+  margin: 1.2rem 0;
+  font-weight: 500;
+}
+
+.warning {
+  background: var(--terracotta-light);
+  border-left: 4px solid var(--terracotta);
+  padding: 1.2rem 1.5rem;
+  border-radius: 0 10px 10px 0;
+  margin: 1.2rem 0;
+}
+
+.formula {
+  background: var(--white);
+  border: 2px solid var(--teal);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 1rem;
+  text-align: center;
+  color: var(--teal-dark);
+  margin: 1rem 0;
+}
+
+.formula .note {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--gray);
+  margin-top: 6px;
+}
+
+.insight {
+  background: linear-gradient(135deg, var(--teal-light), var(--sage-light));
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.insight .tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+
+/* Cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+.card .big { font-family: var(--serif); font-size: 2.8rem; color: var(--teal); line-height: 1; }
+.card .big.amber { color: var(--terracotta); }
+.card .lbl { font-size: 0.85rem; color: var(--gray); margin-top: 6px; }
+.card .src { font-size: 0.7rem; color: var(--gray-light); margin-top: 6px; font-style: italic; }
+
+/* Character */
+.character {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-left: 5px solid var(--teal);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.character.aurelio { border-left-color: var(--amber); }
+
+.character .avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.character .name { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 4px; }
+
+/* Cascade */
+.cascade-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0;
+  gap: 4px;
+}
+
+.cascade-bar {
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: transform 0.2s;
+}
+
+.cascade-bar:hover { transform: scale(1.02); }
+
+.cascade-arrow { color: var(--gray-light); font-size: 1.2rem; }
+
+/* Table */
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+
+table.styled {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table.styled thead { background: var(--teal); color: var(--white); }
+table.styled th { padding: 12px 16px; font-weight: 600; text-align: center; }
+table.styled td { padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--sand-dark); }
+table.styled tbody tr:hover { background: var(--teal-light); }
+table.styled .rh { background: var(--sand); font-weight: 600; text-align: left; color: var(--teal-dark); }
+
+/* Chart */
+.chart-wrap {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+
+.chart-title {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.chart-note {
+  font-size: 0.72rem;
+  color: var(--gray);
+  line-height: 1.5;
+  margin-top: 0.75rem;
+  max-width: 68ch;
+}
+
+/* Rótulos de honestidad de datos — obligatorios cuando la cifra no es oficial.
+   Ver CLAUDE.md, reglas de contenido pedagógico. */
+.rotulo {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15em 0.55em;
+  border-radius: 4px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.rotulo--didactico { background: var(--salvia-soft); color: var(--salvia-dark); }
+.rotulo--verificar { background: var(--ambar-soft);  color: var(--ambar-deep); }
+
+/* Calculator */
+.calculator {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 2px solid var(--teal-light);
+}
+
+.calculator h3 { margin-top: 0; }
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 1rem 0;
+  border: 2px solid var(--teal);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calc-grid .cell {
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--sand-dark);
+}
+
+.calc-grid .cell.header { background: var(--teal); color: var(--white); font-weight: 600; font-size: 0.85rem; }
+.calc-grid .cell.row-h { background: var(--teal-light); font-weight: 600; color: var(--teal-dark); font-size: 0.85rem; }
+
+.calc-grid input {
+  width: 80px;
+  padding: 8px;
+  border: 2px solid var(--sand-dark);
+  border-radius: 6px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  color: var(--charcoal);
+}
+
+.calc-grid input:focus { border-color: var(--teal); outline: none; }
+
+.calc-btn {
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.calc-btn:hover { background: var(--teal-dark); }
+.calc-btn:active { transform: scale(0.97); }
+
+.calc-results {
+  display: none;
+  margin-top: 1.5rem;
+}
+
+.calc-results.show { display: block; }
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--sand-dark);
+}
+
+.result-row .r-label { font-weight: 600; color: var(--teal-dark); }
+.result-row .r-value { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; }
+
+/* Footer nav */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--sand-dark);
+}
+
+.fn-btn {
+  padding: 12px 24px;
+  border: 2px solid var(--teal);
+  border-radius: 8px;
+  background: none;
+  color: var(--teal);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fn-btn:hover { background: var(--teal); color: var(--white); }
+.fn-btn.primary { background: var(--teal); color: var(--white); }
+.fn-btn.primary:hover { background: var(--teal-dark); }
+
+/* Scroll top */
+#scrollTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.2s;
+  z-index: 90;
+}
+
+#scrollTop.show { opacity: 1; }
+#scrollTop:hover { transform: scale(1.1); }
+
+/* Print */
+@media print {
+  .sticky-nav, #scrollTop, .hero-scroll { display: none; }
+  .hero { min-height: auto; padding: 2rem; }
+  .accordion-body { max-height: none !important; padding: 0 24px 24px !important; }
+}
+
+@media (max-width: 768px) {
+  html { font-size: 16px; }
+  .hero-stats { flex-direction: column; gap: 1.5rem; }
+  .cards { grid-template-columns: 1fr; }
+  .content { padding: 2rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero" id="top">
+  <div class="hero-tag">Universidad Antonio Nariño · Maestría en Cuidados Paliativos · Unidad 2 · Sesión 4</div>
+  <h1>Cuando medir es hacer visible</h1>
+  <div class="subtitle">Medidas de frecuencia, asociación e impacto en epidemiología de cuidados paliativos — 20 de marzo de 2026</div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">73,5M</div>
+      <div class="lbl">Personas con sufrimiento grave asociado a salud en el mundo</div>
+      <div class="src">Knaul et al., Lancet Global Health, 2025</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">~250K</div>
+      <div class="lbl">Adultos que necesitan CP anualmente en Colombia</div>
+      <div class="src">Pastrana et al., JPSM, 2022</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">12%</div>
+      <div class="lbl">De personas con sufrimiento grave que reciben CP en el mundo</div>
+      <div class="src">Lancet, 2025</div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ Desplazar para comenzar</div>
+</div>
+
+<!-- ═══════ STICKY NAV ═══════ -->
+<div class="sticky-nav" id="stickyNav">
+  <button class="nav-btn active" onclick="goTo('apertura')">① Apertura</button>
+  <button class="nav-btn" onclick="goTo('prevalencia')">② Prevalencia</button>
+  <button class="nav-btn" onclick="goTo('incidencia')">③ Incidencia</button>
+  <button class="nav-btn" onclick="goTo('mortalidad')">④ Mortalidad</button>
+  <button class="nav-btn" onclick="goTo('actividad')">⑤ Actividad</button>
+  <button class="nav-btn" onclick="goTo('puente')">⑥ Asociación</button>
+  <button class="nav-btn" onclick="goTo('taller')">⑦ Impacto + PBL</button>
+  <button class="nav-btn" onclick="goTo('tumaria')">⑧ Tu María Luisa</button>
+  <button class="nav-btn" onclick="goTo('cierre')">⑨ Cierre</button>
+  <div class="nav-progress" id="navProgress">0%</div>
+</div>
+
+<!-- ═══════ CONTENT ═══════ -->
+<div class="content">
+
+<!-- APERTURA -->
+<div class="section" id="apertura">
+  <div class="section-phase"><div class="phase-num">1</div> APERTURA REFLEXIVA</div>
+  <h2 class="section-title">La necesidad de medir</h2>
+  <div class="section-time">La necesidad de medir</div>
+
+  <div class="character">
+    <div class="avatar" style="background:var(--teal-light);color:var(--teal);">👩</div>
+    <div>
+      <div class="name" style="color:var(--teal);">María Luisa</div>
+      <p style="margin:0;font-size:0.9rem;">58 años · Zona rural del Tolima · Cáncer de cuello uterino diagnosticado tardíamente · Régimen subsidiado · Sin acceso a opioides · 4 horas del hospital más cercano.</p>
+    </div>
+  </div>
+
+  <div class="narrative">
+    La Secretaría de Salud del Tolima los contrata para responder una sola pregunta: <strong>¿cuántas personas como María Luisa hay en este momento en el departamento?</strong> La Secretaría necesita ese número para pedir recursos al Ministerio. Sin el número, María Luisa no existe para el presupuesto.
+  </div>
+
+  <div class="character aurelio">
+    <div class="avatar" style="background:var(--amber-light);color:var(--amber);">👴</div>
+    <div>
+      <div class="name" style="color:var(--amber);">Don Aurelio</div>
+      <p style="margin:0;font-size:0.9rem;">74 años · Comunidad Wayúu, La Guajira · EPOC avanzado · Barrera lingüística (wayuunaiki) · Sin registro en RIPS como paciente paliativo.</p>
+    </div>
+  </div>
+
+  <div class="narrative">
+    La Secretaría de La Guajira hace la misma pregunta sobre Don Aurelio. Pero él nunca fue registrado como paciente paliativo. Su EPOC aparece como "insuficiencia respiratoria". <strong>¿Cómo contamos a alguien que el sistema nunca vio?</strong>
+  </div>
+
+  <div class="question" style="text-align:center;font-size:1.15rem;">
+    ¿Cómo convertimos la experiencia de sufrimiento en un dato que el sistema pueda ver — y qué decisiones cambian cuando medimos bien?
+  </div>
+
+  <div class="cascade-visual">
+    <div class="cascade-bar" style="background:var(--teal);width:95%;">Carga de enfermedad (todas las muertes)</div>
+    <div class="cascade-arrow">▼</div>
+    <div class="cascade-bar" style="background:var(--teal);opacity:0.8;width:78%;">Necesidad estimada de CP (41% de muertes)</div>
+    <div class="cascade-arrow">▼</div>
+    <div class="cascade-bar" style="background:var(--sage);width:55%;">Cobertura estimada de CP</div>
+    <div class="cascade-arrow">▼</div>
+    <div class="cascade-bar" style="background:var(--amber);width:38%;">Brecha de acceso</div>
+    <div class="cascade-arrow">▼</div>
+    <div class="cascade-bar" style="background:var(--terracotta);width:24%;">Calidad de muerte</div>
+  </div>
+  <p style="text-align:center;font-size:0.8rem;color:var(--gray-light);">La cascada de necesidad paliativa insatisfecha — Hoy aprendemos a <strong>medir cada escalón</strong></p>
+</div>
+
+<!-- PREVALENCIA -->
+<div class="section" id="prevalencia">
+  <div class="section-phase"><div class="phase-num">2a</div> DESARROLLO CONCEPTUAL</div>
+  <h2 class="section-title">Prevalencia</h2>
+  <div class="section-time">¿Cuántas personas como María Luisa hay AHORA MISMO?</div>
+
+  <div class="narrative">
+    La pregunta era: ¿cuántas personas HAY AHORA MISMO con una condición que requiere cuidados paliativos? No cuántas van a enfermar. No cuántas murieron. Cuántas <strong>existen</strong>. Esa pregunta tiene nombre: <strong>prevalencia</strong>.
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">📐</span>
+        Fundamento: razón vs. proporción
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>Toda medida de frecuencia es una <strong>razón</strong>: un numerador dividido por un denominador. Pero hay una diferencia crucial:</p>
+        <p>En una <strong>proporción</strong>, el numerador está <em>incluido</em> dentro del denominador (ej.: 40 enfermos / 200 personas = 0,20). En una <strong>razón pura</strong>, no lo está (ej.: 40 mujeres / 160 hombres = 0,25). La prevalencia es una proporción — sin dimensiones, entre 0 y 1.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">📸</span>
+        Tres formas de medir la prevalencia
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="cards">
+          <div class="card" style="border-top:3px solid var(--teal);">
+            <strong style="color:var(--teal);">De punto</strong>
+            <p style="font-size:0.88rem;">Casos en un <strong>instante preciso</strong>. Ej.: pacientes con delirium en la UCI a las 8:00 am del 20 de marzo.</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--sage);">
+            <strong style="color:var(--sage);">De período</strong>
+            <p style="font-size:0.88rem;">Todos los casos durante un <strong>intervalo</strong>. Ej.: dolor severo en CP durante el primer trimestre de 2026.</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--amber);">
+            <strong style="color:var(--amber);">Lápsica / Anual</strong>
+            <p style="font-size:0.88rem;">Si durante la evaluación surgen casos nuevos que se suman al numerador. Sobreestima la prevalencia puntual. Común en CP por alta rotación.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item open">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--amber-light);color:var(--amber);">🇨🇴</span>
+        Ejemplo: necesidad paliativa en Colombia
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="formula">
+          Prevalencia = Casos existentes / Población total
+        </div>
+        <div class="cards">
+          <div class="card"><div class="big">268.411</div><div class="lbl">Defunciones no fetales en Colombia, 2023</div><div class="src">DANE, Estadísticas Vitales</div></div>
+          <div class="card"><div class="big amber">41%</div><div class="lbl">De quienes mueren necesitan CP</div><div class="src">Sánchez-Cárdenas et al., 2021</div></div>
+          <div class="card"><div class="big">481</div><div class="lbl">Por 100.000 hab. con necesidad paliativa estimada</div><div class="src">~5 de cada 1.000 colombianos</div></div>
+        </div>
+        <figure class="chart-wrap">
+  <figcaption class="chart-title">Prevalencia estimada de necesidad paliativa por departamento <span class="rotulo rotulo--didactico">didáctico</span></figcaption>
+  <svg viewBox="0 0 720 330" width="100%" role="img" aria-label="Prevalencia estimada de necesidad paliativa por departamento" font-family="var(--sans)"><line x1="58" y1="266" x2="704" y2="266" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="50" y="270" text-anchor="end" font-size="11" fill="var(--gris)">0</text><line x1="58" y1="203.5" x2="704" y2="203.5" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="50" y="207.5" text-anchor="end" font-size="11" fill="var(--gris)">150</text><line x1="58" y1="141" x2="704" y2="141" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="50" y="145" text-anchor="end" font-size="11" fill="var(--gris)">300</text><line x1="58" y1="78.5" x2="704" y2="78.5" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="50" y="82.5" text-anchor="end" font-size="11" fill="var(--gris)">450</text><line x1="58" y1="16" x2="704" y2="16" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="50" y="20" text-anchor="end" font-size="11" fill="var(--gris)">600</text><rect x="74.61" y="49.33" width="59.06" height="216.67" rx="5" fill="var(--ambar-dark)"/><text x="104.14" y="43.33" text-anchor="middle" font-size="11" font-weight="700" fill="var(--charcoal)">520</text><text x="104.14" y="284" text-anchor="middle" font-size="10.5" fill="var(--gris)">Bogotá D.C.</text><rect x="166.9" y="61.83" width="59.06" height="204.17" rx="5" fill="var(--ambar-dark)"/><text x="196.43" y="55.83" text-anchor="middle" font-size="11" font-weight="700" fill="var(--charcoal)">490</text><text x="196.43" y="284" text-anchor="middle" font-size="10.5" fill="var(--gris)">Valle</text><rect x="259.18" y="53.5" width="59.06" height="212.5" rx="5" fill="var(--ambar-dark)"/><text x="288.71" y="47.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--charcoal)">510</text><text x="288.71" y="284" text-anchor="middle" font-size="10.5" fill="var(--gris)">Santander</text><rect x="351.47" y="63.92" width="59.06" height="202.08" rx="5" fill="var(--arena)"/><text x="381" y="57.92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--charcoal)">485</text><text x="381" y="284" text-anchor="middle" font-size="10.5" fill="var(--gris)">Boyacá</text><rect x="443.75" y="86.83" width="59.06" height="179.17" rx="5" fill="var(--arena)"/><text x="473.29" y="80.83" text-anchor="middle" font-size="11" font-weight="700" fill="var(--charcoal)">430</text><text x="473.29" y="284" text-anchor="middle" font-size="10.5" fill="var(--gris)">Nariño</text><rect x="536.04" y="132.67" width="59.06" height="133.33" rx="5" fill="var(--ambar)"/><text x="565.57" y="126.67" text-anchor="middle" font-size="11" font-weight="700" fill="var(--charcoal)">320</text><text x="565.57" y="284" text-anchor="middle" font-size="10.5" fill="var(--gris)">La Guajira</text><rect x="628.33" y="149.33" width="59.06" height="116.67" rx="5" fill="var(--terracota)"/><text x="657.86" y="143.33" text-anchor="middle" font-size="11" font-weight="700" fill="var(--charcoal)">280</text><text x="657.86" y="284" text-anchor="middle" font-size="10.5" fill="var(--gris)">Chocó</text><text x="16" y="141" font-size="11" fill="var(--gris)" transform="rotate(-90 16 141)" text-anchor="middle">Por 100.000 hab.</text></svg>
+  <p class="chart-note">Cifras ilustrativas construidas para el ejercicio de clase; no proceden de una estimación oficial publicada.</p>
+</figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <strong>Pregunta crítica:</strong> Si María Luisa nunca fue diagnosticada — porque no tuvo acceso a tamizaje — ¿entra en el numerador? ¿Y si Don Aurelio nunca fue codificado en el RIPS? <strong>¿Qué prevalencia tiene algo que nadie diagnostica?</strong>
+  </div>
+</div>
+
+<!-- INCIDENCIA -->
+<div class="section" id="incidencia">
+  <div class="section-phase"><div class="phase-num">2b</div> DESARROLLO CONCEPTUAL</div>
+  <h2 class="section-title">Incidencia</h2>
+  <div class="section-time">¿Cuántas personas NUEVAS van a necesitar CP este año?</div>
+
+  <div class="narrative">
+    La Secretaría pregunta ahora: ¿cuántas personas <strong>nuevas</strong> van a necesitar CP este año? Si el presupuesto es para 2027, necesitan la velocidad a la que aparecen nuevos casos. Esa velocidad se llama <strong>incidencia</strong>.
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-item open">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">📊</span>
+        Dos formas de medir la velocidad: incidencia acumulada vs. densidad de incidencia
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>La incidencia mide <strong>casos nuevos</strong> — a diferencia de la prevalencia, cuyo numerador incluye casos existentes (nuevos + previos), el numerador de la incidencia solo cuenta los que aparecen <em>de novo</em>. Se excluyen quienes ya estaban enfermos al inicio de la observación. Pero hay dos formas de expresarla, y la diferencia es crucial.</p>
+
+        <h3>Forma 1: Incidencia acumulada (proporción de incidencia)</h3>
+        <div class="formula">
+          <strong>Incidencia acumulada</strong> = Casos nuevos durante el período / Población en riesgo al inicio del período
+          <div class="note">Es una proporción, sin dimensiones, con valores entre 0 y 1. Mide la probabilidad de desarrollar la enfermedad en un tiempo estipulado.</div>
+        </div>
+        <p>Esta forma funciona bien cuando <strong>toda la población es observada durante el mismo tiempo</strong>. Pero ¿qué pasa cuando las personas entran y salen de la observación en momentos diferentes? ¿Cuando algunos mueren a los pocos días y otros sobreviven meses? En cuidados paliativos, esto es la norma, no la excepción.</p>
+
+        <h3>Forma 2: Densidad de incidencia (tasa de incidencia)</h3>
+        <p>Cuando la duración del seguimiento varía entre los individuos — porque algunos mueren, otros se pierden del seguimiento, o entran al estudio en distintos momentos — necesitamos una medida que incorpore <strong>el tiempo que cada persona estuvo en riesgo</strong>. Para esto se creó el concepto de <strong>persona-tiempo</strong>.</p>
+
+        <div class="formula" style="border-color:var(--amber);">
+          <strong>Densidad de incidencia (= tasa de incidencia)</strong> = Casos nuevos / Personas-tiempo en riesgo
+          <div class="note">Es una tasa verdadera, con dimensiones de tiempo⁻¹ (ej.: eventos por 1.000 personas-día). Matemáticamente es un tipo especial de razón o cociente denominado tasa.</div>
+        </div>
+
+        <div class="insight">
+          <div class="tag">¿Qué es persona-tiempo?</div>
+          <p>El denominador no son "personas" ni "tiempo" por separado: es la <strong>suma del tiempo que cada individuo contribuyó</strong> estando en riesgo. Un paciente seguido durante 10 meses aporta <strong>10 meses-persona</strong>. Otro seguido solo 2 meses (porque murió) aporta <strong>2 meses-persona</strong>. Si son los únicos dos miembros de la cohorte, el denominador total es <strong>12 meses-persona</strong> (Lozano León, Cap. 9).</p>
+          <p style="margin-top:10px;">Así, cada individuo contribuye al denominador durante todo el tiempo de seguimiento en el que estuvo efectivamente en riesgo — ni más ni menos. Esto permite que la tasa de incidencia capture con precisión la velocidad a la que ocurren los eventos, incluso cuando las personas tienen tiempos de observación muy diferentes.</p>
+          <p style="margin-top:10px;font-size:0.88rem;color:var(--gray);"><strong>Nota terminológica:</strong> Muchos autores usan "tasa de incidencia" y "densidad de incidencia" como sinónimos. En términos prácticos, lo son. Lo importante es recordar que el denominador es personas-tiempo, no simplemente personas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--amber-light);color:var(--amber);">🏥</span>
+        Ejemplo del libro: infección nosocomial en neonatos de Bogotá y Cali
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="narrative">
+          Un estudio de cohorte concurrente condujo el seguimiento de <strong>todos los ingresos a 8 unidades de neonatos en Bogotá y en Cali</strong> durante 6 meses, para establecer la incidencia de infección nosocomial. Se hallaron 127 episodios de infección, confirmados por cultivo, en 80 neonatos, entre 1.504 ingresos que se consideraron en riesgo (hospitalizados ≥ 72 horas, sin infección al ingreso).
+        </div>
+
+        <h3>¿Cómo expresar la incidencia?</h3>
+        <div class="cards">
+          <div class="card" style="border-top:4px solid var(--teal);">
+            <strong style="color:var(--teal);">Opción A: Incidencia acumulada</strong>
+            <p style="font-size:0.9rem;">Dividir los sujetos infectados (o las infecciones) por el total de sujetos en riesgo:</p>
+            <div class="formula" style="font-size:0.88rem;margin:10px 0;">80 neonatos infectados / 1.504 ingresos = <strong>5,3 por 100 ingresos</strong></div>
+            <div class="formula" style="font-size:0.88rem;margin:10px 0;">127 episodios / 1.504 ingresos = <strong>8,4 infecciones por 100 ingresos</strong></div>
+            <p style="font-size:0.85rem;color:var(--gray);">Esta forma es simple, pero tiene un problema: <strong>asume que todos los neonatos estuvieron hospitalizados el mismo tiempo</strong>. Y eso no es cierto — algunos estuvieron 3 días, otros 30.</p>
+          </div>
+          <div class="card" style="border-top:4px solid var(--amber);">
+            <strong style="color:var(--amber);">Opción B: Densidad de incidencia</strong>
+            <p style="font-size:0.9rem;">Dividir los episodios de infección por el total de <strong>neonatos-día</strong> acumulados:</p>
+            <div class="formula" style="font-size:0.88rem;margin:10px 0;border-color:var(--amber);">127 episodios / total de neonatos-día = <strong>4,8 por 1.000 neonatos-día</strong></div>
+            <p style="font-size:0.85rem;color:var(--gray);">Esta forma es más precisa porque <strong>reconoce que un neonato hospitalizado 30 días estuvo en riesgo 10 veces más</strong> que uno hospitalizado 3 días. Cada neonato aporta al denominador solo los días que realmente estuvo expuesto.</p>
+          </div>
+        </div>
+
+        <div class="question">
+          <strong>¿Por qué importa la diferencia?</strong> Porque la incidencia acumulada (5,3 por 100) y la densidad de incidencia (4,8 por 1.000 neonatos-día) no dicen lo mismo. La primera dice: "de cada 100 neonatos, 5 se infectaron". La segunda dice: "por cada 1.000 días de hospitalización neonatal, ocurrieron 4,8 infecciones". La segunda captura la <em>velocidad</em> real del evento, ajustada por el tiempo de exposición de cada persona.
+        </div>
+        <p style="font-size:0.85rem;color:var(--gray);">Fuente: Efird M, Rojas MA, Lozano JM, et al. Epidemiology of nosocomial infections in selected intensive care units in Colombia. J Perinatol. 2005;25:531-6. Citado en Lozano León, Cap. 9.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--sage-light);color:var(--sage);">🫁</span>
+        Ejemplo análogo para cuidados paliativos: crisis de dolor en una unidad de CP
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="narrative">
+          Imaginen que un equipo de investigación en la unidad de cuidados paliativos del Hospital de Tunja quiere medir <strong>la incidencia de crisis de dolor severo</strong> (EVA ≥ 8/10) en pacientes oncológicos. Durante 3 meses, ingresan 60 pacientes a la unidad. Al ingreso, ninguno tiene crisis de dolor (todos controlados con analgesia basal). El equipo los sigue hasta el alta o el fallecimiento.
+        </div>
+
+        <div class="table-wrap">
+          <table class="styled">
+            <thead><tr><th>Paciente</th><th>Días en unidad</th><th>¿Crisis de dolor?</th><th>Persona-días aportados</th></tr></thead>
+            <tbody>
+              <tr><td class="rh">Paciente 1</td><td>45 días</td><td>Sí (día 20)</td><td>20 días (hasta el evento)</td></tr>
+              <tr><td class="rh">Paciente 2</td><td>12 días</td><td>No (falleció sin crisis)</td><td>12 días</td></tr>
+              <tr><td class="rh">Paciente 3</td><td>30 días</td><td>Sí (día 8)</td><td>8 días (hasta el evento)</td></tr>
+              <tr><td class="rh">Paciente 4</td><td>60 días</td><td>No (alta sin crisis)</td><td>60 días</td></tr>
+              <tr><td class="rh">Paciente 5</td><td>5 días</td><td>No (falleció sin crisis)</td><td>5 días</td></tr>
+              <tr><td class="rh">...</td><td>...</td><td>...</td><td>...</td></tr>
+              <tr style="font-weight:700;background:var(--sand);"><td class="rh">Total (60 pacientes)</td><td>Varía (5-90 días)</td><td>18 crisis en 60 pacientes</td><td>1.800 pacientes-día</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cards">
+          <div class="card" style="border-top:4px solid var(--teal);">
+            <strong style="color:var(--teal);">Incidencia acumulada</strong>
+            <div class="formula" style="font-size:0.88rem;margin:10px 0;">18 pacientes con crisis / 60 pacientes = <strong>30 por 100</strong> (30%)</div>
+            <p style="font-size:0.85rem;">"De cada 100 pacientes, 30 presentaron al menos una crisis de dolor severo."</p>
+            <p style="font-size:0.82rem;color:var(--gray);">Problema: trata igual al paciente que estuvo 5 días y al que estuvo 90. No refleja que el riesgo aumenta con el tiempo de estancia.</p>
+          </div>
+          <div class="card" style="border-top:4px solid var(--amber);">
+            <strong style="color:var(--amber);">Densidad de incidencia</strong>
+            <div class="formula" style="font-size:0.88rem;margin:10px 0;border-color:var(--amber);">18 crisis / 1.800 pacientes-día = <strong>10 por 1.000 pacientes-día</strong></div>
+            <p style="font-size:0.85rem;">"Por cada 1.000 días de hospitalización paliativa, ocurren 10 crisis de dolor severo."</p>
+            <p style="font-size:0.82rem;color:var(--gray);">Ventaja: reconoce que los pacientes que fallecen a los pocos días contribuyen menos denominador que los que sobreviven semanas. Captura la velocidad real.</p>
+          </div>
+        </div>
+
+        <div class="insight">
+          <div class="tag">¿Cuándo usar cada una?</div>
+          <p><strong>Incidencia acumulada:</strong> Cuando todos los sujetos tienen un seguimiento similar y completo. Es más fácil de calcular y de comunicar ("30% de los pacientes presentaron crisis").</p>
+          <p style="margin-top:8px;"><strong>Densidad de incidencia:</strong> Cuando la duración del seguimiento varía sustancialmente entre individuos — que es casi siempre el caso en cuidados paliativos, donde algunos pacientes fallecen en días y otros sobreviven meses. Es más precisa pero menos intuitiva.</p>
+          <p style="margin-top:8px;"><strong>En la práctica clínica paliativa</strong>, ambas se usan. Los estudios de cohorte en CP suelen reportar densidad de incidencia para síntomas (crisis de dolor, delirium, disnea severa) porque la variabilidad en el tiempo de seguimiento es enorme. Pero los reportes de programas suelen usar incidencia acumulada ("de los pacientes atendidos este trimestre, el X% presentó dolor no controlado") porque es más fácil de comunicar a tomadores de decisiones.</p>
+        </div>
+
+        <div class="question">
+          <strong>Pregunta para reflexionar:</strong> Si la densidad de incidencia de crisis de dolor es de 10 por 1.000 pacientes-día en Tunja pero de 25 por 1.000 pacientes-día en una unidad sin acceso a opioides, ¿qué nos dice esa diferencia? ¿Mide la gravedad de la enfermedad o la calidad del servicio de CP?
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item open">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--terracotta-light);color:var(--terracotta);">💡</span>
+        P ≈ TI × D — La fórmula y la analogía del estanque
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="formula" style="border-color:var(--terracotta);">
+          Prevalencia ≈ Tasa de Incidencia × Duración promedio de la enfermedad
+        </div>
+
+        <h3>¿Qué dice esta fórmula en palabras simples?</h3>
+        <p>La prevalencia (cuántas personas <strong>tienen</strong> una condición en un momento dado) depende de dos cosas: la velocidad a la que <strong>aparecen</strong> nuevos casos (incidencia) y <strong>cuánto tiempo permanece</strong> cada caso antes de desaparecer — ya sea porque se curó o porque murió (duración).</p>
+        <p>Si aparecen muchos casos nuevos <em>pero duran poco</em> (porque la gente muere rápido o se cura rápido), la prevalencia será baja. Si aparecen los mismos casos nuevos <em>pero duran mucho</em> (porque la enfermedad es crónica o porque el tratamiento prolonga la vida), la prevalencia será alta.</p>
+
+        <h3>La analogía del estanque</h3>
+        <p>Imaginen un estanque de agua:</p>
+
+        <div style="background:var(--white);border-radius:14px;padding:2rem;margin:1.5rem 0;box-shadow:0 2px 12px rgba(0,0,0,0.06);text-align:center;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;">🚰</div>
+              <div style="font-family:var(--serif);font-size:1.3rem;color:var(--teal);margin-top:4px;">Grifo abierto</div>
+              <div style="font-size:0.88rem;color:var(--gray);">= Incidencia<br><em>(agua que ENTRA:<br>casos nuevos)</em></div>
+            </div>
+            <div style="font-size:2rem;color:var(--sand-dark);">→</div>
+            <div style="text-align:center;padding:1.5rem 2.5rem;background:linear-gradient(180deg, var(--teal-light) 0%, #d4eae5 100%);border-radius:12px;border:2px solid var(--teal);">
+              <div style="font-size:2.5rem;">🌊</div>
+              <div style="font-family:var(--serif);font-size:1.3rem;color:var(--teal);margin-top:4px;">Nivel del agua</div>
+              <div style="font-size:0.88rem;color:var(--gray);">= <strong>Prevalencia</strong><br><em>(cuánta agua HAY<br>en el estanque ahora)</em></div>
+            </div>
+            <div style="font-size:2rem;color:var(--sand-dark);">→</div>
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;">🕳️</div>
+              <div style="font-family:var(--serif);font-size:1.3rem;color:var(--terracotta);margin-top:4px;">Desagüe</div>
+              <div style="font-size:0.88rem;color:var(--gray);">= Salida de casos<br><em>(agua que SALE:<br>muerte o curación)</em></div>
+            </div>
+          </div>
+          <p style="margin-top:1.2rem;font-size:0.95rem;color:var(--gray-dark);">El <strong>nivel del agua</strong> (prevalencia) depende del equilibrio entre lo que <strong>entra</strong> (incidencia) y lo que <strong>sale</strong> (1/duración). Si entra mucha agua pero también sale rápido, el nivel se mantiene bajo. Si entra la misma cantidad pero el desagüe es lento, el nivel sube.</p>
+        </div>
+
+        <div class="insight">
+          <div class="tag">La clave</div>
+          <p>La <strong>duración</strong> es el tiempo promedio que un caso permanece "en el estanque" antes de salir. En cuidados paliativos, la salida es casi siempre la muerte (no la curación). Entonces: <strong>la duración mide cuánto tiempo vive una persona con la condición</strong> — y eso depende de si la detectaron temprano, de si recibió tratamiento, de si tuvo acceso a cuidados paliativos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--amber-light);color:var(--amber);">🗺️</span>
+        Tres departamentos, misma incidencia, diferente historia — y María Luisa
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>Imaginemos tres departamentos colombianos ficticios donde cada año aparecen <strong>200 casos nuevos de necesidad paliativa por cada 100.000 habitantes</strong> (misma tasa de incidencia). Pero la duración promedio es diferente en cada uno:</p>
+
+        <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="card" style="border-top:4px solid var(--terracotta);">
+            <strong style="color:var(--terracotta);">Departamento A</strong>
+            <p style="font-size:0.85rem;color:var(--gray);">Sin servicios de CP.<br>Diagnóstico tardío.</p>
+            <div style="margin:12px 0;">
+              <div style="font-size:0.75rem;color:var(--gray);">Duración promedio</div>
+              <div style="font-family:var(--serif);font-size:2rem;color:var(--terracotta);">2 meses</div>
+              <div style="font-size:0.78rem;">(0,17 años)</div>
+            </div>
+            <div class="formula" style="font-size:0.82rem;padding:10px;margin:8px 0;border-color:var(--terracotta);">
+              P ≈ 200 × 0,17<br>= <strong>34 por 100.000</strong>
+            </div>
+            <p style="font-size:0.82rem;color:var(--terracotta);">Prevalencia BAJA.<br>La gente muere tan rápido que nunca llega a ser "prevalente".</p>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--amber);">
+            <strong style="color:var(--amber);">Departamento B</strong>
+            <p style="font-size:0.85rem;color:var(--gray);">Diagnóstico intermedio.<br>Algunos servicios de CP.</p>
+            <div style="margin:12px 0;">
+              <div style="font-size:0.75rem;color:var(--gray);">Duración promedio</div>
+              <div style="font-family:var(--serif);font-size:2rem;color:var(--amber);">6 meses</div>
+              <div style="font-size:0.78rem;">(0,5 años)</div>
+            </div>
+            <div class="formula" style="font-size:0.82rem;padding:10px;margin:8px 0;border-color:var(--amber);">
+              P ≈ 200 × 0,5<br>= <strong>100 por 100.000</strong>
+            </div>
+            <p style="font-size:0.82rem;color:var(--amber);">Prevalencia MEDIA.<br>Más personas viven con la condición porque sobreviven más tiempo.</p>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--teal);">
+            <strong style="color:var(--teal);">Departamento C</strong>
+            <p style="font-size:0.85rem;color:var(--gray);">Detección temprana.<br>CP integrados desde el diagnóstico.</p>
+            <div style="margin:12px 0;">
+              <div style="font-size:0.75rem;color:var(--gray);">Duración promedio</div>
+              <div style="font-family:var(--serif);font-size:2rem;color:var(--teal);">14 meses</div>
+              <div style="font-size:0.78rem;">(1,17 años)</div>
+            </div>
+            <div class="formula" style="font-size:0.82rem;padding:10px;margin:8px 0;">
+              P ≈ 200 × 1,17<br>= <strong>234 por 100.000</strong>
+            </div>
+            <p style="font-size:0.82rem;color:var(--teal);">Prevalencia ALTA.<br>Más personas "prevalentes" porque viven más con atención paliativa.</p>
+          </div>
+        </div>
+
+        <div class="warning" style="font-size:1rem;">
+          <strong>La paradoja que esta fórmula revela:</strong> Los tres departamentos tienen la <em>misma</em> incidencia — aparecen los mismos 200 casos nuevos por año. Pero la prevalencia varía de 34 a 234, <strong>casi 7 veces</strong>. La diferencia no está en cuántas personas enferman, sino en <strong>cuánto tiempo sobreviven con la enfermedad</strong>. Y eso depende del sistema de salud: de si hay diagnóstico temprano, de si hay servicios de CP, de si hay acceso a opioides.
+        </div>
+
+        <h3>¿Qué significa esto para María Luisa?</h3>
+        <div class="narrative">
+          María Luisa vive en zona rural del Tolima. Su cáncer de cuello uterino fue diagnosticado tardíamente — probablemente llevaba meses o años con la enfermedad antes de que alguien la detectara. Desde el diagnóstico tardío hasta su muerte, la duración fue corta — quizá 2-3 meses. En el "estanque" del Tolima rural, María Luisa entró tarde y salió rápido. Apenas fue un dato fugaz en la prevalencia, si es que alguien la contó.<br><br>
+          Ahora imaginen que María Luisa hubiera vivido en Bogotá, con tamizaje oportuno. Su cáncer se habría detectado en estadio II, no en estadio IV. La duración desde el diagnóstico hasta la muerte habría sido de 18-24 meses, con cuidados paliativos desde el inicio. Habría sido "prevalente" durante mucho más tiempo — visible para el sistema, contada en las estadísticas, con recursos asignados para su cuidado.<br><br>
+          <strong>La fórmula P ≈ TI × D nos dice que la invisibilidad de María Luisa no es un accidente estadístico: es una consecuencia directa de un sistema que diagnostica tarde y no ofrece cuidados paliativos.</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--sage-light);color:var(--sage);">🔄</span>
+        Las tres lecturas de la fórmula y cuándo aplicarla
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>La misma ecuación se puede despejar en tres direcciones, según qué dato necesitemos:</p>
+
+        <div style="display:flex;flex-direction:column;gap:1rem;margin:1.5rem 0;">
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--teal);display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;">
+            <div style="text-align:center;min-width:100px;">
+              <div style="font-family:var(--serif);font-size:2rem;color:var(--teal);">P = ?</div>
+              <div style="font-size:0.75rem;color:var(--gray);">Estimar prevalencia</div>
+            </div>
+            <div>
+              <div style="font-weight:700;color:var(--teal);margin-bottom:6px;">Si conozco TI y D → estimo P</div>
+              <div style="font-family:var(--mono);font-size:0.9rem;background:var(--teal-light);padding:8px 14px;border-radius:6px;display:inline-block;margin-bottom:8px;">P ≈ TI × D</div>
+              <p style="font-size:0.9rem;margin:0;">"Si aparecen 200 casos nuevos/año y la duración promedio es 6 meses (0,5 años), habrá ~100 casos existentes por 100.000 habitantes."</p>
+              <p style="font-size:0.82rem;color:var(--gray);margin:6px 0 0;"><em>Uso: planificar cuántas camas, equipos de CP y medicamentos opioides se necesitan.</em></p>
+            </div>
+          </div>
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--amber);display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;">
+            <div style="text-align:center;min-width:100px;">
+              <div style="font-family:var(--serif);font-size:2rem;color:var(--amber);">D = ?</div>
+              <div style="font-size:0.75rem;color:var(--gray);">Estimar duración</div>
+            </div>
+            <div>
+              <div style="font-weight:700;color:var(--amber);margin-bottom:6px;">Si conozco P y TI → estimo D</div>
+              <div style="font-family:var(--mono);font-size:0.9rem;background:var(--amber-light);padding:8px 14px;border-radius:6px;display:inline-block;margin-bottom:8px;">D ≈ P / TI</div>
+              <p style="font-size:0.9rem;margin:0;">"Si hay 50 casos prevalentes por 100.000 y 200 nuevos/año, la duración promedio es 50/200 = 0,25 años = <strong>3 meses</strong>."</p>
+              <p style="font-size:0.82rem;color:var(--gray);margin:6px 0 0;"><em>Uso: evaluar si las personas están muriendo rápido (duración corta = mala señal) o sobreviviendo con atención (duración larga = buena señal).</em></p>
+            </div>
+          </div>
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--terracotta);display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;">
+            <div style="text-align:center;min-width:100px;">
+              <div style="font-family:var(--serif);font-size:2rem;color:var(--terracotta);">TI = ?</div>
+              <div style="font-size:0.75rem;color:var(--gray);">Estimar incidencia</div>
+            </div>
+            <div>
+              <div style="font-weight:700;color:var(--terracotta);margin-bottom:6px;">Si conozco P y D → estimo TI</div>
+              <div style="font-family:var(--mono);font-size:0.9rem;background:var(--terracotta-light);padding:8px 14px;border-radius:6px;display:inline-block;margin-bottom:8px;">TI ≈ P / D</div>
+              <p style="font-size:0.9rem;margin:0;">"Si hay 100 casos prevalentes por 100.000 y la duración promedio es 6 meses (0,5 años), la incidencia es 100/0,5 = <strong>200 nuevos/año por 100.000</strong>."</p>
+              <p style="font-size:0.82rem;color:var(--gray);margin:6px 0 0;"><em>Uso: estimar cuántos casos nuevos esperar cada año cuando no existen estudios de incidencia en el departamento.</em></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="question">
+          <strong>Pregunta para la clase:</strong> Si un departamento reporta una prevalencia de necesidad paliativa <em>muy baja</em>, ¿deberíamos celebrar? ¿O deberíamos preguntar: es baja porque hay poca enfermedad (baja incidencia), o es baja porque la gente muere tan rápido que nunca llega a ser contada (corta duración)?<br><br>
+          <strong>La fórmula nos obliga a hacer esa pregunta.</strong> Una prevalencia baja sin contexto es un dato vacío. Con la fórmula P ≈ TI × D, se convierte en una herramienta de denuncia.
+        </div>
+
+        <div class="insight">
+          <div class="tag">Condición de aplicabilidad</div>
+          <p>Esta relación se cumple en <strong>estado estable</strong> — es decir, cuando la incidencia y la duración se mantienen relativamente constantes en el tiempo. Si hay un brote (la incidencia se dispara de repente) o una nueva terapia (la duración cambia bruscamente), la fórmula no se cumple de inmediato. Pero como herramienta de aproximación y como instrumento de pensamiento crítico, es extraordinariamente poderosa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MORTALIDAD -->
+<div class="section" id="mortalidad">
+  <div class="section-phase"><div class="phase-num">2c</div> DESARROLLO CONCEPTUAL</div>
+  <h2 class="section-title">Mortalidad y letalidad</h2>
+  <div class="section-time">No es lo mismo "mueren muchas personas" que "la enfermedad mata mucho"</div>
+
+  <div class="narrative">
+    Un investigador compara Santander y Chocó. La tasa de mortalidad por cáncer en Santander es más alta. ¿Significa que el cáncer es más grave allí? No necesariamente. Puede significar que en Santander se diagnostica más — y por tanto se registran más muertes por cáncer — mientras que en Chocó la gente <strong>muere de cáncer sin que nadie lo sepa</strong>. Para distinguir estos escenarios, necesitamos dos medidas diferentes.
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-item open">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">💀</span>
+        Tasa de mortalidad: definición y tipos
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="insight">
+          <div class="tag">Definición</div>
+          <p>La <strong>tasa de mortalidad</strong> es una medida de frecuencia que expresa el número de defunciones ocurridas en una población durante un período determinado, dividido por la población total en ese mismo período. Mide el <strong>riesgo de morir</strong> en una comunidad y es una de las medidas más utilizadas en salud pública para describir la carga de enfermedad.</p>
+        </div>
+        <div class="formula">
+          <strong>Tasa de mortalidad general</strong> = Total de defunciones en el período / Población total a mitad del período (× 1.000 o × 100.000)
+          <div class="note">Denominador = TODA la población → incluye sanos y enfermos</div>
+        </div>
+
+        <h3>Tipos de tasas de mortalidad</h3>
+        <div class="cards">
+          <div class="card" style="border-top:3px solid var(--teal);">
+            <strong style="color:var(--teal);">Mortalidad general (cruda)</strong>
+            <p style="font-size:0.88rem;">Todas las defunciones / Población total. No distingue por causa, sexo ni edad. En Colombia 2023: <strong>5,1 por 1.000 habitantes</strong> (DANE).</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--sage);">
+            <strong style="color:var(--sage);">Mortalidad específica por causa</strong>
+            <p style="font-size:0.88rem;">Defunciones por una causa específica / Población total. Ej.: tasa de mortalidad por cáncer gástrico en Boyacá, uno de los focos más altos de Colombia.</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--amber);">
+            <strong style="color:var(--amber);">Mortalidad específica por edad/sexo</strong>
+            <p style="font-size:0.88rem;">Defunciones en un grupo etario / Población de ese grupo. Fundamental en CP: la tasa en mayores de 85 años alcanzó 126,8/1.000 en 2023 (DANE).</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--terracotta);">
+            <strong style="color:var(--terracotta);">Mortalidad proporcional</strong>
+            <p style="font-size:0.88rem;">Defunciones por causa X / Total de defunciones (× 100). No es una tasa verdadera — es una proporción. Ej.: las isquémicas del corazón representan el 16,9% de todas las muertes en Colombia.</p>
+          </div>
+        </div>
+        <figure class="chart-wrap">
+  <figcaption class="chart-title">Principales causas de mortalidad en Colombia, 2023 <span class="rotulo rotulo--verificar">dato por verificar</span></figcaption>
+  <svg viewBox="0 0 720 330" width="100%" role="img" aria-label="Principales causas de mortalidad en Colombia, 2023" font-family="var(--sans)"><path d="M175 40 A125 125 0 0 1 284.16 104.09 L237.87 129.92 A72 72 0 0 0 175 93 Z" fill="var(--terracota)" stroke="var(--blanco)" stroke-width="2"/><path d="M284.16 104.09 A125 125 0 0 1 280.96 231.31 L236.03 203.2 A72 72 0 0 0 237.87 129.92 Z" fill="var(--ambar-dark)" stroke="var(--blanco)" stroke-width="2"/><path d="M280.96 231.31 A125 125 0 0 1 247.84 266.59 L216.95 223.51 A72 72 0 0 0 236.03 203.2 Z" fill="var(--ambar)" stroke="var(--blanco)" stroke-width="2"/><path d="M247.84 266.59 A125 125 0 0 1 204.56 286.45 L192.03 234.96 A72 72 0 0 0 216.95 223.51 Z" fill="var(--salvia)" stroke="var(--blanco)" stroke-width="2"/><path d="M204.56 286.45 A125 125 0 1 1 175 40 L175 93 A72 72 0 1 0 192.03 234.96 Z" fill="var(--gris-claro)" stroke="var(--blanco)" stroke-width="2"/><rect x="360" y="41" width="13" height="13" rx="3" fill="var(--terracota)"/><text x="382" y="52" font-size="12.5" fill="var(--charcoal)">Isquémicas del corazón</text><text x="700" y="52" font-size="12.5" font-weight="700" text-anchor="end" fill="var(--gris)">16.9 %</text><rect x="360" y="71" width="13" height="13" rx="3" fill="var(--ambar-dark)"/><text x="382" y="82" font-size="12.5" fill="var(--charcoal)">Tumores malignos</text><text x="700" y="82" font-size="12.5" font-weight="700" text-anchor="end" fill="var(--gris)">17 %</text><rect x="360" y="101" width="13" height="13" rx="3" fill="var(--ambar)"/><text x="382" y="112" font-size="12.5" fill="var(--charcoal)">Cerebrovasculares</text><text x="700" y="112" font-size="12.5" font-weight="700" text-anchor="end" fill="var(--gris)">6.2 %</text><rect x="360" y="131" width="13" height="13" rx="3" fill="var(--salvia)"/><text x="382" y="142" font-size="12.5" fill="var(--charcoal)">Respiratorias crónicas</text><text x="700" y="142" font-size="12.5" font-weight="700" text-anchor="end" fill="var(--gris)">6.1 %</text><rect x="360" y="161" width="13" height="13" rx="3" fill="var(--gris-claro)"/><text x="382" y="172" font-size="12.5" fill="var(--charcoal)">Otras causas</text><text x="700" y="172" font-size="12.5" font-weight="700" text-anchor="end" fill="var(--gris)">53.8 %</text></svg>
+  <p class="chart-note">Porcentajes sobre el total de defunciones. Contrastar con DANE, Estadísticas Vitales 2023.</p>
+</figure>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--terracotta-light);color:var(--terracotta);">⚠️</span>
+        Letalidad: definición y significado para CP
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="insight">
+          <div class="tag">Definición</div>
+          <p>La <strong>letalidad</strong> (o tasa de letalidad) es la proporción de personas diagnosticadas con una enfermedad que mueren a causa de ella en un período determinado. A diferencia de la mortalidad, cuyo denominador es toda la población, el denominador de la letalidad es <strong>exclusivamente el grupo de personas que han sido diagnosticadas</strong> con la enfermedad. Por esta razón, la letalidad no mide el riesgo de morir en la comunidad, sino la <strong>gravedad intrínseca de la enfermedad</strong> o la <strong>capacidad del sistema de salud para tratarla</strong>.</p>
+        </div>
+        <div class="formula">
+          <strong>Letalidad</strong> = Defunciones por enfermedad X durante un período / Casos diagnosticados de X en ese período (× 100)
+          <div class="note">Denominador = solo los ENFERMOS diagnosticados → mide gravedad o falla terapéutica</div>
+        </div>
+        <p>La letalidad es especialmente reveladora en cuidados paliativos porque muchas condiciones que requieren CP tienen alta letalidad por definición (cánceres avanzados, falla cardíaca terminal, EPOC avanzado). La pregunta no es si la letalidad es alta — sino <strong>si las personas que mueren recibieron cuidado paliativo antes de morir</strong>.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--amber-light);color:var(--amber);">🔍</span>
+        La distinción que importa para planificar CP
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="table-wrap">
+          <table class="styled">
+            <thead><tr><th>Característica</th><th>Mortalidad</th><th>Letalidad</th></tr></thead>
+            <tbody>
+              <tr><td class="rh">Denominador</td><td>Población total</td><td>Personas diagnosticadas</td></tr>
+              <tr><td class="rh">¿Qué mide?</td><td>Riesgo de morir en la comunidad</td><td>Gravedad de la enfermedad o falla del sistema</td></tr>
+              <tr><td class="rh">Unidad típica</td><td>Por 100.000 hab.</td><td>Porcentaje (%)</td></tr>
+              <tr><td class="rh">Uso en CP</td><td>Planificar servicios: ¿cuántos mueren?</td><td>Evaluar calidad: ¿los diagnosticados reciben tratamiento?</td></tr>
+              <tr><td class="rh">Depende de</td><td>Incidencia + letalidad + estructura poblacional</td><td>Gravedad biológica + acceso a tratamiento + oportunidad diagnóstica</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="question">
+          <strong>El contraste que revela:</strong> Un departamento puede tener <strong>baja tasa de mortalidad</strong> por cáncer pero <strong>alta letalidad</strong>. Eso significa: pocos casos diagnosticados, pero casi todos mueren. ¿Qué le dice a un planificador de CP? <strong>Que no falta enfermedad — falta detección temprana.</strong> Los pocos diagnosticados llegan tarde, cuando la única opción es el cuidado paliativo. Pero si el CP tampoco está disponible, la letalidad alta con mortalidad baja grita: <em>aquí la gente muere sin haber sido vista</em>.
+        </div>
+        <div class="narrative">
+          Piensen en Boyacá: es uno de los principales focos de cáncer gástrico en Colombia, con incidencias de hasta 400-500 por 100.000 en algunos municipios. La tasa de mortalidad por esta causa es alta. Pero la pregunta para cuidados paliativos es: ¿cuántos de esos pacientes recibieron atención paliativa antes de morir? La letalidad nos da la pista — pero solo si el sistema diagnostica.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVIDAD -->
+<div class="section" id="actividad">
+  <div class="section-phase" style="background:var(--sage);"><div class="phase-num">3</div> ACTIVIDAD PARTICIPATIVA</div>
+  <h2 class="section-title">La geografía del sufrimiento que los números dibujan</h2>
+  <div class="section-time">Trabajo en grupos · Salas de Zoom</div>
+
+  <p>Trabajo en grupos con datos de <strong>7 departamentos colombianos contrastantes</strong>. Cada grupo calcula, compara y cuestiona.</p>
+
+  <figure class="chart-wrap">
+  <figcaption class="chart-title">Densidad de servicios de cuidados paliativos por departamento <span class="rotulo rotulo--verificar">dato por verificar</span></figcaption>
+  <svg viewBox="0 0 720 340" width="100%" role="img" aria-label="Densidad de servicios de cuidados paliativos por departamento" font-family="var(--sans)"><line x1="52" y1="276" x2="704" y2="276" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="44" y="280" text-anchor="end" font-size="11" fill="var(--gris)">0.0</text><line x1="52" y1="237.33" x2="704" y2="237.33" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="44" y="241.33" text-anchor="end" font-size="11" fill="var(--gris)">0.5</text><line x1="52" y1="198.67" x2="704" y2="198.67" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="44" y="202.67" text-anchor="end" font-size="11" fill="var(--gris)">1.0</text><line x1="52" y1="160" x2="704" y2="160" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="44" y="164" text-anchor="end" font-size="11" fill="var(--gris)">1.5</text><line x1="52" y1="121.33" x2="704" y2="121.33" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="44" y="125.33" text-anchor="end" font-size="11" fill="var(--gris)">2.0</text><line x1="52" y1="82.67" x2="704" y2="82.67" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="44" y="86.67" text-anchor="end" font-size="11" fill="var(--gris)">2.5</text><line x1="52" y1="44" x2="704" y2="44" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="44" y="48" text-anchor="end" font-size="11" fill="var(--gris)">3.0</text><rect x="66.9" y="59.47" width="27.94" height="216.53" rx="4" fill="var(--ambar-dark)"/><text x="80.87" y="54.47" text-anchor="middle" font-size="9.5" fill="var(--gris)">2.8</text><rect x="100.43" y="214.13" width="27.94" height="61.87" rx="4" fill="var(--ambar)"/><text x="114.41" y="209.13" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.8</text><text x="98.57" y="294" text-anchor="middle" font-size="10.5" fill="var(--gris)">Bogotá D.C.</text><rect x="160.05" y="113.6" width="27.94" height="162.4" rx="4" fill="var(--ambar-dark)"/><text x="174.02" y="108.6" text-anchor="middle" font-size="9.5" fill="var(--gris)">2.1</text><rect x="193.58" y="237.33" width="27.94" height="38.67" rx="4" fill="var(--ambar)"/><text x="207.55" y="232.33" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.5</text><text x="191.71" y="294" text-anchor="middle" font-size="10.5" fill="var(--gris)">Valle</text><rect x="253.19" y="129.07" width="27.94" height="146.93" rx="4" fill="var(--ambar-dark)"/><text x="267.16" y="124.07" text-anchor="middle" font-size="9.5" fill="var(--gris)">1.9</text><rect x="286.72" y="245.07" width="27.94" height="30.93" rx="4" fill="var(--ambar)"/><text x="300.69" y="240.07" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.4</text><text x="284.86" y="294" text-anchor="middle" font-size="10.5" fill="var(--gris)">Santander</text><rect x="346.33" y="183.2" width="27.94" height="92.8" rx="4" fill="var(--ambar-dark)"/><text x="360.3" y="178.2" text-anchor="middle" font-size="9.5" fill="var(--gris)">1.2</text><rect x="379.86" y="260.53" width="27.94" height="15.47" rx="4" fill="var(--ambar)"/><text x="393.83" y="255.53" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.2</text><text x="378" y="294" text-anchor="middle" font-size="10.5" fill="var(--gris)">Boyacá</text><rect x="439.47" y="206.4" width="27.94" height="69.6" rx="4" fill="var(--ambar-dark)"/><text x="453.45" y="201.4" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.9</text><rect x="473.01" y="268.27" width="27.94" height="7.73" rx="4" fill="var(--ambar)"/><text x="486.98" y="263.27" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.1</text><text x="471.14" y="294" text-anchor="middle" font-size="10.5" fill="var(--gris)">Nariño</text><rect x="532.62" y="237.33" width="27.94" height="38.67" rx="4" fill="var(--ambar-dark)"/><text x="546.59" y="232.33" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.5</text><rect x="566.15" y="272.13" width="27.94" height="3.87" rx="4" fill="var(--ambar)"/><text x="580.12" y="267.13" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.05</text><text x="564.29" y="294" text-anchor="middle" font-size="10.5" fill="var(--gris)">La Guajira</text><rect x="625.76" y="260.53" width="27.94" height="15.47" rx="4" fill="var(--ambar-dark)"/><text x="639.73" y="255.53" text-anchor="middle" font-size="9.5" fill="var(--gris)">0.2</text><text x="673.26" y="271" text-anchor="middle" font-size="9.5" fill="var(--gris)">0</text><text x="657.43" y="294" text-anchor="middle" font-size="10.5" fill="var(--gris)">Chocó</text><rect x="52" y="14" width="13" height="13" rx="3" fill="var(--ambar-dark)"/><text x="72" y="25" font-size="12" fill="var(--charcoal)">CP primarios / 100.000</text><rect x="262" y="14" width="13" height="13" rx="3" fill="var(--ambar)"/><text x="282" y="25" font-size="12" fill="var(--charcoal)">CP especializados / 100.000</text></svg>
+  <p class="chart-note">Sánchez-Cárdenas et al. (2024). Promedio nacional: 1,8 servicios primarios y 0,4 especializados por 100.000 habitantes.</p>
+</figure>
+
+  <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="card" style="border-top:3px solid var(--teal);"><strong style="color:var(--teal);">Nivel 1: Técnico</strong><p style="font-size:0.88rem;">Calcular tasas de mortalidad, prevalencia de necesidad paliativa, letalidad.</p></div>
+    <div class="card" style="border-top:3px solid var(--sage);"><strong style="color:var(--sage);">Nivel 2: Analítico</strong><p style="font-size:0.88rem;">¿Por qué difieren? ¿Enfermedad o capacidad diagnóstica? ¿Se confirma el sesgo oncológico?</p></div>
+    <div class="card" style="border-top:3px solid var(--terracotta);"><strong style="color:var(--terracotta);">Nivel 3: Crítico</strong><p style="font-size:0.88rem;">¿A quién NO cuentan? ¿Qué dato falta? ¿Qué decisión cambiaría si fuera visible?</p></div>
+  </div>
+
+  <!-- RESPUESTAS -->
+  <div class="accordion" style="margin-top:2rem;">
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)" style="background:var(--sage-light);border:2px solid var(--sage);">
+        <span class="icon" style="background:var(--sage);color:var(--white);">🔑</span>
+        <strong>RESPUESTAS — Solo para el docente</strong>
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <div class="warning" style="background:var(--sage-light);border-color:var(--sage);">
+          Este acordeón contiene las respuestas esperadas para la actividad. Se recomienda abrirlo <strong>después</strong> de la plenaria, para confrontar con las respuestas de los estudiantes.
+        </div>
+
+        <!-- NIVEL 1: TÉCNICO -->
+        <h3 style="color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:8px;margin-top:2rem;">Nivel 1: Técnico — Los números</h3>
+
+        <div class="table-wrap">
+          <table class="styled" style="font-size:0.82rem;">
+            <thead>
+              <tr>
+                <th>Departamento</th>
+                <th>Población</th>
+                <th>TM general<br>(×1.000)</th>
+                <th>TM cáncer<br>(×100.000)</th>
+                <th>Necesidad CP<br>estimada</th>
+                <th>Prev. necesidad CP<br>(×100.000)</th>
+                <th>Servicios CP</th>
+                <th>Servicios<br>×100.000</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="rh">Bogotá D.C.</td><td>7.903.000</td><td>4,4</td><td>91,1</td><td>14.145</td><td style="font-weight:700;">179</td><td>221</td><td style="font-weight:700;color:var(--teal);">2,8</td></tr>
+              <tr><td class="rh">Valle del Cauca</td><td>4.532.000</td><td>5,3</td><td>101,5</td><td>9.758</td><td style="font-weight:700;">215</td><td>95</td><td>2,1</td></tr>
+              <tr><td class="rh">Santander</td><td>2.280.000</td><td>5,7</td><td>118,4</td><td>5.289</td><td style="font-weight:700;">232</td><td>43</td><td>1,9</td></tr>
+              <tr style="background:var(--amber-light);"><td class="rh">Boyacá</td><td>1.278.000</td><td style="font-weight:700;color:var(--terracotta);">6,4</td><td style="font-weight:700;color:var(--terracotta);">140,8</td><td>3.362</td><td style="font-weight:700;color:var(--terracotta);">263</td><td>15</td><td>1,2</td></tr>
+              <tr><td class="rh">Nariño</td><td>1.630.000</td><td>4,5</td><td>92,0</td><td>3.034</td><td style="font-weight:700;">186</td><td>15</td><td>0,9</td></tr>
+              <tr><td class="rh">La Guajira</td><td>1.078.000</td><td style="color:var(--sage);">3,0</td><td style="color:var(--sage);">44,5</td><td>1.312</td><td>122</td><td>5</td><td style="color:var(--amber);">0,5</td></tr>
+              <tr style="background:var(--terracotta-light);"><td class="rh">Chocó</td><td>544.000</td><td style="color:var(--sage);">3,3</td><td style="color:var(--sage);">46,0</td><td>738</td><td>136</td><td style="font-weight:700;color:var(--terracotta);">1</td><td style="font-weight:700;color:var(--terracotta);">0,2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="insight">
+          <div class="tag">Cómo se calculó</div>
+          <p><strong>Necesidad de CP estimada</strong> = Defunciones totales × 0,41 (Sánchez-Cárdenas et al., 2021: el 41% de las muertes en Colombia requieren cuidados paliativos).<br>
+          <strong>Prevalencia de necesidad CP</strong> = Necesidad estimada / Población × 100.000.<br>
+          <strong>TM cáncer</strong> = Defunciones por tumores malignos / Población × 100.000.<br>
+          <strong>Servicios CP</strong> = Servicios habilitados (primarios + especializados), basados en Sánchez-Cárdenas et al. (2024).</p>
+        </div>
+
+        <!-- NIVEL 2: ANALÍTICO -->
+        <h3 style="color:var(--sage);border-bottom:2px solid var(--sage);padding-bottom:8px;margin-top:2.5rem;">Nivel 2: Analítico — ¿Por qué difieren?</h3>
+
+        <div style="display:flex;flex-direction:column;gap:1.2rem;margin:1.5rem 0;">
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--terracotta);">
+            <div style="font-weight:700;color:var(--terracotta);margin-bottom:8px;">Paradoja 1: Boyacá tiene la TM por cáncer MÁS ALTA (140,8/100K) y la prevalencia de necesidad CP más alta (263/100K)</div>
+            <p style="font-size:0.9rem;">Boyacá es uno de los principales focos de cáncer gástrico en Colombia, con incidencias de hasta 400-500 por 100.000 en algunos municipios (UPTC). Tiene además una población envejecida (índice de envejecimiento alto) y alta carga de cáncer de próstata y colon. Pero su densidad de servicios de CP es solo 1,2 por 100.000 — <strong>menos de la mitad del promedio de Bogotá</strong>. Hay una desproporción enorme entre la carga de enfermedad y la capacidad de respuesta paliativa.</p>
+          </div>
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--amber);">
+            <div style="font-weight:700;color:var(--amber);margin-bottom:8px;">Paradoja 2: La Guajira y Chocó tienen las TM por cáncer MÁS BAJAS (44,5 y 46,0/100K). ¿Buena noticia?</div>
+            <p style="font-size:0.9rem;"><strong>No necesariamente.</strong> Una tasa de mortalidad por cáncer baja puede significar dos cosas: (a) hay menos cáncer, o (b) <strong>hay cáncer pero no se diagnostica ni se registra</strong>. En La Guajira (población Wayúu dispersa, barreras geográficas y culturales) y en Chocó (población afrodescendiente, difícil acceso, baja cobertura de servicios diagnósticos), la segunda explicación es mucho más probable. Don Aurelio —nuestro personaje Wayúu con EPOC avanzado— nunca entró en el numerador del RIPS.</p>
+            <p style="font-size:0.85rem;margin-top:8px;color:var(--gray);">Pista analítica: la TM general en La Guajira (3,0/1.000) es la más baja de los 7 departamentos. Esto es consistente con una población joven (muchos niños, pocos adultos mayores) pero también con <strong>subregistro de defunciones</strong> — particularmente en zonas rurales e indígenas.</p>
+          </div>
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--teal);">
+            <div style="font-weight:700;color:var(--teal);margin-bottom:8px;">Paradoja 3: Bogotá tiene más servicios de CP (221) pero su prevalencia estimada de necesidad (179/100K) es menor que la de Santander (232), Valle (215) o Boyacá (263)</div>
+            <p style="font-size:0.9rem;">¿Bogotá tiene menos necesidad paliativa? No — tiene una población más joven (migración de población en edad productiva) y mejor acceso a diagnóstico temprano y tratamiento oncológico curativo, lo que puede reducir la proporción de muertes que requieren CP. Pero lo más importante: <strong>Bogotá tiene 2,8 servicios de CP por 100.000 habitantes</strong>, la densidad más alta. Esto no es casualidad — es concentración de recursos. La brecha con Chocó (0,2/100K) es de <strong>15 veces</strong>.</p>
+          </div>
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--sage);">
+            <div style="font-weight:700;color:var(--sage);margin-bottom:8px;">¿Se confirma el sesgo oncológico?</div>
+            <p style="font-size:0.9rem;"><strong>Sí.</strong> En todos los departamentos, la estimación de necesidad paliativa se basa en el 41% de todas las muertes — que incluye enfermedades cardiovasculares, respiratorias crónicas, diabetes, enfermedades renales, demencias. Sin embargo, la infraestructura de CP se concentra casi exclusivamente en oncología. En Boyacá, donde el cáncer gástrico domina, los servicios de CP que existen están en Tunja y orientados a oncología. Los pacientes con EPOC, falla cardíaca o demencia avanzada en municipios rurales <strong>no existen para el sistema de CP</strong>.</p>
+          </div>
+        </div>
+
+        <!-- NIVEL 3: CRÍTICO -->
+        <h3 style="color:var(--terracotta);border-bottom:2px solid var(--terracotta);padding-bottom:8px;margin-top:2.5rem;">Nivel 3: Crítico-humanista — ¿A quién NO cuentan?</h3>
+
+        <div style="display:flex;flex-direction:column;gap:1.2rem;margin:1.5rem 0;">
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--terracotta);">
+            <div style="font-weight:700;color:var(--terracotta);margin-bottom:8px;">¿A quién NO cuentan estos números?</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Las personas que mueren en zona rural <strong>sin certificado médico de defunción</strong> — especialmente en Chocó, La Guajira y municipios dispersos de Nariño y Boyacá. Sin certificado, no hay causa de muerte registrada → no hay numerador.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Los pacientes con <strong>enfermedades no oncológicas</strong> (EPOC, falla cardíaca, demencia, ELA, enfermedad renal crónica) que nunca son identificados como candidatos a CP — ni siquiera en departamentos con servicios.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Las <strong>comunidades indígenas y afrodescendientes</strong> con concepciones de salud-enfermedad-muerte diferentes a la biomédica occidental, cuyas muertes pueden no registrarse o registrarse con códigos que no reflejan la necesidad paliativa.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Los <strong>niños y adolescentes</strong> con necesidad paliativa. La estimación del 41% se basa predominantemente en población adulta. Los 1.322 niños nuevos con cáncer por año en Colombia (INC) no aparecen explícitamente en estas cifras departamentales.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Las personas <strong>migrantes venezolanas</strong> sin afiliación al SGSSS, particularmente concentradas en La Guajira, Santander y Bogotá, que mueren sin diagnóstico ni registro.</p>
+            </div>
+          </div>
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--amber);">
+            <div style="font-weight:700;color:var(--amber);margin-bottom:8px;">¿Qué dato falta?</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);"><strong>Acceso a opioides por departamento.</strong> Sin este dato, no podemos saber si los servicios de CP que existen pueden realmente aliviar el dolor. Colombia consume 2,2 mg equivalentes de morfina per cápita — frente a 55,7 mg en EE.UU. (INCB). Pero no tenemos el desglose departamental.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);"><strong>Tiempo desde el diagnóstico hasta el inicio de CP.</strong> Sabemos cuántos servicios hay, pero no cuándo llegan los pacientes. La evidencia del Early Palliative Care (aHR 0,42 para CP temprano vs. aHR 1,00 para CP tardío) muestra que la <em>temporalidad</em> es el factor decisivo.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);"><strong>Lugar de muerte.</strong> ¿Cuántas personas con necesidad paliativa murieron en casa (con o sin soporte), en hospital (con o sin CP), o en tránsito? Este dato transformaría completamente la planificación.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);"><strong>Sufrimiento subjetivo reportado por pacientes y familias (PROMs/POS).</strong> Ninguna de las cifras departamentales mide si las personas que sí recibieron atención la consideraron adecuada para aliviar su sufrimiento.</p>
+            </div>
+          </div>
+
+          <div style="background:var(--white);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border-left:5px solid var(--sage);">
+            <div style="font-weight:700;color:var(--sage);margin-bottom:8px;">¿Qué decisión cambiaría si estos datos fueran visibles?</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Si se visibilizara que en <strong>Chocó mueren 738 personas/año con necesidad paliativa y hay UN solo servicio de CP</strong>, la asignación de recursos dejaría de basarse en demanda registrada (que es casi cero porque no hay oferta) y pasaría a basarse en necesidad estimada.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Si se midiera el <strong>consumo de opioides por departamento</strong>, se podría demostrar que la Ley 1733 de 2014 (derecho a CP) es letra muerta en la mitad del territorio — y exigir intervenciones específicas.</p>
+              <p style="font-size:0.9rem;margin:0;padding-left:16px;border-left:3px solid var(--sand-dark);">Si se incluyeran <strong>enfermedades no oncológicas</strong> en los registros de CP (como exige la Ley), la demanda proyectada se multiplicaría — y con ella, la presión para formar recurso humano en cuidados paliativos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SÍNTESIS -->
+        <div class="narrative" style="margin-top:2rem;border:2px solid var(--terracotta);border-radius:12px;padding:1.5rem;">
+          <strong style="color:var(--terracotta);font-size:1.1rem;">Síntesis para la plenaria</strong><br><br>
+          Los números de estos 7 departamentos cuentan una historia de <strong>desigualdad estructural</strong>. No es que en Chocó o La Guajira "haya menos enfermedad" — es que el sistema no tiene la capacidad de detectar, registrar ni atender. La brecha de 15 veces en servicios de CP entre Bogotá y Chocó no es una diferencia técnica: es una <strong>decisión política</strong> sobre quién merece morir sin dolor.<br><br>
+          La pregunta vertebral del curso resuena aquí con toda su fuerza: <em>"¿Qué dice — y qué calla — el panorama epidemiológico sobre las personas que necesitan cuidados paliativos?"</em> Lo que <strong>dice</strong>: que Bogotá y Boyacá tienen alta carga medible. Lo que <strong>calla</strong>: que en Chocó, La Guajira, y la ruralidad de Nariño y Boyacá, el sufrimiento no alcanza siquiera a convertirse en dato.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PUENTE: ASOCIACIÓN E IMPACTO -->
+<div class="section" id="puente">
+  <div class="section-phase" style="background:var(--amber);"><div class="phase-num">4</div> MEDIDAS DE ASOCIACIÓN</div>
+  <h2 class="section-title">¿Por qué algunas poblaciones sufren más?</h2>
+  <div class="section-time">La fuerza de la relación entre exposición y desenlace</div>
+
+  <div class="narrative">
+    Ya sabemos <strong>CUÁNTAS</strong> personas necesitan CP (frecuencia). Ahora la pregunta cambia: <strong>¿POR QUÉ</strong> algunas poblaciones tienen más necesidad insatisfecha que otras? Para responder, necesitamos comparar la frecuencia del evento entre grupos expuestos y no expuestos. Las medidas de asociación cuantifican esa comparación.
+  </div>
+
+  <!-- TABLA 2x2 FUNDAMENTO -->
+  <div class="accordion">
+    <div class="accordion-item open">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">🔢</span>
+        La tabla de contingencia 2×2: fundamento de todo
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>Toda medida de asociación parte de esta estructura: clasificar sujetos según <strong>exposición</strong> (filas) y <strong>desenlace</strong> (columnas). El orden es innegociable: <em>exposición al factor de interés arriba, no exposición abajo; desenlace indeseable a la izquierda, no desenlace a la derecha</em> (Lozano León, Cap. 9).</p>
+        <div class="table-wrap">
+          <table class="styled">
+            <thead><tr><th></th><th>Desenlace (+)</th><th>Desenlace (−)</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td class="rh">Expuestos (E+)</td><td><strong>a</strong></td><td><strong>b</strong></td><td>a + b</td></tr>
+              <tr><td class="rh">No expuestos (E−)</td><td><strong>c</strong></td><td><strong>d</strong></td><td>c + d</td></tr>
+              <tr style="font-weight:700;"><td class="rh">Total</td><td>a + c</td><td>b + d</td><td>N</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cards" style="grid-template-columns:1fr 1fr;">
+          <div class="card" style="border-left:4px solid var(--teal);"><strong>Riesgo en expuestos (pₑ)</strong><div class="formula" style="margin:8px 0;">pₑ = a / (a + b)</div><p style="font-size:0.85rem;color:var(--gray);margin:0;">De todos los que <strong>recibieron</strong> la exposición (fila superior), ¿qué proporción presentó el desenlace?</p></div>
+          <div class="card" style="border-left:4px solid var(--sage);"><strong>Riesgo en no expuestos (pₙₑ)</strong><div class="formula" style="margin:8px 0;">pₙₑ = c / (c + d)</div><p style="font-size:0.85rem;color:var(--gray);margin:0;">De todos los que <strong>NO recibieron</strong> la exposición (fila inferior), ¿qué proporción presentó el desenlace?</p></div>
+        </div>
+
+        <div class="insight">
+          <div class="tag">¿Cómo interpretar pₑ y pₙₑ?</div>
+          <p>Ambos son <strong>proporciones</strong> (valores entre 0 y 1, o expresadas como porcentaje). Representan el <strong>riesgo</strong> — la probabilidad — de presentar el desenlace en cada grupo. Son el punto de partida obligatorio: sin calcular primero pₑ y pₙₑ por separado, no se puede obtener ninguna medida de asociación (RR, OR) ni de impacto (RAR, NNT).</p>
+          <p style="margin-top:8px;">La palabra "riesgo" aquí se usa en sentido técnico epidemiológico: <strong>la proporción de personas que experimentan el evento dentro de un grupo</strong>. No implica necesariamente algo negativo — en un estudio donde el desenlace fuera "control adecuado del dolor", pₑ alto sería una buena noticia.</p>
+          <p style="margin-top:8px;">Lo esencial es la <strong>comparación</strong>: pₑ y pₙₑ solos no dicen nada sobre si la exposición tiene efecto. Solo cuando los comparamos (restándolos → RAR, dividiéndolos → RR) podemos hablar de asociación.</p>
+        </div>
+
+        <h3>Ejemplo ancla: Experimento Magpie (4 centros en Colombia)</h3>
+        <p>10.110 gestantes con preeclampsia aleatorizadas a sulfato de magnesio vs. placebo. Desenlace: eclampsia.</p>
+        <div class="table-wrap">
+          <table class="styled">
+            <thead><tr><th></th><th>Eclampsia (sí)</th><th>Eclampsia (no)</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td class="rh">Sulfato de Mg</td><td>a = 40</td><td>b = 5.015</td><td>5.055</td></tr>
+              <tr><td class="rh">Placebo</td><td>c = 96</td><td>d = 4.959</td><td>5.055</td></tr>
+              <tr style="font-weight:700;"><td class="rh">Total</td><td>136</td><td>9.974</td><td>10.110</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem;color:var(--gray);">Fuente: Magpie Trial Collaborative Group, Lancet, 2002. Todos los cálculos que siguen usan estos datos.</p>
+
+        <h3>Seguimiento a 2 años: lo que pasó después (BJOG, 2007)</h3>
+        <p>El Magpie no terminó al alta hospitalaria. Un estudio de seguimiento contactó a las mujeres 2-3 años después del parto, en 125 centros de 19 países (incluyendo 3 hospitales en Colombia: Fundación Clínica Valle del Lili, Hospital Materno Infantil de Bogotá/Universidad Nacional, y Hospital Universitario de San Ignacio).</p>
+        <div class="cards">
+          <div class="card" style="text-align:center;">
+            <div class="big" style="font-size:2rem;">3.375</div>
+            <div class="lbl">Mujeres contactadas<br>(71% de las incluidas)</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div class="big amber" style="font-size:2rem;">RR 0,84</div>
+            <div class="lbl">Muerte o morbilidad grave<br>relacionada con preeclampsia</div>
+            <div class="src">IC 95%: 0,60–1,18</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div class="big" style="font-size:2rem;color:var(--sage);">1 de 100</div>
+            <div class="lbl">Mujeres con preeclampsia<br>había muerto a los 2 años</div>
+          </div>
+        </div>
+        <div class="insight">
+          <div class="tag">Hallazgos clave del seguimiento</div>
+          <p><strong>El sulfato de magnesio no aumentó las muertes ni la discapacidad a 2 años.</strong> De hecho, el punto estimado favoreció consistentemente al grupo tratado en todos los subgrupos. Además, el estudio reveló la carga a largo plazo de la preeclampsia: una de cada cuatro mujeres reportó hipertensión persistente, y una de cada diez tomaba antihipertensivos al momento de la evaluación. Solo un tercio de las sobrevivientes no reportó ningún problema de salud.</p>
+          <p style="margin-top:8px;">Un hallazgo especialmente relevante para nuestro curso: las mujeres con preeclampsia severa tuvieron <strong>6 veces más</strong> riesgo de muerte o morbilidad grave (12,2%) comparadas con aquellas sin preeclampsia severa (1,9%) — un contraste que ilustra perfectamente el concepto de <strong>riesgo relativo</strong> aplicado a un desenlace real.</p>
+        </div>
+        <div class="warning">
+          <strong>Conexión con cuidados paliativos:</strong> Las 466 mujeres dadas de alta sin un hijo sobreviviente fueron excluidas del seguimiento. Eran las que más probablemente tenían preeclampsia severa. Como con María Luisa y Don Aurelio: <em>las personas más vulnerabilizadas son las que más fácilmente desaparecen de los denominadores</em>.
+        </div>
+      </div>
+    </div>
+
+    <!-- RAR -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--sage-light);color:var(--sage);">➖</span>
+        Reducción Absoluta del Riesgo (RAR)
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>La forma más simple de comparar: <strong>restar</strong> el riesgo en expuestos del riesgo en no expuestos.</p>
+        <div class="formula">RAR = pₙₑ − pₑ</div>
+        <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="card" style="text-align:center;"><div style="font-size:0.75rem;color:var(--gray);">pₑ (riesgo en expuestas a MgSO₄)</div><div class="big" style="font-size:2rem;">0,008</div><div class="lbl">40 / 5.055</div><p style="font-size:0.8rem;color:var(--teal);margin:6px 0 0;">De cada 1.000 mujeres que recibieron sulfato de Mg, <strong>8</strong> presentaron eclampsia.</p></div>
+          <div class="card" style="text-align:center;"><div style="font-size:0.75rem;color:var(--gray);">pₙₑ (riesgo en no expuestas: placebo)</div><div class="big" style="font-size:2rem;">0,019</div><div class="lbl">96 / 5.055</div><p style="font-size:0.8rem;color:var(--terracotta);margin:6px 0 0;">De cada 1.000 mujeres que recibieron placebo, <strong>19</strong> presentaron eclampsia.</p></div>
+          <div class="card" style="text-align:center;background:var(--teal-light);"><div style="font-size:0.75rem;color:var(--gray);">RAR = pₙₑ − pₑ</div><div class="big" style="font-size:2rem;">0,011</div><div class="lbl">11 eclampsias evitadas<br>por cada 1.000 tratadas</div></div>
+        </div>
+        <p style="font-size:0.9rem;">La comparación es directa: <strong>8 vs. 19 por cada mil.</strong> En el grupo expuesto al sulfato de magnesio, el riesgo de eclampsia fue menos de la mitad que en el grupo que recibió placebo. Pero para cuantificar esa diferencia con precisión, necesitamos las medidas de asociación que vienen a continuación.</p>
+        <div class="insight">
+          <div class="tag">Importante</div>
+          <p>La RAR, por sí sola, <strong>no tiene un significado clínico muy evidente</strong> (Lozano León). Pero es la base para calcular el NNT y otras medidas de impacto. Un resultado positivo indica que el desenlace fue más común en no expuestos; negativo, lo contrario.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIESGO RELATIVO -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">÷</span>
+        Riesgo Relativo (RR) — el directo
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>En vez de restar, <strong>dividimos</strong>: ¿cuántas veces es más (o menos) probable el evento en expuestos vs. no expuestos?</p>
+        <div class="formula">RR = pₑ / pₙₑ = [a/(a+b)] / [c/(c+d)]</div>
+        <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="card" style="text-align:center;border-top:3px solid var(--terracotta);"><div class="lbl">RR > 1,0</div><p style="font-size:0.88rem;">La exposición <strong>incrementa</strong> el riesgo</p></div>
+          <div class="card" style="text-align:center;border-top:3px solid var(--gray-light);"><div class="lbl">RR = 1,0</div><p style="font-size:0.88rem;"><strong>No hay</strong> asociación</p></div>
+          <div class="card" style="text-align:center;border-top:3px solid var(--teal);"><div class="lbl">RR < 1,0</div><p style="font-size:0.88rem;">La exposición <strong>reduce</strong> el riesgo (protector)</p></div>
+        </div>
+        <div class="card" style="text-align:center;margin-top:1rem;background:var(--teal-light);">
+          <div style="font-size:0.75rem;color:var(--gray);">Magpie</div>
+          <div class="big" style="font-size:3rem;">0,42</div>
+          <div class="lbl">RR = 0,008 / 0,019 · IC 95%: 0,29 – 0,61</div>
+          <p style="font-size:0.88rem;margin-top:8px;">El sulfato de magnesio <strong>redujo el riesgo de eclampsia en un 58%</strong> respecto al placebo.</p>
+        </div>
+        <h3>Reducción del Riesgo Relativo (RRR)</h3>
+        <div class="formula">RRR = (1 − RR) × 100%</div>
+        <p>En Magpie: (1 − 0,42) × 100 = <strong>58%</strong>. Significa que las mujeres con sulfato de magnesio tuvieron un riesgo de eclampsia 58% inferior al de quienes recibieron placebo.</p>
+        <div class="warning">
+          <strong>Limitación:</strong> La RRR sería idéntica si los riesgos fueran 8% y 19% (en vez de 0,8% y 1,9%). El impacto absoluto sería 10 veces mayor, pero la RRR no lo refleja. Por eso necesitamos la RAR y el NNT.
+        </div>
+      </div>
+    </div>
+
+    <!-- ODDS RATIO -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--amber-light);color:var(--amber);">🔄</span>
+        Odds Ratio (OR) — el RR indirecto
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>En estudios de <strong>casos y controles</strong> no podemos calcular la incidencia (porque partimos de enfermos, no de personas en riesgo). Entonces usamos los <strong>momios</strong> o <strong>suertes</strong> (<em>odds</em>): la probabilidad de presentar el evento dividida por la probabilidad de no presentarlo.</p>
+        <div class="cards" style="grid-template-columns:1fr 1fr;">
+          <div class="card"><strong>Suertes en expuestos</strong><div class="formula" style="margin:8px 0;">odds_e = a / b</div><p style="font-size:0.85rem;">Magpie: 40/5.015 = 0,008</p></div>
+          <div class="card"><strong>Suertes en no expuestos</strong><div class="formula" style="margin:8px 0;">odds_ne = c / d</div><p style="font-size:0.85rem;">Magpie: 96/4.959 = 0,019</p></div>
+        </div>
+        <div class="formula" style="border-color:var(--amber);">
+          OR = odds_e / odds_ne = (a × d) / (b × c)
+          <div class="note">Razón de productos cruzados</div>
+        </div>
+        <p>En Magpie: OR = (40 × 4.959) / (5.015 × 96) = <strong>0,42</strong> — idéntico al RR. ¿Por qué? Porque la eclampsia es un evento <em>raro</em> (1,3%). Cuando el evento es raro, las suertes y las proporciones son prácticamente iguales.</p>
+
+        <h3>¿Cuándo divergen? La curva que revela el problema</h3>
+        <p>A medida que la probabilidad del evento aumenta, las suertes crecen exponencialmente mientras la proporción crece linealmente:</p>
+        <figure class="chart-wrap">
+  <figcaption class="chart-title">Divergencia entre suertes (odds) y proporciones</figcaption>
+  <svg viewBox="0 0 720 340" width="100%" role="img" aria-label="Divergencia entre suertes (odds) y proporciones" font-family="var(--sans)"><line x1="56" y1="284" x2="700" y2="284" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="48" y="288" text-anchor="end" font-size="11" fill="var(--gris)">0</text><line x1="56" y1="218" x2="700" y2="218" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="48" y="222" text-anchor="end" font-size="11" fill="var(--gris)">5</text><line x1="56" y1="152" x2="700" y2="152" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="48" y="156" text-anchor="end" font-size="11" fill="var(--gris)">10</text><line x1="56" y1="86" x2="700" y2="86" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="48" y="90" text-anchor="end" font-size="11" fill="var(--gris)">15</text><line x1="56" y1="20" x2="700" y2="20" stroke="var(--gris-claro)" stroke-width="1" opacity=".45"/><text x="48" y="24" text-anchor="end" font-size="11" fill="var(--gris)">20</text><text x="56" y="304" text-anchor="middle" font-size="11" fill="var(--gris)">0.00</text><text x="217" y="304" text-anchor="middle" font-size="11" fill="var(--gris)">0.25</text><text x="378" y="304" text-anchor="middle" font-size="11" fill="var(--gris)">0.50</text><text x="539" y="304" text-anchor="middle" font-size="11" fill="var(--gris)">0.75</text><text x="700" y="304" text-anchor="middle" font-size="11" fill="var(--gris)">1.00</text><line x1="56" y1="284" x2="700" y2="270.8" stroke="var(--arena-dark)" stroke-width="2" stroke-dasharray="8 4"/><path d="M62.44 283.87 L68.88 283.73 L75.32 283.59 L81.76 283.45 L88.2 283.31 L94.64 283.16 L101.08 283.01 L107.52 282.85 L113.96 282.69 L120.4 282.53 L126.84 282.37 L133.28 282.2 L139.72 282.03 L146.16 281.85 L152.6 281.67 L159.04 281.49 L165.48 281.3 L171.92 281.1 L178.36 280.9 L184.8 280.7 L191.24 280.49 L197.68 280.28 L204.12 280.06 L210.56 279.83 L217 279.6 L223.44 279.36 L229.88 279.12 L236.32 278.87 L242.76 278.61 L249.2 278.34 L255.64 278.07 L262.08 277.79 L268.52 277.5 L274.96 277.2 L281.4 276.89 L287.84 276.58 L294.28 276.25 L300.72 275.91 L307.16 275.56 L313.6 275.2 L320.04 274.83 L326.48 274.44 L332.92 274.04 L339.36 273.63 L345.8 273.2 L352.24 272.76 L358.68 272.29 L365.12 271.82 L371.56 271.32 L378 270.8 L384.44 270.26 L390.88 269.7 L397.32 269.11 L403.76 268.5 L410.2 267.87 L416.64 267.2 L423.08 266.5 L429.52 265.77 L435.96 265 L442.4 264.2 L448.84 263.35 L455.28 262.46 L461.72 261.52 L468.16 260.53 L474.6 259.49 L481.04 258.38 L487.48 257.2 L493.92 255.95 L500.36 254.62 L506.8 253.2 L513.24 251.68 L519.68 250.06 L526.12 248.31 L532.56 246.43 L539 244.4 L545.44 242.2 L551.88 239.81 L558.32 237.2 L564.76 234.34 L571.2 231.2 L577.64 227.73 L584.08 223.87 L590.52 219.55 L596.96 214.7 L603.4 209.2 L609.84 202.91 L616.28 195.66 L622.72 187.2 L629.16 177.2 L635.6 165.2 L642.04 150.53 L648.48 132.2 L654.92 108.63 L661.36 77.2 L667.8 33.2 " fill="none" stroke="var(--ambar-dark)" stroke-width="3" stroke-linecap="round"/><line x1="378" y1="20" x2="378" y2="284" stroke="var(--terracota)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/><text x="384" y="34" font-size="11" fill="var(--terracota-dark)" font-weight="700">p = 0,50</text><text x="360" y="330" text-anchor="middle" font-size="11.5" fill="var(--gris)">Probabilidad (proporción)</text><text x="16" y="152" font-size="11.5" fill="var(--gris)" transform="rotate(-90 16 152)" text-anchor="middle">Suertes (odds)</text><rect x="510" y="28" width="13" height="3" fill="var(--ambar-dark)"/><text x="530" y="35" font-size="11.5" fill="var(--charcoal)">odds = p / (1 − p)</text><rect x="510" y="50" width="13" height="3" fill="var(--arena-dark)"/><text x="530" y="57" font-size="11.5" fill="var(--charcoal)">proporción (referencia)</text></svg>
+  <p class="chart-note">Cuando la proporción supera 0,50 las suertes se disparan: por eso el OR solo aproxima al RR si el desenlace es poco frecuente.</p>
+</figure>
+        <p style="font-size:0.88rem;color:var(--gray);">Basado en la Figura 9.2 de Lozano León. Cuando p = 0,01, odds ≈ 0,01. Cuando p = 0,80, odds = 4,0. La divergencia se amplifica.</p>
+
+        <div class="insight">
+          <div class="tag">Fórmulas de conversión (Tabla 9.3, Lozano León)</div>
+          <div class="cards" style="grid-template-columns:1fr 1fr;">
+            <div class="card"><strong>Proporción → Suertes</strong><div class="formula" style="margin:8px 0;font-size:0.9rem;">odds = p / (1 − p)</div></div>
+            <div class="card"><strong>Suertes → Proporción</strong><div class="formula" style="margin:8px 0;font-size:0.9rem;">p = odds / (1 + odds)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FALACIA -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--terracotta-light);color:var(--terracotta);">⚠️</span>
+        La falacia de la enfermedad común: OR ≠ RR
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>Solo cuando la frecuencia del desenlace es baja (celdas <strong>a</strong> y <strong>c</strong> muy pequeñas comparadas con <strong>b</strong> y <strong>d</strong>), el RR y el OR son equivalentes. A medida que el evento se hace más frecuente, el OR <strong>sobreestima</strong> la magnitud del efecto.</p>
+        <div class="table-wrap">
+          <table class="styled">
+            <thead><tr><th>Prevalencia del evento</th><th>RR real</th><th>OR calculado</th><th>Sobreestimación</th></tr></thead>
+            <tbody>
+              <tr><td>1% (raro)</td><td>2,00</td><td>2,02</td><td style="color:var(--sage);">+1%</td></tr>
+              <tr><td>5%</td><td>2,00</td><td>2,11</td><td style="color:var(--sage);">+5%</td></tr>
+              <tr><td>10% (umbral)</td><td>2,00</td><td>2,25</td><td style="color:var(--amber);">+12%</td></tr>
+              <tr><td>20%</td><td>2,00</td><td>2,67</td><td style="color:var(--amber);">+33%</td></tr>
+              <tr><td>30%</td><td>2,00</td><td>3,00</td><td style="color:var(--terracotta);">+50%</td></tr>
+              <tr><td>50%</td><td>2,00</td><td>4,00</td><td style="color:var(--terracotta);font-weight:700;">+100%</td></tr>
+              <tr><td>80%</td><td>2,00</td><td>16,00</td><td style="color:var(--terracotta);font-weight:700;">+700%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warning">
+          <strong>Implicación directa para cuidados paliativos:</strong> En CP, los eventos de interés — dolor (prevalencia ~60-70%), disnea (~50%), necesidad de CP (~41% de muertes), muerte en cuidados agudos — son inherentemente <strong>frecuentes</strong>. Cuando un estudio reporta un OR de 2,5, el RR real probablemente está cerca de 1,5-1,8. Hasta un <strong>26% de artículos publicados</strong> cometen este error de interpretación. Leer el OR como si fuera RR amplifica artificialmente la percepción de eficacia o riesgo.
+        </div>
+      </div>
+    </div>
+
+    <!-- HAZARD RATIO -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">⏱️</span>
+        Hazard Ratio (HR) — el riesgo a lo largo del tiempo
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>En estudios de <strong>supervivencia</strong>, no solo importa si ocurre el evento, sino <strong>cuánto tiempo</strong> transcurre hasta que ocurre. Se mide el tiempo desde la exposición hasta el evento (curación, recaída, muerte). Si el evento ocurre, el tiempo es <strong>exacto</strong>; si no ocurre durante el seguimiento, se dice que está <strong>censurado</strong>.</p>
+        <p>La <strong>tasa de "peligro"</strong> (<em>hazard rate</em>) mide la probabilidad instantánea del evento en un intervalo muy corto. El cociente de las tasas de peligro entre expuestos y no expuestos es el <strong>Hazard Ratio</strong>.</p>
+        <div class="formula" style="border-color:var(--teal);">
+          HR = Hazard rate en expuestos / Hazard rate en no expuestos
+          <div class="note">Interpretación análoga al RR: < 1,0 = protector; > 1,0 = riesgo; = 1,0 = sin efecto</div>
+        </div>
+        <div class="insight">
+          <div class="tag">Ejemplo clásico</div>
+          <p>En un ensayo con 170.342 sujetos, la sigmoidoscopia flexible redujo las tasas de incidencia y mortalidad por cáncer de colon: <strong>HR = 0,77</strong> (incidencia) y <strong>HR = 0,69</strong> (mortalidad), tras 11,2 años de mediana de seguimiento (Lozano León, p.123).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAZÓN DE PREVALENCIAS -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--sage-light);color:var(--sage);">📊</span>
+        Razón de prevalencias — para estudios transversales
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>En estudios de <strong>corte transversal</strong>, donde se mide simultáneamente exposición y desenlace, no se puede calcular incidencia ni RR. En su lugar:</p>
+        <div class="formula" style="border-color:var(--sage);">
+          Razón de Prevalencias = Prevalencia en expuestos / Prevalencia en no expuestos
+          <div class="note">Interpretación similar al RR. < 1,0 = protector; > 1,0 = riesgo.</div>
+        </div>
+        <div class="insight">
+          <div class="tag">Ejemplo</div>
+          <p>El primer estudio que asoció <em>H. pylori</em> con úlcera péptica (Australia, 1984) fue un corte transversal: en 100 pacientes endoscopiados, el 87% de los ulcerosos tenían la bacteria vs. 50% de los sanos. <strong>Razón de prevalencias = 1,74</strong> — la presencia de <em>H. pylori</em> fue 74% más frecuente en ulcerosos (Lozano León, p.123).</p>
+          <p style="margin-top:8px;">Muchos estudios en CP colombiano usan diseño transversal. En esos casos, la razón de prevalencias es la medida correcta, no el RR.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVIDENCIA EPC -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--amber-light);color:var(--amber);">🏥</span>
+        Evidencia real: Cuidados Paliativos Tempranos en cáncer de pulmón
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>Integremos las medidas aprendidas con evidencia real de CP:</p>
+        <div class="cards">
+          <div class="card" style="text-align:center;"><div style="font-size:0.7rem;color:var(--gray);">Muerte en cuidados agudos</div><div class="big" style="font-size:2.2rem;">OR 0,57</div><div class="src">IC 95%: 0,52-0,64<br>Estudios de propensión, VA</div></div>
+          <div class="card" style="text-align:center;"><div style="font-size:0.7rem;color:var(--gray);">CP temprano (31-365 días)</div><div class="big amber" style="font-size:2.2rem;">aHR 0,42</div><div class="src">IC 95%: 0,40-0,45<br>Modelos de Cox</div></div>
+          <div class="card" style="text-align:center;"><div style="font-size:0.7rem;color:var(--gray);">CP tardío (>365 días)</div><div class="big" style="font-size:2.2rem;color:var(--gray-light);">aHR 1,00</div><div class="src">IC 95%: 0,94-1,07<br>Sin efecto</div></div>
+        </div>
+        <p>Un aHR de 0,42 significa: en cualquier instante del seguimiento, la cohorte con CP temprano tiene <strong>menos de la mitad</strong> del riesgo instantáneo de morir, ajustando por variables de confusión. El CP tardío no cambia nada. <strong>La temporalidad es el factor causal.</strong></p>
+
+        <h3>Forest plot: múltiples desenlaces del Magpie</h3>
+        <figure class="chart-wrap">
+  <figcaption class="chart-title">Ensayo Magpie: riesgo relativo por desenlace, con IC 95 %</figcaption>
+  <svg viewBox="0 0 720 300" width="100%" role="img" aria-label="Ensayo Magpie: riesgo relativo por desenlace, con IC 95 %" font-family="var(--sans)"><line x1="267.27" y1="26" x2="267.27" y2="248" stroke="var(--gris-claro)" stroke-width="1" opacity=".4"/><text x="267.27" y="266" text-anchor="middle" font-size="11" fill="var(--gris)">0,25</text><line x1="353.64" y1="26" x2="353.64" y2="248" stroke="var(--gris-claro)" stroke-width="1" opacity=".4"/><text x="353.64" y="266" text-anchor="middle" font-size="11" fill="var(--gris)">0,5</text><line x1="440" y1="26" x2="440" y2="248" stroke="var(--gris-claro)" stroke-width="1" opacity=".4"/><text x="440" y="266" text-anchor="middle" font-size="11" fill="var(--gris)">0,75</text><line x1="526.36" y1="26" x2="526.36" y2="248" stroke="var(--gris-claro)" stroke-width="1" opacity=".4"/><text x="526.36" y="266" text-anchor="middle" font-size="11" fill="var(--gris)">1</text><line x1="612.73" y1="26" x2="612.73" y2="248" stroke="var(--gris-claro)" stroke-width="1" opacity=".4"/><text x="612.73" y="266" text-anchor="middle" font-size="11" fill="var(--gris)">1,25</text><line x1="526.36" y1="26" x2="526.36" y2="248" stroke="var(--terracota)" stroke-width="2"/><text x="236" y="52.2" text-anchor="end" font-size="12" fill="var(--charcoal)">Eclampsia</text><line x1="281.09" y1="48.2" x2="391.64" y2="48.2" stroke="var(--ambar-dark)" stroke-width="2"/><line x1="281.09" y1="43.2" x2="281.09" y2="53.2" stroke="var(--ambar-dark)" stroke-width="2"/><line x1="391.64" y1="43.2" x2="391.64" y2="53.2" stroke="var(--ambar-dark)" stroke-width="2"/><rect x="321" y="43.2" width="10" height="10" transform="rotate(45 326 48.2)" fill="var(--ambar-dark)"/><text x="640" y="52.2" font-size="11" fill="var(--gris)">0,42 (0,29–0,61)</text><text x="236" y="96.6" text-anchor="end" font-size="12" fill="var(--charcoal)">Muerte materna</text><line x1="270.73" y1="92.6" x2="574.73" y2="92.6" stroke="var(--gris-claro)" stroke-width="2"/><line x1="270.73" y1="87.6" x2="270.73" y2="97.6" stroke="var(--gris-claro)" stroke-width="2"/><line x1="574.73" y1="87.6" x2="574.73" y2="97.6" stroke="var(--gris-claro)" stroke-width="2"/><rect x="365.91" y="87.6" width="10" height="10" transform="rotate(45 370.91 92.6)" fill="var(--gris-claro)"/><text x="640" y="96.6" font-size="11" fill="var(--gris)">0,55 (0,26–1,14)</text><text x="236" y="141" text-anchor="end" font-size="12" fill="var(--charcoal)">Muerte neonatal</text><line x1="498.73" y1="137" x2="574.73" y2="137" stroke="var(--gris-claro)" stroke-width="2"/><line x1="498.73" y1="132" x2="498.73" y2="142" stroke="var(--gris-claro)" stroke-width="2"/><line x1="574.73" y1="132" x2="574.73" y2="142" stroke="var(--gris-claro)" stroke-width="2"/><rect x="528.27" y="132" width="10" height="10" transform="rotate(45 533.27 137)" fill="var(--gris-claro)"/><text x="640" y="141" font-size="11" fill="var(--gris)">1,02 (0,92–1,14)</text><text x="236" y="185.4" text-anchor="end" font-size="12" fill="var(--charcoal)">Mortinato</text><line x1="471.09" y1="181.4" x2="560.91" y2="181.4" stroke="var(--gris-claro)" stroke-width="2"/><line x1="471.09" y1="176.4" x2="471.09" y2="186.4" stroke="var(--gris-claro)" stroke-width="2"/><line x1="560.91" y1="176.4" x2="560.91" y2="186.4" stroke="var(--gris-claro)" stroke-width="2"/><rect x="507.54999999999995" y="176.4" width="10" height="10" transform="rotate(45 512.55 181.4)" fill="var(--gris-claro)"/><text x="640" y="185.4" font-size="11" fill="var(--gris)">0,96 (0,84–1,1)</text><text x="236" y="229.8" text-anchor="end" font-size="12" fill="var(--charcoal)">Muerte o morbilidad grave a 2 años</text><line x1="388.18" y1="225.8" x2="588.55" y2="225.8" stroke="var(--gris-claro)" stroke-width="2"/><line x1="388.18" y1="220.8" x2="388.18" y2="230.8" stroke="var(--gris-claro)" stroke-width="2"/><line x1="588.55" y1="220.8" x2="588.55" y2="230.8" stroke="var(--gris-claro)" stroke-width="2"/><rect x="466.09" y="220.8" width="10" height="10" transform="rotate(45 471.09 225.8)" fill="var(--gris-claro)"/><text x="640" y="229.8" font-size="11" fill="var(--gris)">0,84 (0,6–1,18)</text><text x="360" y="292" text-anchor="middle" font-size="11.5" fill="var(--gris)">Riesgo relativo · línea de no efecto = 1,0</text></svg>
+  <p class="chart-note">Rombo = RR puntual; barra = IC 95 %. En gris, los desenlaces cuyo intervalo cruza el 1 y por tanto no permiten descartar la ausencia de efecto.</p>
+</figure>
+        <p style="font-size:0.82rem;color:var(--gray);">Basado en Figura 9.3 de Lozano León. La línea vertical en RR=1,0 indica no efecto. Si el IC 95% no cruza la línea, el efecto es estadísticamente significativo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIDAS DE IMPACTO -->
+<div class="section" id="taller">
+  <div class="section-phase" style="background:var(--terracotta);"><div class="phase-num">5</div> MEDIDAS DE IMPACTO</div>
+  <h2 class="section-title">¿Cuánto sufrimiento evitamos si intervenimos?</h2>
+  <div class="section-time">Del cálculo a la decisión ética</div>
+
+  <div class="accordion">
+    <!-- NNT -->
+    <div class="accordion-item open">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--amber-light);color:var(--amber);">🎯</span>
+        NNT: Número Necesario a Tratar
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>El NNT traduce la estadística en una <strong>métrica de decisión ética</strong>: ¿cuántos pacientes deben recibir la intervención para evitar un desenlace adverso adicional?</p>
+        <div class="formula" style="border-color:var(--amber);">
+          NNT = 1 / RAR
+          <div class="note">El inverso de la Reducción Absoluta del Riesgo</div>
+        </div>
+        <div class="card" style="text-align:center;background:var(--amber-light);">
+          <div style="font-size:0.75rem;">Magpie</div>
+          <div class="big amber" style="font-size:3.5rem;">91</div>
+          <div class="lbl">gestantes deben recibir sulfato de Mg<br>para prevenir <strong>una</strong> eclampsia</div>
+          <p style="font-size:0.82rem;margin-top:8px;color:var(--gray);">NNT = 1/0,011 = 91. Para muerte materna: NNT = 562.</p>
+        </div>
+        <div class="cards" style="grid-template-columns:1fr 1fr;">
+          <div class="card" style="text-align:center;border-top:3px solid var(--teal);"><div class="big" style="font-size:2rem;">1</div><div class="lbl">NNT ideal: cada tratado se beneficia</div></div>
+          <div class="card" style="text-align:center;border-top:3px solid var(--gray-light);"><div class="big" style="font-size:2rem;color:var(--gray-light);">∞</div><div class="lbl">NNT infinito: la intervención no sirve</div></div>
+        </div>
+
+        <h3>NNH: Número Necesario para Dañar</h3>
+        <p>Cuando la exposición <em>aumenta</em> el riesgo (RAR negativa), el NNT se vuelve negativo → se denomina <strong>NNH</strong> (<em>number needed to harm</em>). En Magpie, la debilidad muscular tuvo RAR = −0,0132, lo que da NNH = 76. Es decir, por cada 76 tratadas, una presentará debilidad muscular. <strong>El balance:</strong> por cada 1.000 tratadas, se evitan 11 eclampsias a expensas de 13 con debilidad muscular.</p>
+
+        <h3>⚠️ Por qué NO se deben comparar NNT entre estudios</h3>
+        <div class="warning">
+          El NNT depende no solo del efecto relativo (RR) sino del <strong>riesgo basal</strong>. Ejemplo de Lozano León (p.122): morfina vs. AINE → RR = 0,2 (reducción del 80%), RAR = 0,4, <strong>NNT = 2,5</strong>. Tramadol vs. AINE → RR = 0,2 (¡mismo!), pero RAR = 0,64, <strong>NNT = 1,56</strong>. El NNT del tramadol parece mejor, pero es porque el riesgo basal era mayor (80% vs. 50%). <strong>Si se comparan NNT sin verificar que el riesgo basal sea igual, se obtienen conclusiones engañosas.</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- IC 95% -->
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="icon" style="background:var(--teal-light);color:var(--teal);">📏</span>
+        Intervalos de confianza del 95%: la precisión del hallazgo
+        <span class="arrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        <p>El IC 95% es el rango de valores dentro del cual se tiene el <strong>95% de certeza</strong> de que está el verdadero valor poblacional. Su amplitud depende de la variabilidad y del tamaño de muestra: <strong>más muestra = IC más estrecho = más precisión</strong>.</p>
+        <div class="table-wrap">
+          <table class="styled">
+            <thead><tr><th>Desenlace Magpie</th><th>RR</th><th>IC 95%</th><th>p</th><th>Interpretación</th></tr></thead>
+            <tbody>
+              <tr><td class="rh">Eclampsia</td><td><strong>0,42</strong></td><td>0,29 – 0,61</td><td>0,000003</td><td style="color:var(--teal);">Significativo ✓</td></tr>
+              <tr><td class="rh">Muerte materna</td><td>0,55</td><td>0,26 – 1,14</td><td>0,150</td><td style="color:var(--terracotta);">No significativo ✗</td></tr>
+              <tr><td class="rh">Muerte neonatal</td><td>1,02</td><td>0,92 – 1,14</td><td>0,739</td><td style="color:var(--gray);">Sin efecto</td></tr>
+              <tr><td class="rh">Mortinato</td><td>0,96</td><td>0,84 – 1,10</td><td>0,577</td><td style="color:var(--gray);">Sin efecto</td></tr>
+              <tr style="background:var(--sage-light);"><td class="rh">Muerte/morbilidad grave a 2 años</td><td>0,84</td><td>0,60 – 1,18</td><td>0,31</td><td style="color:var(--amber);">No significativo, pero favorece MgSO₄</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="insight">
+          <div class="tag">Clave interpretativa</div>
+          <p>Para eclampsia: el IC 95% del RR (0,29-0,61) <strong>no incluye el 1,0</strong> → reducción entre 39% y 71%, con certeza del 95%. Para muerte materna: el IC (0,26-1,14) <strong>sí incluye el 1,0</strong> → no podemos concluir que haya diferencia. El valor p de 0,150 es consistente: es probable que el azar explique la diferencia observada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULADORA PBL -->
+  <h2 class="section-title" style="margin-top:3rem;">🧮 Taller PBL: El fármaco que prometía aliviar</h2>
+  <p>Ensayo clínico ficticio: <strong>Fármaco X</strong> para dolor oncológico refractario en CP. Desenlace: "control inadecuado del dolor a las 48h" (EVA ≥ 7/10). Datos del ejercicio: a=30, b=120, c=60, d=90.</p>
+
+  <div class="calculator">
+    <h3 style="color:var(--terracotta);margin-top:0;">Calculadora interactiva 2×2</h3>
+    <p style="font-size:0.85rem;color:var(--gray);">Modifique los valores y calcule. Observe cómo cambia la relación OR/RR según la frecuencia del evento.</p>
+
+    <div style="display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;margin:1.5rem 0;border:2px solid var(--teal);border-radius:10px;overflow:hidden;">
+      <div style="padding:14px 18px;background:var(--white);"></div>
+      <div style="padding:14px;background:var(--teal);color:var(--white);text-align:center;font-weight:600;font-size:0.85rem;">Dolor inadecuado (+)</div>
+      <div style="padding:14px;background:var(--teal);color:var(--white);text-align:center;font-weight:600;font-size:0.85rem;">Dolor controlado (−)</div>
+      <div style="padding:14px;background:var(--teal);color:var(--white);text-align:center;font-weight:600;font-size:0.85rem;">Total</div>
+      <div style="padding:14px 18px;background:var(--teal-light);font-weight:600;color:var(--teal-dark);font-size:0.88rem;">Fármaco X</div>
+      <div style="padding:10px;text-align:center;border:1px solid var(--sand-dark);"><input type="number" id="cell_a" value="30" style="width:70px;padding:8px;border:2px solid var(--sand-dark);border-radius:6px;text-align:center;font-family:var(--mono);font-size:1.1rem;"></div>
+      <div style="padding:10px;text-align:center;border:1px solid var(--sand-dark);"><input type="number" id="cell_b" value="120" style="width:70px;padding:8px;border:2px solid var(--sand-dark);border-radius:6px;text-align:center;font-family:var(--mono);font-size:1.1rem;"></div>
+      <div style="padding:14px;text-align:center;border:1px solid var(--sand-dark);font-family:var(--mono);font-weight:600;" id="total_exp">150</div>
+      <div style="padding:14px 18px;background:var(--teal-light);font-weight:600;color:var(--teal-dark);font-size:0.88rem;">Placebo</div>
+      <div style="padding:10px;text-align:center;border:1px solid var(--sand-dark);"><input type="number" id="cell_c" value="60" style="width:70px;padding:8px;border:2px solid var(--sand-dark);border-radius:6px;text-align:center;font-family:var(--mono);font-size:1.1rem;"></div>
+      <div style="padding:10px;text-align:center;border:1px solid var(--sand-dark);"><input type="number" id="cell_d" value="90" style="width:70px;padding:8px;border:2px solid var(--sand-dark);border-radius:6px;text-align:center;font-family:var(--mono);font-size:1.1rem;"></div>
+      <div style="padding:14px;text-align:center;border:1px solid var(--sand-dark);font-family:var(--mono);font-weight:600;" id="total_noexp">150</div>
+    </div>
+
+    <div style="text-align:center;"><button class="calc-btn" onclick="calculate()">Calcular todas las medidas</button></div>
+
+    <div class="calc-results" id="calcResults">
+      <div class="result-row"><span class="r-label">Riesgo en expuestos (pₑ)</span><span class="r-value" id="r_pe"></span></div>
+      <div id="r_pe_interp" style="padding:4px 12px 10px;font-size:0.82rem;color:var(--gray);"></div>
+      <div class="result-row"><span class="r-label">Riesgo en control (pₙₑ)</span><span class="r-value" id="r_pne"></span></div>
+      <div id="r_pne_interp" style="padding:4px 12px 10px;font-size:0.82rem;color:var(--gray);"></div>
+      <div id="r_comp_interp" style="padding:8px 12px;margin-bottom:8px;font-size:0.88rem;background:var(--teal-light);border-radius:8px;"></div>
+      <div class="result-row"><span class="r-label">RAR</span><span class="r-value" id="r_rar"></span></div>
+      <div class="result-row" style="background:var(--amber-light);padding:10px 0;border-radius:8px;"><span class="r-label" style="padding-left:12px;">NNT</span><span class="r-value" style="padding-right:12px;font-size:1.4rem;color:var(--terracotta);" id="r_nnt"></span></div>
+      <div class="result-row"><span class="r-label">Riesgo Relativo (RR)</span><span class="r-value" id="r_rr"></span></div>
+      <div class="result-row"><span class="r-label">RRR</span><span class="r-value" id="r_rrr"></span></div>
+      <div class="result-row"><span class="r-label">Odds Ratio (OR)</span><span class="r-value" id="r_or"></span></div>
+      <div class="result-row"><span class="r-label">Suertes en expuestos</span><span class="r-value" id="r_odds_e"></span></div>
+      <div class="result-row"><span class="r-label">Suertes en no expuestos</span><span class="r-value" id="r_odds_ne"></span></div>
+      <div class="result-row" style="background:var(--terracotta-light);padding:10px 0;border-radius:8px;margin-top:8px;">
+        <span class="r-label" style="padding-left:12px;">⚠️ Prevalencia en control</span>
+        <span class="r-value" style="padding-right:12px;" id="r_prev"></span>
+      </div>
+      <div id="falacia_msg" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="question">
+    <strong>Reflexión ética:</strong> Un NNT de 5 significa tratar a 5 pacientes para que uno adicional logre control del dolor. Los otros 4 no se benefician más que con el estándar. Si el Fármaco X cuesta $2.800.000 COP/mes y tiene efectos adversos gastrointestinales, <strong>¿lo incluirían en el formulario de una unidad de CP? ¿Qué información adicional necesitarían?</strong>
+  </div>
+</div>
+
+<!-- TU MARÍA LUISA -->
+<div class="section" id="tumaria">
+  <div class="section-phase"><div class="phase-num">5</div> CONEXIÓN PERSONAL</div>
+  <h2 class="section-title">Tu María Luisa</h2>
+  <div class="section-time">Tu caso, tus medidas</div>
+
+  <p style="font-size:1.1rem;">Momento individual reflexivo. Respondan en el chat:</p>
+
+  <div class="cards">
+    <div class="card" style="border-top:3px solid var(--teal);"><strong>Pregunta 1</strong><p>¿Qué medida de frecuencia describe mejor la situación de <strong>su caso</strong>?</p></div>
+    <div class="card" style="border-top:3px solid var(--amber);"><strong>Pregunta 2</strong><p>¿Qué dato les <strong>falta</strong> para calcularla?</p></div>
+    <div class="card" style="border-top:3px solid var(--terracotta);"><strong>Pregunta 3</strong><p>¿A quién tendrían que <strong>preguntarle</strong> para conseguir ese dato?</p></div>
+  </div>
+</div>
+
+<!-- CIERRE -->
+<div class="section" id="cierre">
+  <div class="section-phase" style="background:var(--terracotta);"><div class="phase-num">6</div> CIERRE INTEGRADOR</div>
+  <h2 class="section-title">Medir bien es un acto de justicia</h2>
+  <div class="section-time">Cierre de la sesión</div>
+
+  <div style="display:flex;justify-content:center;align-items:center;gap:2rem;margin:2rem 0;flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="font-family:var(--serif);font-size:1.8rem;color:var(--teal);">FRECUENCIA</div>
+      <div style="color:var(--gray-light);font-size:0.85rem;">"¿cuánto?"</div>
+    </div>
+    <div style="font-size:2rem;color:var(--sand-dark);">→</div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--serif);font-size:1.8rem;color:var(--sage);">ASOCIACIÓN</div>
+      <div style="color:var(--gray-light);font-size:0.85rem;">"¿por qué?"</div>
+    </div>
+    <div style="font-size:2rem;color:var(--sand-dark);">→</div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--serif);font-size:1.8rem;color:var(--terracotta);">IMPACTO</div>
+      <div style="color:var(--gray-light);font-size:0.85rem;">"¿qué pasa si intervenimos?"</div>
+    </div>
+  </div>
+
+  <div class="narrative" style="font-size:1.05rem;">
+    Hoy aprendimos a contar. Pero no como la burocracia — contando lo que ya ve — sino preguntándonos por lo que no vemos. Cada prevalencia tiene un fantasma: la prevalencia de quienes nunca fueron diagnosticados. Cada tasa de mortalidad tiene una sombra: la mortalidad que nadie registró.
+  </div>
+
+  <div class="question" style="text-align:center;font-size:1.15rem;background:linear-gradient(135deg, var(--amber-light), #fff8f0);">
+    <strong>Un dato epidemiológico nunca es solo un número:</strong><br>
+    es una decisión sobre quién merece ser contado.<br>
+    Y quien no es contado, no existe para el sistema.<br><br>
+    <em style="font-size:1.3rem;">Medir bien es un acto de justicia.</em>
+  </div>
+
+  <div class="insight" style="margin-top:2rem;">
+    <div class="tag">Para la próxima clase · 10 de abril</div>
+    <p><strong>Pregunta:</strong> Si pudieran demostrar que un factor — la ruralidad, la ausencia de servicios, la barrera lingüística — DUPLICA el riesgo de morir con sufrimiento evitable, ¿qué argumento construirían? ¿A quién se lo presentarían?</p>
+    <p style="margin-top:8px;font-size:0.9rem;"><strong>Lecturas:</strong> Bovbjerg (2020), Cap. 6 — Lozano León, Cap. 9</p>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;font-size:0.78rem;color:var(--gray-light);">
+    Epidemiología del Cuidado Paliativo · Maestría en Cuidados Paliativos · Facultad de Enfermería · UAN · 2026-I
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script>
+// Accordion
+function toggleAccordion(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  item.classList.toggle('open');
+}
+
+// Navigation
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Active nav & progress
+const sectionIds = ['apertura','prevalencia','incidencia','mortalidad','actividad','puente','taller','tumaria','cierre'];
+const navBtns = document.querySelectorAll('.nav-btn');
+
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.round((st / dh) * 100);
+  document.getElementById('navProgress').textContent = pct + '%';
+
+  // Scroll top button
+  document.getElementById('scrollTop').classList.toggle('show', st > 600);
+
+  // Active section
+  let current = 0;
+  sectionIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && st >= el.offsetTop - 120) current = i;
+  });
+  navBtns.forEach((b, i) => b.classList.toggle('active', i === current));
+});
+
+// Calculator
+function calculate() {
+  const a = +document.getElementById('cell_a').value;
+  const b = +document.getElementById('cell_b').value;
+  const c = +document.getElementById('cell_c').value;
+  const d = +document.getElementById('cell_d').value;
+
+  document.getElementById('total_exp').textContent = a + b;
+  document.getElementById('total_noexp').textContent = c + d;
+
+  const pe = a / (a + b);
+  const pne = c / (c + d);
+  const rar = pne - pe;
+  const nnt = rar !== 0 ? 1 / rar : Infinity;
+  const rr = pne !== 0 ? pe / pne : 0;
+  const rrr = (1 - rr) * 100;
+  const or = (b * c) !== 0 ? (a * d) / (b * c) : 0;
+  const prevCtrl = pne * 100;
+  const odds_e = b !== 0 ? a / b : 0;
+  const odds_ne = d !== 0 ? c / d : 0;
+
+  document.getElementById('r_pe').textContent = pe.toFixed(3) + ' (' + (pe*100).toFixed(1) + '%)';
+  document.getElementById('r_pne').textContent = pne.toFixed(3) + ' (' + (pne*100).toFixed(1) + '%)';
+
+  // Interpretaciones dinámicas de pe y pne
+  const pe1000 = Math.round(pe * 1000);
+  const pne1000 = Math.round(pne * 1000);
+  document.getElementById('r_pe_interp').innerHTML = '→ De cada 1.000 personas que recibieron la <strong>intervención</strong>, <strong>' + pe1000 + '</strong> presentaron el desenlace.';
+  document.getElementById('r_pne_interp').innerHTML = '→ De cada 1.000 personas en el grupo <strong>control</strong>, <strong>' + pne1000 + '</strong> presentaron el desenlace.';
+
+  let compText = '';
+  if (pe < pne) {
+    compText = '✓ El riesgo en el grupo expuesto (<strong>' + (pe*100).toFixed(1) + '%</strong>) es <strong>menor</strong> que en el control (<strong>' + (pne*100).toFixed(1) + '%</strong>). La exposición parece <strong>protectora</strong>.';
+  } else if (pe > pne) {
+    compText = '⚠️ El riesgo en el grupo expuesto (<strong>' + (pe*100).toFixed(1) + '%</strong>) es <strong>mayor</strong> que en el control (<strong>' + (pne*100).toFixed(1) + '%</strong>). La exposición parece <strong>aumentar el riesgo</strong>.';
+  } else {
+    compText = '= Los riesgos son iguales. No hay evidencia de asociación.';
+  }
+  document.getElementById('r_comp_interp').innerHTML = compText;
+  document.getElementById('r_rar').textContent = rar.toFixed(3);
+  document.getElementById('r_nnt').textContent = nnt === Infinity ? '∞' : nnt.toFixed(1);
+  document.getElementById('r_rr').textContent = rr.toFixed(3);
+  document.getElementById('r_rrr').textContent = rrr.toFixed(1) + '%';
+  document.getElementById('r_or').textContent = or.toFixed(3);
+  document.getElementById('r_odds_e').textContent = odds_e.toFixed(4);
+  document.getElementById('r_odds_ne').textContent = odds_ne.toFixed(4);
+  document.getElementById('r_prev').textContent = prevCtrl.toFixed(1) + '%';
+
+  const msg = document.getElementById('falacia_msg');
+  if (prevCtrl > 10) {
+    msg.innerHTML = '<div class="warning"><strong>⚠️ Falacia de la enfermedad común activa:</strong> La prevalencia en el grupo control es ' + prevCtrl.toFixed(1) + '% (> 10%). El OR (' + or.toFixed(3) + ') diverge del RR (' + rr.toFixed(3) + '). Si alguien interpreta el OR como RR, sobreestima el efecto. <strong>Diferencia: ' + Math.abs(((rr-or)/rr)*100).toFixed(1) + '%</strong></div>';
+  } else {
+    msg.innerHTML = '<div class="insight"><div class="tag">Evento raro</div><p>Prevalencia < 10% → OR ≈ RR. La aproximación es aceptable.</p></div>';
+  }
+
+  document.getElementById('calcResults').classList.add('show');
+}
+
+</script>
+</body>
+</html>

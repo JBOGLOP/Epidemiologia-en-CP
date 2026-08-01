@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 4 · Medidas de frecuencia, asociación e impacto — Epidemiología del Cuidado Paliativo</title>
+<meta name="description" content="Sesión 4 del curso Epidemiología del Cuidado Paliativo (37542002), UAN. Medidas de frecuencia, asociación e impacto. 20 de marzo de 2026.">
+<style>
+/* === tokens.css (copia en línea · ver _shared/README.md) ================== */
+:root{
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --radius:12px; --radius-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier New',monospace;
+  --serif:Georgia,serif;
+  /* Unidad 2 · sesiones 4 y 5 → ámbar */
+  --acento:var(--ambar); --acento-dark:var(--ambar-dark); --acento-soft:var(--ambar-soft);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--charcoal);background:var(--crema);line-height:1.6}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+a{color:var(--ambar-deep)}
+.envoltura{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+
+.hero{background:linear-gradient(160deg,var(--crema) 0%,var(--ambar-soft) 100%);
+  padding:clamp(2rem,6vw,3.5rem) 0 clamp(1.5rem,4vw,2.5rem);
+  border-bottom:1px solid rgba(45,45,45,.08)}
+.migas{font-size:.8rem;color:var(--gris);margin:0 0 1rem}
+.migas a{color:var(--gris)}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ambar-deep);font-weight:700;margin:0 0 .5rem}
+h1{font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .6rem}
+.vertebral{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2.2vw,1.3rem);
+  color:var(--ambar-deep);border-left:4px solid var(--ambar);padding:.45em 0 .45em 1em;
+  max-width:54ch;margin:1.3rem 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chip{background:var(--blanco);border:1px solid rgba(45,45,45,.1);border-radius:999px;
+  padding:.3rem .85rem;font-size:.82rem;box-shadow:var(--shadow-soft)}
+
+section{padding:clamp(1.75rem,4vw,2.75rem) 0}
+h2{font-size:clamp(1.2rem,2.8vw,1.6rem);margin:0 0 .8rem}
+p{max-width:66ch}
+
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+.btn{text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px;
+  padding:.55rem 1.2rem;border:1px solid var(--ambar);color:var(--ambar-deep);
+  background:var(--blanco);transition:background .15s ease}
+.btn:hover{background:var(--ambar-soft)}
+.btn--solido{background:var(--ambar-dark);color:var(--blanco);border-color:transparent}
+.btn--solido:hover{background:var(--ambar-deep)}
+
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--blanco);border-radius:var(--radius);padding:1rem 1.15rem;
+  box-shadow:var(--shadow-soft);border-top:3px solid var(--ambar)}
+.card h3{margin:0 0 .3rem;font-size:1rem;color:var(--ambar-deep)}
+.card p{margin:0;font-size:.9rem;color:var(--gris)}
+
+.cascada{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0}
+.eslabon{flex:1 1 7.5rem;background:var(--blanco);border-radius:var(--radius-sm);
+  padding:.6rem .7rem;box-shadow:var(--shadow-soft);font-size:.8rem;
+  border-top:3px solid var(--gris-claro);opacity:.5}
+.eslabon--activo{border-top-color:var(--ambar);opacity:1;font-weight:600}
+.eslabon span{display:block;font-family:var(--mono);font-size:.68rem;color:var(--gris);font-weight:400}
+
+.minutado{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--blanco);
+  border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-soft)}
+.minutado th,.minutado td{padding:.5rem .75rem;text-align:left;border-bottom:1px solid var(--arena-soft)}
+.minutado th{background:var(--ambar-soft);color:var(--ambar-deep);font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.05em}
+.minutado td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--gris)}
+
+.nota{background:var(--blanco);border-left:4px solid var(--arena);border-radius:var(--radius-sm);
+  padding:.9rem 1.1rem;box-shadow:var(--shadow-soft);font-size:.9rem;color:var(--gris);max-width:66ch}
+.nota strong{color:var(--charcoal)}
+
+footer{background:var(--charcoal);color:var(--crema);margin-top:2rem;padding:1.75rem 0;font-size:.85rem}
+footer a{color:var(--arena-soft)}
+footer p{margin:0 0 .4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="envoltura">
+    <p class="migas"><a href="../../index.html">← Todas las sesiones</a></p>
+    <p class="eyebrow">Unidad 2 · Sesión 4 · 20 de marzo de 2026</p>
+    <h1>Medidas de frecuencia, asociación e impacto</h1>
+    <p class="vertebral">
+      ¿Qué cuenta como «medida» cuando lo que se quiere medir es sufrimiento?
+    </p>
+    <div class="meta">
+      <span class="chip">Segundo corte · 35 %</span>
+      <span class="chip">120 minutos</span>
+      <span class="chip">Taller PBL</span>
+      <span class="chip">Prof. Jorge Bogoya López</span>
+    </div>
+    <div class="acciones">
+      <a class="btn btn--solido" href="clase.html">Abrir la clase</a>
+      <a class="btn" href="clase.html#actividad">Ir al taller</a>
+      <a class="btn" href="docs/guia-docente.docx">Guía docente (DOCX)</a>
+      <a class="btn" href="README.md">Ficha de la sesión</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="envoltura">
+    <h2>De qué trata</h2>
+    <p>
+      Toda la epidemiología del curso descansa en unas pocas medidas. Esta sesión las
+      construye desde cero: cuántas personas tienen la condición, cuántas la desarrollan,
+      cuánto más frecuente es el desenlace entre quienes están expuestos y cuánto
+      cambiaría si interviniéramos.
+    </p>
+    <p>
+      El hilo conductor es que <strong>ninguna medida es neutral</strong>: cada una
+      responde una pregunta distinta, y elegir la equivocada distorsiona lo que se
+      concluye. El caso central —la falacia de la enfermedad común— muestra cómo el
+      <em>odds ratio</em> deja de aproximar al riesgo relativo en cuanto el desenlace
+      es frecuente, que es justo lo que ocurre en cuidados paliativos.
+    </p>
+  </section>
+
+  <section class="envoltura">
+    <h2>Qué ilumina y qué deja en penumbra</h2>
+    <div class="cascada">
+      <div class="eslabon eslabon--activo"><span>1</span>Carga de enfermedad</div>
+      <div class="eslabon eslabon--activo"><span>2</span>Necesidad estimada</div>
+      <div class="eslabon eslabon--activo"><span>3</span>Cobertura</div>
+      <div class="eslabon eslabon--activo"><span>4</span>Brecha de acceso</div>
+      <div class="eslabon eslabon--activo"><span>5</span>Calidad del morir</div>
+    </div>
+    <p class="nota">
+      <strong>Es la única sesión transversal a toda la cascada:</strong> las medidas se
+      usan en los cinco eslabones. Pero justo por eso no ilumina ninguno en particular.
+      Una medida dice <em>cuánto</em>, nunca <em>por qué</em> ni <em>para quién</em>: la
+      razón por la que María Luisa no llegó a cuidados paliativos no aparece en ninguna
+      tabla 2×2. Eso lo trabajan las sesiones 3 y 5.
+    </p>
+  </section>
+
+  <section class="envoltura">
+    <h2>Qué vas a hacer</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Calculadora 2×2</h3>
+        <p>Edita las cuatro celdas y observa cómo se mueven RR, OR, RAR, RRR y NNT, con su
+        interpretación en palabras.</p>
+      </article>
+      <article class="card">
+        <h3>La falacia de la enfermedad común</h3>
+        <p>Sube la prevalencia por encima del 10 % y mira cómo el OR se separa del RR.
+        La calculadora te avisa cuándo ocurre.</p>
+      </article>
+      <article class="card">
+        <h3>Taller PBL · Magpie</h3>
+        <p>Un ensayo real con más de 10.000 mujeres: qué desenlaces cambió el sulfato de
+        magnesio y cuáles no.</p>
+      </article>
+      <article class="card">
+        <h3>Tu María Luisa</h3>
+        <p>Aplica las medidas al caso que traes desde la Sesión 1.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="envoltura">
+    <h2>Minutado</h2>
+    <table class="minutado">
+      <thead><tr><th>Tiempo</th><th>Bloque</th></tr></thead>
+      <tbody>
+        <tr><td>0–15</td><td>Apertura: cuando medir es hacer visible</td></tr>
+        <tr><td>15–40</td><td>Prevalencia e incidencia: qué cuenta cada una</td></tr>
+        <tr><td>40–55</td><td>Mortalidad y letalidad</td></tr>
+        <tr><td>55–75</td><td>Medidas de asociación · calculadora 2×2</td></tr>
+        <tr><td>75–95</td><td>Medidas de impacto: RAR, RRR y NNT</td></tr>
+        <tr><td>95–110</td><td>Taller PBL: el fármaco que prometía aliviar</td></tr>
+        <tr><td>110–120</td><td>Cierre: medir bien es un acto de justicia</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="envoltura">
+    <h2>Sobre los datos de esta sesión</h2>
+    <p class="nota">
+      Las cifras departamentales de prevalencia son <strong>ilustrativas</strong>, construidas
+      para el ejercicio: van rotuladas como <em>didáctico</em>. Las de mortalidad y densidad
+      de servicios proceden de fuentes reales pero <strong>no se han contrastado contra la
+      fuente primaria</strong> (DANE, OCCP), y van rotuladas como
+      <em>dato por verificar</em>. Los datos del ensayo Magpie sí son los publicados.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p><strong>Epidemiología del Cuidado Paliativo</strong> · 37542002 · Sesión 4</p>
+    <p>Maestría en Cuidados Paliativos · <a href="https://www.uan.edu.co">Universidad Antonio Nariño</a></p>
+    <p><a href="../../index.html">Volver al índice del curso</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
