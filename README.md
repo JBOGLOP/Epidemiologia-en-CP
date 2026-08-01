@@ -1,205 +1,176 @@
-# Epidemiología del Cuidado Paliativo · Sesión 7
-
-> **Epidemiologías analíticas en cuidado paliativo: ¿qué dice y qué calla cada diseño sobre las personas que necesitan cuidados paliativos?**
+# Epidemiología del Cuidado Paliativo
 
 [![Universidad Antonio Nariño](https://img.shields.io/badge/UAN-Maestr%C3%ADa%20en%20Cuidados%20Paliativos-B85C3C)](https://www.uan.edu.co)
-[![Sesión](https://img.shields.io/badge/Sesi%C3%B3n-7-7A8B6F)](#)
-[![Fecha](https://img.shields.io/badge/Fecha-8%20mayo%202026-D4A547)](#)
-[![Modalidad](https://img.shields.io/badge/Modalidad-Aprendizaje%20Activo-8B7B5C)](#)
+[![Código](https://img.shields.io/badge/C%C3%B3digo-37542002-7A8B6F)](#)
+[![Semestre](https://img.shields.io/badge/Semestre-2026--1-D4A547)](#)
+[![Encuentros](https://img.shields.io/badge/Encuentros-8-8B7B5C)](#)
 
-Repositorio del material didáctico interactivo para la sesión 7 del curso **Epidemiología del Cuidado Paliativo** (cód. 37542002) de la Maestría en Cuidados Paliativos de la Universidad Antonio Nariño. Profesor: **Jorge Wilhelm Bogoya López**.
+Material docente del curso **Epidemiología del Cuidado Paliativo** (37542002), Maestría en
+Cuidados Paliativos, Facultad de Enfermería, Universidad Antonio Nariño.
 
----
-
-## Tabla de contenidos
-
-- [Pregunta vertebral del curso](#pregunta-vertebral-del-curso)
-- [Estructura de la sesión](#estructura-de-la-sesión)
-- [Las cuatro estaciones](#las-cuatro-estaciones)
-- [Acceso al material en vivo](#acceso-al-material-en-vivo)
-- [Anclajes narrativos](#anclajes-narrativos)
-- [La cascada de necesidad paliativa no satisfecha](#la-cascada-de-necesidad-paliativa-no-satisfecha)
-- [Marco metodológico](#marco-metodológico)
-- [Arquitectura técnica](#arquitectura-técnica)
-- [Asignación post-sesión](#asignación-post-sesión)
-- [Referencias](#referencias)
-- [Créditos](#créditos)
-- [Licencia](#licencia)
+**🔗 Sitio publicado: <https://jboglop.github.io/Epidemiologia-en-CP/>**
 
 ---
 
-## Pregunta vertebral del curso
+## La pregunta que sostiene el semestre
 
-> *¿Qué dice —y qué calla— el panorama epidemiológico sobre las personas que necesitan cuidados paliativos?*
+> **¿Qué dice —y qué calla— el panorama epidemiológico sobre las personas que necesitan
+> cuidados paliativos?**
 
-En esta sesión, la pregunta se refina al diseño analítico:
-
-> *¿Qué dice —y qué calla— el diseño analítico sobre las personas que necesitan cuidados paliativos?*
-
-Cada diseño epidemiológico es como una linterna: alumbra una zona específica de la cascada de necesidad paliativa y deja otras en penumbra. La sesión enseña a leer ambas: lo iluminado y lo silenciado.
-
----
-
-## Estructura de la sesión
-
-**Duración total:** 120 minutos · **Modelo:** aprendizaje activo · **Instructor talk:** ≤ 30 % del tiempo total
-
-| Bloque | Minutos | Actividad |
-|---|---|---|
-| 🎯 Apertura y caso disparador | 0–20 | María Luisa y Don Aurelio · pregunta vertebral |
-| 🔬 Aprendizaje activo en estaciones | 20–80 | Cuatro estaciones rotativas, 15 min cada una |
-| 🤝 Plenaria de integración | 85–110 | Tarjetas de presentación, tabla colectiva, decisiones de diseño |
-| 🌅 Cierre | 110–120 | Síntesis y asignación post-sesión |
+Cada sesión declara su propia refracción de esta pregunta. En la Sesión 7, por ejemplo,
+fue *«¿qué dice y qué calla el diseño analítico?»*. La segunda mitad de la pregunta —lo
+que un enfoque **no** deja ver— es tan parte del contenido como la primera.
 
 ---
 
-## Las cuatro estaciones
-
-Cada estación está implementada como una página HTML autocontenida con paso a paso interactivo, calculadoras editables, auto-evaluación con retroalimentación pedagógica y registro automático de respuestas en Google Sheets.
-
-### 🟥 [Estación A · El caso que no fue](https://jboglop.github.io/Epidemiologia-en-CP/EstacionA.html)
-**Diseño:** Casos y controles clásico · **Color:** terracota
-
-> *¿Qué factores se asocian con admisión tardía a cuidados paliativos en pacientes con cáncer en Bogotá?*
-
-Tabla 2×2 interactiva con cuatro presets, cálculo de OR e IC95 (Woolf), exploración de cuatro sesgos (Berkson, Neyman, memoria, causalidad inversa). **Eslabón que ilumina:** brecha de acceso. **Anclaje narrativo:** María Luisa, ausente del estudio.
-
-### 🟩 [Estación B · El tiempo que sigue](https://jboglop.github.io/Epidemiologia-en-CP/EstacionB_Cohorte.html)
-**Diseño:** Cohorte prospectiva · **Color:** salvia
-
-> *¿Cuál es la supervivencia tras inicio de cuidados paliativos domiciliarios en pacientes con EPOC GOLD IV en La Guajira?*
-
-Calculadora de cohorte (incidencia acumulada, densidad de incidencia, RR, RDI, HR conceptual), comparador animado RR vs RDI. Pregunta reflexiva: carta a Don Aurelio. **Eslabón que ilumina:** calidad del morir. **Anclaje narrativo:** Don Aurelio, contrafáctico.
-
-### 🟨 [Estación C · El pasado reconstruido](https://jboglop.github.io/Epidemiologia-en-CP/EstacionC_CohorteHistorica.html)
-**Diseño:** Cohorte histórica · **Color:** arena
-
-> *¿Qué proporción de pacientes con EPOC avanzada en Boyacá entre 2019 y 2024 accedió a opioides en su último año de vida?*
-
-Cruce de cuatro fuentes administrativas (RIPS, DANE, INCB, BDUA), calculadora de cobertura cruda, iceberg interactivo del subregistro con análisis de sensibilidad. Pregunta reflexiva: defensa ante un comité de ética. **Eslabón que ilumina:** cobertura del sistema. **Anclaje narrativo:** María Luisa reconstruida.
-
-### 🟧 [Estación D · Lo mejor de dos mundos](https://jboglop.github.io/Epidemiologia-en-CP/EstacionD_NestedCC.html)
-**Diseño:** Casos-controles anidado en cohorte · **Color:** ámbar
-
-> *Dentro de la cohorte hipotética del OCCP, ¿qué factores predicen muerte con dolor no controlado en pacientes en cuidados paliativos en Colombia 2023–2025?*
-
-Comparador de tres alternativas (cohorte completa / caso-control clásico / nested), simulador interactivo de muestreo por densidad de incidencia con cálculo de potencia, costo y ahorro relativo. Pregunta reflexiva: recomendación a la maestría sobre el diseño prioritario para investigación paliativa colombiana. **Eslabón que ilumina:** necesidad paliativa estimada. **Anclaje narrativo:** María Luisa y Don Aurelio integrados.
-
----
-
-## Acceso al material en vivo
-
-| Recurso | URL | Audiencia |
-|---|---|---|
-| 📐 Estación A | [estacionA.html](https://jboglop.github.io/Epidemiologia-en-CP/EstacionA.html) | Estudiantes |
-| 📊 Estación B | [estacionB_Cohorte.html](https://jboglop.github.io/Epidemiologia-en-CP/EstacionB_Cohorte.html) | Estudiantes |
-| 🗂️ Estación C | [estacionC_CohorteHistorica.html](https://jboglop.github.io/Epidemiologia-en-CP/EstacionC_CohorteHistorica.html) | Estudiantes |
-| 🎯 Estación D | [estacionD_NestedCC.html](https://jboglop.github.io/Epidemiologia-en-CP/EstacionD_NestedCC.html) | Estudiantes |
-| 🎤 Presentación maestra | [Presentacion_Maestra_Sesion7.html](https://jboglop.github.io/Epidemiologia-en-CP/Presentacion_Maestra_Sesion7.html) | Docente · plenaria |
-| 📡 Dashboard en vivo | [Dashboard_Vivo.html](https://jboglop.github.io/Epidemiologia-en-CP/Dashboard_Vivo.html) | Docente · proyección |
-
-> 💡 Las cuatro estaciones son autocontenidas y funcionan en cualquier navegador moderno. Pueden abrirse desde dispositivos móviles, tabletas o computadores.
-
----
-
-## Anclajes narrativos
-
-Toda la sesión está organizada alrededor de dos personajes anónimos que representan trayectorias reales de personas vulnerabilizadas en Colombia:
-
-### 👤 María Luisa
-Mujer rural del Tolima, diagnosticada con cáncer de cérvix en estadio avanzado, fallecida en su casa sin contacto formal con el sistema de cuidados paliativos. Su muerte no quedó registrada en RIPS. **Aparece en las estaciones A (como ausencia) y C (como reconstrucción posible).**
-
-### 👤 Don Aurelio
-Hombre wayúu de La Guajira con EPOC GOLD IV, sin acceso a programas de cuidados paliativos en su departamento (zero servicios disponibles). **Aparece en las estaciones B (como contrafáctico) y D (integrado a cohorte hipotética).**
-
-Estos anclajes encarnan el principio pedagógico central del curso: **personas vulnerabilizadas, no vulnerables** — la vulnerabilidad es estructuralmente producida, no una característica inherente.
-
----
-
-## La cascada de necesidad paliativa no satisfecha
+## Cómo está organizado
 
 ```
-[1] Carga de enfermedad → [2] Necesidad estimada → [3] Cobertura → [4] Brecha → [5] Calidad del morir
-       (no iluminada)         (Estación D)         (Estación C)    (Estación A)    (Estación B)
+├── index.html              Portada del curso: las 8 sesiones y su estado
+├── sesiones/
+│   ├── s06-descriptivos/   Epidemiología descriptiva
+│   ├── s07-analiticos/     Epidemiología analítica · 4 estaciones
+│   └── s08-experimentales/ Epidemiología experimental y cierre
+├── _shared/                Componentes canónicos (ver su propio README)
+├── recursos/originales/    Material heredado sin convertir
+├── docs/                   Contenido programático y programador institucionales
+└── *.html                  Stubs de redirección de las rutas antiguas
 ```
 
-Cada estación ilumina **un eslabón distinto** de la cascada. El primer eslabón —carga de enfermedad— queda deliberadamente sin estación dedicada porque requiere diseños transversales poblacionales fuera del alcance analítico de la sesión. Esa ausencia es honestidad metodológica, no descuido.
+Dentro de cada sesión: `clase.html` (presentación docente), `estudiante.html` o
+`estacion-*.html` (trabajo del estudiante), `dashboard.html` (tablero en vivo, si hay),
+`README.md` y `docs/guia-docente.docx`.
 
 ---
 
-## Marco metodológico
+## Cómo se usa el material
 
-### Fuentes primarias utilizadas
-- DANE · Estadísticas Vitales (microdatos públicos)
-- Sánchez-Cárdenas et al. · Reportes del Observatorio Colombiano de Cuidados Paliativos (OCCP)
-- Pastrana et al. · Estudios sobre opioides y desarrollo paliativo en América Latina
-- Knaul et al. · Lancet Commission on Global Access to Palliative Care and Pain Relief
-- Worldwide Hospice Palliative Care Alliance (WHPCA)
-- International Narcotics Control Board (INCB)
-- Woodward, M. (2014). *Epidemiology: Study design and data analysis*. CRC Press.
-- Cummings, P. (2009). Methods for estimating adjusted risk ratios. *Stata Journal*, 9(2), 175–196.
+**Se abre y ya.** Cada archivo HTML es autocontenido: funciona con doble clic, sin
+servidor, sin instalar nada y **sin conexión a internet**. Se puede descargar antes de
+clase y trabajar sin wifi, que es la condición real de varias aulas.
+
+Solo dos cosas requieren red, y ambas fallan en silencio sin romper nada: el renderizado
+de fórmulas con MathJax y el envío de respuestas al tablero en vivo.
+
+**En las presentaciones:** `←` `→` para navegar, `F` para pantalla completa, `1`–`9` para
+saltar a una diapositiva.
 
 ---
 
-## Asignación post-sesión
+## Las 8 sesiones
 
-### "Tu María Luisa metodológica"
+| # | Fecha | Unidad | Tema | Estado |
+|---|---|---|---|---|
+| 1 | 6 feb | 1 | Modelos epidemiológicos y componentes causales | por publicar |
+| 2 | 20 feb | 1 | Panorama epidemiológico de los cuidados paliativos | por publicar |
+| 3 | 6 mar | 1 | Determinantes sociales, APS y enfoque de riesgo | por publicar |
+| 4 | 20 mar | 2 | Medidas de frecuencia, asociación e impacto | por publicar |
+| 5 | 10 abr | 2 | Indicadores en salud y variables de confusión | por publicar |
+| 6 | 24 abr | 3 | [Epidemiología descriptiva](sesiones/s06-descriptivos/) | ✅ publicada |
+| 7 | 8 may | 3 | [Epidemiología analítica](sesiones/s07-analiticos/) | ✅ publicada |
+| 8 | 29 may | 3 y 4 | [Epidemiología experimental y cierre](sesiones/s08-experimentales/) | ✅ publicada |
 
-Cada estudiante vuelve a su caso `Tu María Luisa` del semestre y decide cuál de los cuatro diseños analíticos sería el más apropiado para responder la pregunta más urgente que ese caso plantea, justificando con tres argumentos metodológicos sustentados.
+Las sesiones 1 a 5 **se dictaron** y su material existe; lo que falta es migrarlo y
+homologarlo al estándar del curso. Ver [`INVENTARIO.md`](INVENTARIO.md).
 
-| Criterio | Especificación |
+> **Sobre la Unidad 4.** El programador institucional preveía un noveno encuentro para
+> herramientas de análisis (SPSS, Jamovi, Epi Info, R). El semestre se cerró en 8
+> sesiones y esa unidad se cubrió en el encuentro final del 29 de mayo. El programador
+> asignaba la Sesión 8 al 22 de mayo; la fecha efectiva fue el 29. Se documenta lo que
+> ocurrió, no lo que estaba previsto.
+
+---
+
+## Cómo está construido
+
+Sin build, sin dependencias, sin framework. La decisión no es minimalismo estético: es
+que el material sobreviva a un aula sin conexión y a un semestre sin mantenimiento.
+
+| | |
 |---|---|
-| 📝 Extensión | 200–300 palabras |
-| 📅 Fecha de entrega | Antes del 22 de mayo de 2026 (Sesión 8) |
-| 📐 Formato | Word o PDF, APA 7.ª edición |
-| 📊 Evaluación | Coherencia entre caso, pregunta y diseño elegido |
+| Formato | HTML5 de un solo archivo, autocontenido |
+| CSS | Custom properties, copiadas en línea desde `_shared/tokens.css` |
+| JS | Vanilla, copiado en línea desde `_shared/*.js` |
+| Gráficos | SVG en línea, sin librerías |
+| Estado local | `sessionStorage` con prefijo `uan_sesNN_` |
+| Backend | Google Apps Script (opcional, degrada en silencio) |
+| Única dependencia externa | MathJax 3.2.2 |
+
+Los componentes de [`_shared/`](_shared/) son la fuente canónica: **se copian en línea, no
+se enlazan por ruta relativa**, porque un enlace relativo rompe el archivo en cuanto se
+descarga. El detalle está en [`_shared/README.md`](_shared/README.md).
+
+---
+
+## Principios que gobiernan el contenido
+
+No son preferencias de estilo: son la identidad del curso.
+
+1. **Personas vulnerabilizadas, nunca «vulnerables».** La vulnerabilidad se produce
+   estructuralmente; no es un atributo de quien la padece.
+2. **Dos anclajes narrativos.** *María Luisa* (Tolima, cáncer de cérvix, muerta en casa
+   sin cuidados paliativos, ausente de RIPS) y *Don Aurelio* (wayúu, La Guajira, EPOC
+   GOLD IV, sin servicios en su departamento) reaparecen en cada sesión de forma
+   sustantiva.
+3. **La cascada de necesidad paliativa.** Carga de enfermedad → necesidad estimada →
+   cobertura → brecha de acceso → calidad del morir. Cada sesión declara qué eslabón
+   ilumina **y cuál deja en penumbra**.
+4. **Honestidad de datos.** Cifras ilustrativas rotuladas `didáctico`; cifras no
+   confirmadas contra fuente primaria, `[DATO POR VERIFICAR]`. Nunca una cifra inventada
+   presentada como estadística oficial de Colombia.
+5. **Aprendizaje activo.** Exposición docente ≤ 30 % del tiempo.
+
+---
+
+## Enlaces antiguos
+
+El repositorio se reorganizó por sesiones en julio de 2026. **Ninguna URL compartida con
+estudiantes dejó de funcionar:** cada ruta antigua conserva un stub que redirige a la
+nueva. Los enlaces del tipo `…/EstacionA.html` siguen llevando al material correcto.
+
+---
+
+## Datos y privacidad
+
+Este repositorio **no contiene trabajos de estudiantes, calificaciones ni datos
+personales**, y no debe contenerlos: es público e indexable, y lo que entra en el
+historial de git no sale con un borrado posterior. El material de los estudiantes se
+conserva fuera del repositorio.
+
+Los formularios de las estaciones piden equipo o iniciales, nada más. Los casos que se
+analizan en clase son anonimizados.
 
 ---
 
 ## Referencias
 
-> **Selección curada del marco bibliográfico.** Para la lista completa, consultar el documento `Guia_Docente_Sesion7.docx`.
+El curso se apoya en material de acceso abierto y en textos de referencia que **no se
+redistribuyen aquí**: se citan en APA 7 con su DOI o enlace al editor.
 
-Cummings, P. (2009). Methods for estimating adjusted risk ratios. *Stata Journal*, 9(2), 175–196. https://doi.org/10.1177/1536867X0900900201
+**Textos guía (acceso abierto)**
 
-Knaul, F. M., Farmer, P. E., Krakauer, E. L., et al. (2018). Alleviating the access abyss in palliative care and pain relief — an imperative of universal health coverage: the Lancet Commission report. *The Lancet*, 391(10128), 1391–1454.
+- Bonita, R., Beaglehole, R., & Kjellström, T. (2006). *Basic epidemiology* (2.ª ed.). Organización Mundial de la Salud.
+- Bovbjerg, M. (2020). *Foundations of epidemiology*. Oregon State University.
+- Baker, C. (2023). *Epidemiology*. Virginia Tech Libraries. https://doi.org/10.21061/epidemiology
 
-Pastrana, T., De Lima, L., Sánchez-Cárdenas, M., Van Steijn, D., & Garralda, E. (2021). Atlas of palliative care in Latin America. IAHPC Press.
+**Referencia metodológica**
 
-Rothman, K. J., Greenland, S., & Lash, T. L. (2008). *Modern epidemiology* (3rd ed.). Lippincott Williams & Wilkins.
+- Rothman, K. J., Greenland, S., & Lash, T. L. (2008). *Modern epidemiology* (3.ª ed.). Lippincott Williams & Wilkins.
+- Woodward, M. (2014). *Epidemiology: Study design and data analysis* (3.ª ed.). Chapman & Hall/CRC.
 
-Sánchez-Cárdenas, M. A., Moreno-Olarte, J. C., Ortiz-Bonilla, C., et al. (Reportes del Observatorio Colombiano de Cuidados Paliativos · OCCP). Universidad de la Sabana.
+**Panorama y acceso**
 
-Woodward, M. (2014). *Epidemiology: Study design and data analysis* (3rd ed.). CRC Press.
+- Knaul, F. M., Farmer, P. E., Krakauer, E. L., et al. (2018). Alleviating the access abyss in palliative care and pain relief. *The Lancet, 391*(10128), 1391–1454.
+- Pastrana, T., De Lima, L., Sánchez-Cárdenas, M., Van Steijn, D., & Garralda, E. (2021). *Atlas of palliative care in Latin America*. IAHPC Press.
+- Rodríguez-Gómez, M., et al. (2024). Age- and gender-based social inequalities in palliative care access and use. *Frontiers in Public Health, 12*, 1421940.
+
+Cada sesión añade sus propias fuentes en su `README.md`.
 
 ---
 
 ## Créditos
 
-**Diseño pedagógico, contenido y dirección académica**
-Profesor Jorge Bogoya López
-Maestría en Cuidados Paliativos · Facultad de Enfermería
-Universidad Antonio Nariño · Bogotá, Colombia
+**Jorge Wilhelm Bogoya López** — diseño del curso y del material.
+Contenido programático actualizado en enero de 2026 por Astrid Catalina Flórez B.
 
-**Implementación técnica**
-Construido iterativamente con Anthropic Claude (Claude Opus 4.7) durante el primer semestre de 2026.
-
----
-
-## Licencia
-
-📚 **Material académico de uso educativo.** Las cuatro estaciones, la presentación maestra y el dashboard pueden reutilizarse en contextos académicos siempre que se respete la atribución al profesor Bogoya López y a la Universidad Antonio Nariño.
-
-🚫 **No autorizado** el uso comercial, la modificación sin atribución, o la redistribución sin permiso explícito del autor.
-
-📊 **Datos numéricos rotulados como `didáctico`** son ilustrativos y no representan estadísticas oficiales sobre Colombia. Las cifras marcadas como `[DATO POR VERIFICAR]` requieren confirmación contra fuentes primarias antes de su uso fuera de este contexto pedagógico.
-
----
-
-> *"Ningún diseño cuenta toda la historia. Por eso necesitamos varios. Y por eso necesitamos preguntar siempre qué silencia el que escogimos."*
->
-> — Frase de cierre · Sesión 7
-
----
-
-📍 **Universidad Antonio Nariño** · Maestría en Cuidados Paliativos · Sesión 7 · 8 de mayo de 2026
+Material docente de acceso abierto para uso académico, con atribución.
