@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================================
+     PLANTILLA BASE DE CLASE · Epidemiología del Cuidado Paliativo (37542002)
+     Maestría en Cuidados Paliativos · Universidad Antonio Nariño
+     ----------------------------------------------------------------------------
+     CÓMO USARLA
+       1. Copia este archivo a  sesiones/sNN-slug/clase.html
+       2. Edita el bloque CONFIG (al final): número de sesión, fecha, endpoint,
+          token de telemetría y diseño del estudio.
+       3. Cambia --acento en :root al color de la unidad (tabla más abajo).
+       4. Sustituye las <section class="slide"> por el contenido real.
+          Cada slide necesita data-title: aparece en la barra inferior.
+       5. Si la sesión no usa telemetría, deja CONFIG.endpoint en '' y todo
+          seguirá funcionando: los envíos se ignoran en silencio.
+
+     DE DÓNDE VIENE ESTE CÓDIGO
+       El CSS y el JS de abajo son copia de los componentes canónicos de
+       _shared/ (tokens.css, base.css, deck.js, quiz.js,
+       calculadora-medidas.js, telemetria.js). Se copian EN LÍNEA y no se
+       enlazan por ruta relativa, porque cada archivo debe abrir descargado y
+       sin conexión. Si corriges un componente, corrígelo en _shared/ y
+       propágalo a las clases que lo usan.
+
+     REGLAS (ver CLAUDE.md)
+       · Un solo archivo autocontenido. Abre sin servidor y sin conexión.
+       · Única dependencia externa: MathJax (degrada en silencio).
+       · Vanilla JS. Sin frameworks, sin build. Fuentes del sistema.
+       · Toda sesión declara su refracción de la pregunta vertebral, sus
+         anclajes narrativos y qué eslabón de la cascada deja en penumbra.
+       · Personas vulnerabilizadas, nunca "vulnerables".
+
+     TECLADO
+       ← →  PageUp/PageDown  Home/End   ·   F pantalla completa   ·   1-9 salto
+     ========================================================================= -->
+<title>Sesión NN · Título de la sesión — Epidemiología del Cuidado Paliativo</title>
+
+<style>
+/* === tokens.css ========================================================== */
+:root{
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --shadow-medium:0 6px 20px rgba(45,45,45,.12);
+  --shadow-strong:0 12px 40px rgba(45,45,45,.18);
+  --radius:12px; --radius-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier New',monospace;
+  --serif:Georgia,serif;
+
+  /* ACENTO DE LA SESIÓN — cambiar según la unidad:
+     Unidad 1 (sesiones 1-3) → salvia    | Unidad 2 (4-5) → ambar
+     Unidad 3 (sesiones 6-8) → terracota | Unidad 4 (9)   → arena           */
+  --acento:      var(--terracota);
+  --acento-dark: var(--terracota-dark);
+  --acento-soft: var(--terracota-soft);
+}
+
+/* === base.css ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:var(--sans); color:var(--charcoal);
+     background:var(--crema); line-height:1.55}
+body.es-deck{overflow:hidden}
+h1,h2,h3{line-height:1.2; margin:0 0 .5em}
+h1{font-size:clamp(1.8rem,4.2vw,3rem); letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3vw,2.1rem); color:var(--acento-dark)}
+h3{font-size:clamp(1.05rem,2vw,1.3rem); color:var(--gris)}
+p{margin:0 0 1em; max-width:68ch}
+a{color:var(--acento-dark)}
+code,kbd{font-family:var(--mono); font-size:.9em}
+kbd{background:var(--charcoal);color:var(--blanco);border-radius:4px;padding:.1em .45em}
+:focus-visible{outline:3px solid var(--acento); outline-offset:2px}
+
+/* Diapositivas */
+.deck{position:fixed; inset:0 0 68px 0}
+.slide{position:absolute; inset:0; display:flex; flex-direction:column;
+  justify-content:center; gap:.5rem;
+  padding:clamp(1.5rem,5vw,4rem) clamp(1.5rem,7vw,6rem);
+  opacity:0; pointer-events:none; transition:opacity .35s ease; overflow-y:auto}
+.slide.active{opacity:1; pointer-events:auto}
+@media (prefers-reduced-motion:reduce){ .slide{transition:none} }
+.slide--portada{background:linear-gradient(160deg,var(--crema) 0%,var(--acento-soft) 100%)}
+.eyebrow{font-size:.78rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--acento-dark); font-weight:700; margin-bottom:.4rem}
+
+/* Identidad pedagógica */
+.pregunta-vertebral{font-family:var(--serif); font-size:clamp(1.1rem,2.4vw,1.6rem);
+  font-style:italic; color:var(--acento-dark);
+  border-left:4px solid var(--acento); padding:.4em 0 .4em 1em; max-width:60ch}
+.anclaje{display:flex; gap:1rem; align-items:flex-start; background:var(--blanco);
+  border-radius:var(--radius); padding:1rem 1.2rem; box-shadow:var(--shadow-soft);
+  border-left:4px solid var(--acento); max-width:70ch}
+.anclaje__nombre{font-weight:700; color:var(--acento-dark)}
+.anclaje + .anclaje{margin-top:.8rem}
+.rotulo{display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; padding:.15em .55em; border-radius:4px; vertical-align:middle}
+.rotulo--didactico{background:var(--salvia-soft); color:var(--salvia-dark)}
+.rotulo--verificar{background:var(--ambar-soft); color:var(--ambar-deep)}
+.cascada{display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; align-items:stretch}
+.cascada__eslabon{flex:1 1 8rem; background:var(--blanco); border-radius:var(--radius-sm);
+  padding:.7rem .8rem; box-shadow:var(--shadow-soft); font-size:.85rem;
+  border-top:3px solid var(--gris-claro); opacity:.55}
+.cascada__eslabon--activo{border-top-color:var(--acento); opacity:1; font-weight:600}
+.cascada__num{display:block; font-family:var(--mono); font-size:.72rem; color:var(--gris)}
+
+/* Tarjetas */
+.grid{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:1rem}
+.card{background:var(--blanco); border-radius:var(--radius); padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow-soft); border-top:3px solid var(--acento)}
+.card h3{margin-top:0; color:var(--acento-dark)}
+.chip{background:var(--blanco); border:1px solid var(--acento-soft); border-radius:999px;
+  padding:.32rem .9rem; font-size:.85rem; box-shadow:var(--shadow-soft)}
+.meta-sesion{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem}
+
+/* Acordeón */
+.paso{background:var(--blanco); border-radius:var(--radius-sm); box-shadow:var(--shadow-soft);
+  margin-bottom:.6rem; overflow:hidden}
+.paso__cabeza{width:100%; text-align:left; background:none; border:0; cursor:pointer;
+  font:inherit; font-weight:600; padding:.85rem 1rem; display:flex;
+  justify-content:space-between; align-items:center; color:var(--charcoal)}
+.paso__cabeza:hover{background:var(--acento-soft)}
+.paso__cuerpo{max-height:0; overflow:hidden; transition:max-height .3s ease}
+.paso__cuerpo > div{padding:0 1rem 1rem}
+.paso.abierto .paso__cuerpo{max-height:1400px}
+@media (prefers-reduced-motion:reduce){ .paso__cuerpo{transition:none} }
+
+/* Calculadora */
+.tabla2x2{border-collapse:collapse; margin:1rem 0; background:var(--blanco);
+  box-shadow:var(--shadow-soft); border-radius:var(--radius-sm); overflow:hidden}
+.tabla2x2 th,.tabla2x2 td{border:1px solid var(--gris-claro); padding:.5rem .7rem; text-align:center}
+.tabla2x2 th{background:var(--acento-soft); color:var(--acento-dark); font-size:.85rem}
+.tabla2x2 input{width:5.5rem; font:inherit; font-family:var(--mono); text-align:center;
+  border:1px solid var(--gris-claro); border-radius:4px; padding:.3rem}
+.resultados{display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin:.8rem 0}
+.resultado{background:var(--blanco); border-radius:var(--radius-sm); padding:.7rem .9rem;
+  box-shadow:var(--shadow-soft)}
+.resultado__etq{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gris)}
+.resultado__val{font-family:var(--mono); font-size:1.3rem; font-weight:700; color:var(--acento-dark)}
+.resultado__ic{font-size:1rem}
+.interpretacion{font-style:italic; color:var(--gris); max-width:64ch}
+.aviso{font-size:.85rem; color:var(--ambar-deep); background:var(--ambar-soft);
+  border-radius:var(--radius-sm); padding:.55rem .8rem; max-width:64ch}
+
+/* Botones */
+.btn{font:inherit; font-weight:600; cursor:pointer; border:1px solid var(--acento);
+  background:var(--blanco); color:var(--acento-dark); border-radius:999px;
+  padding:.4rem 1rem; transition:background .15s ease}
+.btn:hover{background:var(--acento-soft)}
+.btn--solido{background:var(--acento); color:var(--blanco)}
+.btn--solido:hover{background:var(--acento-dark)}
+.btn-fila{display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0}
+@media (prefers-reduced-motion:reduce){ .btn{transition:none} }
+
+/* Autoevaluación */
+.quiz{background:var(--blanco); border-radius:var(--radius); padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow-soft); max-width:72ch}
+.quiz + .quiz{margin-top:.8rem}
+.quiz__opcion{display:block; margin:.35rem 0; cursor:pointer}
+.quiz__fb{display:none; margin-top:.7rem; padding:.7rem .9rem; border-radius:var(--radius-sm); font-size:.92rem}
+.quiz__fb.visible{display:block}
+.quiz__fb--ok{background:var(--salvia-soft); border-left:4px solid var(--salvia)}
+.quiz__fb--no{background:var(--terracota-soft); border-left:4px solid var(--terracota)}
+
+/* Reflexión */
+.reflexion{display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); max-width:72ch}
+.reflexion textarea{width:100%; min-height:110px; font:inherit; padding:.6rem;
+  border:1px solid var(--gris-claro); border-radius:var(--radius-sm); resize:vertical}
+
+/* Barra de navegación */
+.nav{position:fixed; left:0; right:0; bottom:0; height:68px; display:flex;
+  align-items:center; gap:1rem; padding:0 1rem; color:var(--blanco);
+  background:rgba(45,45,45,.88); backdrop-filter:blur(8px); z-index:50}
+.nav__titulo{flex:1; font-size:.9rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nav__progreso{position:absolute; top:0; left:0; height:3px; background:var(--acento); transition:width .3s ease}
+.nav__btn{width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.35);
+  background:transparent; color:var(--blanco); font-size:1.1rem; cursor:pointer; line-height:1}
+.nav__btn:hover{background:rgba(255,255,255,.15)}
+.nav__btn[disabled]{opacity:.3; cursor:default}
+.nav__cuenta{font-family:var(--mono); font-size:.85rem; min-width:3.5rem; text-align:center}
+.nav__pista{font-family:var(--mono); font-size:.72rem; opacity:.65}
+.nav__estado{width:9px; height:9px; border-radius:50%; background:var(--gris-claro)}
+.nav__estado--ok{background:var(--salvia)}
+.nav__estado--error{background:var(--terracota)}
+@media (max-width:720px){ .nav__pista{display:none} }
+@media (prefers-reduced-motion:reduce){ .nav__progreso{transition:none} }
+
+/* Impresión */
+@media print{
+  .nav{display:none}
+  .deck{position:static; inset:auto}
+  .slide{position:static; opacity:1; pointer-events:auto; page-break-after:always; height:auto}
+  body,body.es-deck{overflow:visible; background:var(--blanco)}
+}
+</style>
+</head>
+
+<body class="es-deck">
+<main class="deck" id="deck">
+
+  <!-- ===== 1 · PORTADA ================================================== -->
+  <section class="slide slide--portada active" data-title="Portada">
+    <p class="eyebrow">Unidad N · Sesión NN · DD de mes de 2026</p>
+    <h1>Título de la sesión</h1>
+    <p class="pregunta-vertebral">
+      ¿Qué dice —y qué calla— [el enfoque de esta sesión] sobre las personas
+      que necesitan cuidados paliativos?
+    </p>
+    <div class="meta-sesion">
+      <span class="chip">Maestría en Cuidados Paliativos · UAN</span>
+      <span class="chip">Epidemiología del Cuidado Paliativo · 37542002</span>
+      <span class="chip">120 minutos · aprendizaje activo</span>
+      <span class="chip">Prof. Jorge Bogoya López</span>
+    </div>
+  </section>
+
+  <!-- ===== 2 · ANCLAJES NARRATIVOS ===================================== -->
+  <section class="slide" data-title="Anclajes">
+    <p class="eyebrow">Caso disparador</p>
+    <h2>María Luisa y Don Aurelio</h2>
+    <div class="anclaje">
+      <div>
+        <p><span class="anclaje__nombre">María Luisa</span> — mujer rural del Tolima,
+        cáncer de cérvix en estadio avanzado, fallecida en su casa sin contacto formal
+        con el sistema de cuidados paliativos. Su muerte no quedó registrada en RIPS.</p>
+        <p><em>En esta sesión aparece como: [rol específico].</em></p>
+      </div>
+    </div>
+    <div class="anclaje">
+      <div>
+        <p><span class="anclaje__nombre">Don Aurelio</span> — hombre wayúu de La Guajira,
+        EPOC GOLD IV, sin acceso a programas de cuidados paliativos en su departamento.</p>
+        <p><em>En esta sesión aparece como: [rol específico].</em></p>
+      </div>
+    </div>
+    <p style="margin-top:1rem"><strong>Personas vulnerabilizadas, no vulnerables:</strong>
+    la vulnerabilidad es estructuralmente producida, no una característica inherente.</p>
+  </section>
+
+  <!-- ===== 3 · CASCADA: QUÉ ILUMINA Y QUÉ DEJA EN PENUMBRA ============= -->
+  <section class="slide" data-title="Cascada">
+    <p class="eyebrow">Modelo conceptual</p>
+    <h2>La cascada de necesidad paliativa no satisfecha</h2>
+    <!-- Marca con --activo el eslabón que ilumina esta sesión -->
+    <div class="cascada">
+      <div class="cascada__eslabon"><span class="cascada__num">1</span>Carga de enfermedad</div>
+      <div class="cascada__eslabon"><span class="cascada__num">2</span>Necesidad estimada</div>
+      <div class="cascada__eslabon cascada__eslabon--activo"><span class="cascada__num">3</span>Cobertura del sistema</div>
+      <div class="cascada__eslabon"><span class="cascada__num">4</span>Brecha de acceso</div>
+      <div class="cascada__eslabon"><span class="cascada__num">5</span>Calidad del morir</div>
+    </div>
+    <p><strong>Esta sesión ilumina el eslabón [N].</strong>
+    Y deja deliberadamente en penumbra [X], porque [razón metodológica].
+    Nombrar la ausencia es parte del contenido, no un descuido.</p>
+  </section>
+
+  <!-- ===== 4 · CONTENIDO CON ACORDEÓN ================================== -->
+  <section class="slide" data-title="Desarrollo">
+    <p class="eyebrow">Desarrollo</p>
+    <h2>Concepto central</h2>
+
+    <div class="paso">
+      <button class="paso__cabeza" data-paso>Paso 1 · Título del paso <span aria-hidden="true">＋</span></button>
+      <div class="paso__cuerpo"><div>
+        <p>Contenido del paso. Fórmulas con MathJax: \( OR = \dfrac{a \cdot d}{b \cdot c} \)</p>
+        <p>Cifra ilustrativa: 42 % <span class="rotulo rotulo--didactico">didáctico</span></p>
+        <p>Cifra sin confirmar: 1,8 <span class="rotulo rotulo--verificar">dato por verificar</span></p>
+      </div></div>
+    </div>
+
+    <div class="paso">
+      <button class="paso__cabeza" data-paso>Paso 2 · Título del paso <span aria-hidden="true">＋</span></button>
+      <div class="paso__cuerpo"><div><p>…</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== 5 · CALCULADORA 2×2 =========================================
+       Cambia CONFIG.diseno a 'caso-control' y la calculadora deja de mostrar
+       RR, RD y fracciones atribuibles: en ese diseño no son estimables.     -->
+  <section class="slide" data-title="Calculadora">
+    <p class="eyebrow">Manos a la obra</p>
+    <h2>Tabla 2×2 · medidas de asociación e impacto</h2>
+
+    <div class="btn-fila">
+      <button class="btn" data-preset="base">Escenario base</button>
+      <button class="btn" data-preset="nula">Asociación nula</button>
+      <button class="btn" data-preset="fuerte">Asociación fuerte</button>
+      <button class="btn" data-preset="inversa">Asociación inversa</button>
+    </div>
+
+    <table class="tabla2x2">
+      <thead><tr><th></th><th>Con el desenlace</th><th>Sin el desenlace</th></tr></thead>
+      <tbody>
+        <tr><th>Expuestos</th>
+            <td><input id="c-a" type="number" min="0" value="40" aria-label="a · expuestos con desenlace"></td>
+            <td><input id="c-b" type="number" min="0" value="60" aria-label="b · expuestos sin desenlace"></td></tr>
+        <tr><th>No expuestos</th>
+            <td><input id="c-c" type="number" min="0" value="20" aria-label="c · no expuestos con desenlace"></td>
+            <td><input id="c-d" type="number" min="0" value="80" aria-label="d · no expuestos sin desenlace"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="resultados">
+      <div class="resultado"><div class="resultado__etq">Riesgo relativo</div><div class="resultado__val" id="r-rr">—</div></div>
+      <div class="resultado"><div class="resultado__etq">Odds ratio</div><div class="resultado__val" id="r-or">—</div></div>
+      <div class="resultado"><div class="resultado__etq">IC 95 % del OR</div><div class="resultado__val resultado__ic" id="r-ic">—</div></div>
+      <div class="resultado"><div class="resultado__etq">Diferencia de riesgos</div><div class="resultado__val" id="r-rd">—</div></div>
+      <div class="resultado"><div class="resultado__etq" id="r-fae-etq">Fracción atribuible en expuestos</div><div class="resultado__val" id="r-fae">—</div></div>
+      <div class="resultado"><div class="resultado__etq" id="r-fap-etq">Fracción atribuible poblacional</div><div class="resultado__val" id="r-fap">—</div></div>
+      <div class="resultado"><div class="resultado__etq">NNT</div><div class="resultado__val" id="r-nnt">—</div></div>
+    </div>
+    <p class="interpretacion" id="r-texto">—</p>
+    <p class="aviso" id="r-aviso" style="display:none"></p>
+  </section>
+
+  <!-- ===== 6 · AUTOEVALUACIÓN ========================================== -->
+  <section class="slide" data-title="Autoevaluación">
+    <p class="eyebrow">Autoevaluación</p>
+    <h2>Verifica tu comprensión</h2>
+
+    <div class="quiz" data-quiz data-quiz-id="q1" data-correcta="b">
+      <p><strong>1.</strong> Enunciado de la pregunta.</p>
+      <label class="quiz__opcion"><input type="radio" name="q1" value="a"> Opción A</label>
+      <label class="quiz__opcion"><input type="radio" name="q1" value="b"> Opción B</label>
+      <label class="quiz__opcion"><input type="radio" name="q1" value="c"> Opción C</label>
+      <div class="btn-fila"><button class="btn btn--solido" data-verificar>Verificar</button></div>
+      <!-- La retroalimentación explica POR QUÉ, no solo si acertó (CLAUDE.md).
+           Puedes añadir un bloque data-fb-para="a" por cada distractor.      -->
+      <div class="quiz__fb quiz__fb--ok" data-fb-ok>
+        <strong>Correcto.</strong> Explica por qué esta opción es la adecuada y qué
+        principio epidemiológico la sostiene.
+      </div>
+      <div class="quiz__fb quiz__fb--no" data-fb-no>
+        <strong>Aún no.</strong> Explica qué confusión conceptual lleva a las otras
+        opciones y cuál es el razonamiento correcto.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7 · REFLEXIÓN: QUÉ DICE / QUÉ CALLA ========================= -->
+  <section class="slide" data-title="Qué dice / qué calla">
+    <p class="eyebrow">Reflexión</p>
+    <h2>¿Qué dice y qué calla este enfoque?</h2>
+    <div class="reflexion">
+      <div>
+        <h3>Qué dice</h3>
+        <textarea id="t-dice" placeholder="Lo que este enfoque permite ver…"></textarea>
+      </div>
+      <div>
+        <h3>Qué calla</h3>
+        <textarea id="t-calla" placeholder="Lo que deja en penumbra…"></textarea>
+      </div>
+    </div>
+    <div class="btn-fila">
+      <button class="btn btn--solido" id="enviar-reflexion">Enviar al tablero</button>
+      <span id="envio-estado" style="font-size:.85rem; color:var(--gris)"></span>
+    </div>
+  </section>
+
+  <!-- ===== 8 · CIERRE ================================================== -->
+  <section class="slide" data-title="Cierre">
+    <p class="eyebrow">Cierre</p>
+    <h2>Síntesis y asignación</h2>
+    <p class="pregunta-vertebral">
+      «Ningún diseño cuenta toda la historia. Por eso necesitamos varios. Y por eso
+      necesitamos preguntar siempre qué silencia el que escogimos.»
+    </p>
+    <div class="card" style="max-width:70ch">
+      <h3>Asignación post-sesión</h3>
+      <p>Consigna · extensión · fecha de entrega · formato (Word o PDF, APA 7) · criterio de evaluación.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== BARRA DE NAVEGACIÓN ============================================ -->
+<nav class="nav" aria-label="Navegación de diapositivas">
+  <div class="nav__progreso" id="progreso" style="width:0"></div>
+  <span class="nav__estado" id="estado" title="Estado de la conexión con el tablero"></span>
+  <span class="nav__titulo" id="nav-titulo">Portada</span>
+  <button class="nav__btn" id="btn-prev" aria-label="Diapositiva anterior">‹</button>
+  <span class="nav__cuenta" id="cuenta">1 / 1</span>
+  <button class="nav__btn" id="btn-next" aria-label="Diapositiva siguiente">›</button>
+  <span class="nav__pista"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>F</kbd> pantalla completa</span>
+</nav>
+
+<!-- Única dependencia externa permitida. Degrada en silencio sin conexión. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" async></script>
+
+<script>
+/* ===========================================================================
+   CONFIG — lo único que se edita por sesión
+   =========================================================================== */
+const CONFIG = {
+  sesion:   'NN',                       // dos dígitos
+  fecha:    'DD-MMM-2026',
+  version:  '1.0.0',
+  endpoint: '',                         // URL /exec del Apps Script. '' = sin telemetría
+  token:    'UAN_SESNN_2026_DDMMM',     // convención UAN_SES{n}_2026_{DDMMM}
+  diseno:   'cohorte',                  // 'cohorte' | 'transversal' | 'caso-control'
+};
+
+/* ===========================================================================
+   deck.js — navegación de diapositivas y acordeón de pasos
+   =========================================================================== */
+const Deck = (function () {
+  const slides = [...document.querySelectorAll('.slide')];
+  if (!slides.length) return { mostrar(){}, actual:()=>0, total:()=>0, alCambiar(){} };
+  const $ = id => document.getElementById(id);
+  const oyentes = [];
+  let actual = 0;
+
+  function mostrar(i){
+    actual = Math.max(0, Math.min(i, slides.length - 1));
+    slides.forEach((s, k) => s.classList.toggle('active', k === actual));
+    if ($('nav-titulo')) $('nav-titulo').textContent = slides[actual].dataset.title || '';
+    if ($('cuenta'))     $('cuenta').textContent = (actual + 1) + ' / ' + slides.length;
+    if ($('progreso'))   $('progreso').style.width = ((actual + 1) / slides.length * 100) + '%';
+    if ($('btn-prev'))   $('btn-prev').disabled = actual === 0;
+    if ($('btn-next'))   $('btn-next').disabled = actual === slides.length - 1;
+    // replaceState y no location.hash: en clase se pasan decenas de diapositivas
+    // y no tiene sentido llenar el historial del navegador.
+    try { history.replaceState(null, '', '#d' + (actual + 1)); } catch (e) {}
+    slides[actual].scrollTop = 0;
+    oyentes.forEach(f => f(actual, slides[actual]));
+  }
+
+  if ($('btn-prev')) $('btn-prev').onclick = () => mostrar(actual - 1);
+  if ($('btn-next')) $('btn-next').onclick = () => mostrar(actual + 1);
+
+  document.addEventListener('keydown', e => {
+    // Si se está escribiendo, las flechas pertenecen al campo, no al deck.
+    const escribiendo = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
+                     || document.activeElement.isContentEditable;
+    if (escribiendo && e.key !== 'Escape') return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': e.preventDefault(); mostrar(actual + 1); break;
+      case 'ArrowLeft':  case 'PageUp':            e.preventDefault(); mostrar(actual - 1); break;
+      case 'Home': e.preventDefault(); mostrar(0); break;
+      case 'End':  e.preventDefault(); mostrar(slides.length - 1); break;
+      case 'f': case 'F':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen().catch(() => {});
+        break;
+      default: if (/^[1-9]$/.test(e.key)) mostrar(Number(e.key) - 1);
+    }
+  });
+
+  const h = /^#d(\d+)$/.exec(location.hash);
+  mostrar(h ? Number(h[1]) - 1 : 0);
+  return { mostrar, actual:()=>actual, total:()=>slides.length, alCambiar:f=>oyentes.push(f) };
+})();
+
+document.querySelectorAll('[data-paso]').forEach(b => {
+  b.setAttribute('aria-expanded', 'false');
+  b.addEventListener('click', () => {
+    const paso = b.closest('.paso');
+    const abierto = paso.classList.toggle('abierto');
+    b.setAttribute('aria-expanded', String(abierto));
+    const icono = b.querySelector('span');
+    if (icono) icono.textContent = abierto ? '−' : '＋';
+  });
+});
+
+/* ===========================================================================
+   calculadora-medidas.js
+   FAE = (RR−1)/RR es la fracción atribuible en EXPUESTOS.
+   FAP = (Rt−R0)/Rt es la POBLACIONAL y depende además de cuán frecuente sea
+   la exposición. No son intercambiables: confundirlas sobreestima el impacto
+   poblacional de un factor poco prevalente.
+   En casos y controles solo el OR es estimable; el resto no se calcula.
+   =========================================================================== */
+const Calculadora = (function () {
+  const Z = 1.959964;
+  const PRESETS = { base:[40,60,20,80], nula:[50,50,50,50], fuerte:[70,30,15,85], inversa:[15,85,55,45] };
+  const fmt = (x,n=2) => Number.isFinite(x) ? x.toFixed(n) : '—';
+  const pct = (x,n=1) => Number.isFinite(x) ? (x*100).toFixed(n)+' %' : '—';
+  const pp  = (x,n=1) => Number.isFinite(x) ? (x*100).toFixed(n)+' pp' : '—';
+
+  function medidas(a,b,c,d,diseno='cohorte'){
+    a=Number(a)||0; b=Number(b)||0; c=Number(c)||0; d=Number(d)||0;
+    const n1=a+b, n0=c+d, N=n1+n0, casoControl = diseno==='caso-control';
+    const r = { a,b,c,d,n1,n0,N,diseno,casoControl, valido:false,
+      R1:NaN,R0:NaN,Rt:NaN,RR:NaN,OR:NaN,RD:NaN,FAE:NaN,FAP:NaN,NNT:NaN,
+      icOR:[NaN,NaN], icRR:[NaN,NaN],
+      texto:'Introduce un valor mayor que cero en las cuatro celdas.', aviso:'' };
+    // Con un cero el OR se indefine y el IC de Woolf divide por cero:
+    // se prefiere no mostrar nada a mostrar Infinity.
+    if (!(a>0 && b>0 && c>0 && d>0)) return r;
+    r.valido = true;
+
+    r.R1=a/n1; r.R0=c/n0; r.Rt=(a+c)/N; r.OR=(a*d)/(b*c);
+    const seOR = Math.sqrt(1/a+1/b+1/c+1/d);                       // Woolf
+    r.icOR = [Math.exp(Math.log(r.OR)-Z*seOR), Math.exp(Math.log(r.OR)+Z*seOR)];
+
+    if (!casoControl) {
+      r.RR=r.R1/r.R0; r.RD=r.R1-r.R0;
+      r.NNT = r.RD!==0 ? 1/Math.abs(r.RD) : NaN;
+      // Con RR < 1 la fracción ATRIBUIBLE se vuelve negativa (−266 % y demás),
+      // un número que no significa nada. Ahí la medida correcta es la fracción
+      // PREVENIDA. Son dos medidas distintas, no un ajuste de signo.
+      r.preventiva = r.RR < 1;
+      if (r.preventiva) {
+        r.FAE = 1 - r.RR;                  r.FAP = (r.R0 - r.Rt) / r.R0;
+        r.etiquetaFraccion = 'Fracción prevenida';
+      } else {
+        r.FAE = (r.RR - 1) / r.RR;         r.FAP = (r.Rt - r.R0) / r.Rt;
+        r.etiquetaFraccion = 'Fracción atribuible';
+      }
+      const seRR = Math.sqrt(1/a-1/n1+1/c-1/n0);                   // Katz
+      r.icRR = [Math.exp(Math.log(r.RR)-Z*seRR), Math.exp(Math.log(r.RR)+Z*seRR)];
+    }
+
+    const icTxt = fmt(r.icOR[0])+' – '+fmt(r.icOR[1]);
+    const precision = (r.icOR[0]<=1 && r.icOR[1]>=1)
+      ? 'El intervalo de confianza incluye el 1: estos datos no permiten descartar que no haya asociación.'
+      : 'El intervalo de confianza no incluye el 1, de modo que la asociación es compatible con un efecto real en estos datos.';
+
+    if (casoControl) {
+      const dir = r.OR>1 ? 'mayores' : (r.OR<1 ? 'menores' : 'iguales');
+      r.texto = 'Las odds de exposición entre los casos son '+fmt(r.OR)+' veces '+dir+
+                ' que entre los controles (IC 95 %: '+icTxt+'). '+precision;
+      r.aviso = 'Diseño de casos y controles: el número de casos y de controles lo fija el '+
+                'investigador, así que los riesgos no son estimables. Solo el OR es interpretable; '+
+                'RR, diferencia de riesgos, fracciones atribuibles y NNT no se calculan. El OR '+
+                'aproxima el RR únicamente cuando el desenlace es poco frecuente.';
+    } else {
+      const veces = r.RR>1 ? 'un riesgo '+fmt(r.RR)+' veces mayor'
+                  : r.RR<1 ? 'un riesgo '+fmt(1/r.RR)+' veces menor'
+                           : 'el mismo riesgo';
+      r.texto = 'El riesgo en expuestos es '+pct(r.R1)+' frente a '+pct(r.R0)+
+                ' en no expuestos: '+veces+' (RR = '+fmt(r.RR)+'; IC 95 %: '+
+                fmt(r.icRR[0])+' – '+fmt(r.icRR[1])+'). En términos absolutos la diferencia '+
+                'es de '+pp(r.RD)+'. '+precision;
+      if (r.RR>1) {
+        r.texto += ' Si la asociación fuera causal, '+pct(r.FAE)+' de los casos entre los '+
+                   'expuestos y '+pct(r.FAP)+' de los casos de toda la población serían '+
+                   'atribuibles a la exposición.';
+      } else if (r.preventiva) {
+        r.texto += ' Al ser RR < 1 la exposición actúa como factor protector: lo que se calcula '+
+                   'es fracción PREVENIDA, no atribuible. Si la asociación fuera causal, la '+
+                   'exposición evitaría '+pct(r.FAE)+' de los casos que habría entre los '+
+                   'expuestos y '+pct(r.FAP)+' de los que habría en toda la población.';
+      }
+      r.aviso = 'Estas medidas de impacto suponen que la asociación es causal y que no hay '+
+                'confusión ni sesgo de selección. La aritmética no demuestra la causalidad.';
+      if (diseno==='transversal') {
+        r.aviso = 'Diseño transversal: exposición y desenlace se miden a la vez, de modo que lo '+
+                  'estimado es prevalencia, no incidencia, y la secuencia temporal no queda '+
+                  'establecida. '+r.aviso;
+      }
+    }
+
+    r.fmt = {
+      R1:pct(r.R1), R0:pct(r.R0), Rt:pct(r.Rt),
+      RR: casoControl?'n/a':fmt(r.RR), OR:fmt(r.OR),
+      RD: casoControl?'n/a':pp(r.RD),
+      FAE:casoControl?'n/a':pct(r.FAE), FAP:casoControl?'n/a':pct(r.FAP),
+      NNT:(casoControl||!Number.isFinite(r.NNT))?'n/a':Math.ceil(r.NNT).toString(),
+      icOR:icTxt, icRR: casoControl?'n/a':fmt(r.icRR[0])+' – '+fmt(r.icRR[1]),
+    };
+    return r;
+  }
+
+  function conectar(opts={}){
+    const cfg = Object.assign({ celdas:['c-a','c-b','c-c','c-d'], diseno:'cohorte', alCalcular:null }, opts);
+    const $ = id => document.getElementById(id);
+    const celdas = cfg.celdas.map($);
+    if (celdas.some(el => !el)) return null;   // esta clase no tiene calculadora
+    const pintar = (id,v) => { const el=$(id); if (el) el.textContent = v; };
+
+    function calcular(){
+      const [a,b,c,d] = celdas.map(el => el.value);
+      const r = medidas(a,b,c,d,cfg.diseno);
+      pintar('r-rr',  r.valido?r.fmt.RR :'—');
+      pintar('r-or',  r.valido?r.fmt.OR :'—');
+      pintar('r-ic',  r.valido?r.fmt.icOR:'—');
+      pintar('r-rd',  r.valido?r.fmt.RD :'—');
+      pintar('r-fae', r.valido?r.fmt.FAE:'—');
+      pintar('r-fap', r.valido?r.fmt.FAP:'—');
+      pintar('r-nnt', r.valido?r.fmt.NNT:'—');
+      pintar('r-texto', r.texto);
+      pintar('r-aviso', r.aviso);
+      // El rótulo cambia con el signo del efecto: "atribuible" si la exposición
+      // daña, "prevenida" si protege.
+      const etq = r.etiquetaFraccion || 'Fracción atribuible';
+      pintar('r-fae-etq', etq + ' en expuestos');
+      pintar('r-fap-etq', etq + ' poblacional');
+      const av = $('r-aviso'); if (av) av.style.display = r.aviso ? '' : 'none';
+      document.dispatchEvent(new CustomEvent('calculadora:cambio', { detail:r }));
+      if (cfg.alCalcular) cfg.alCalcular(r);
+      return r;
+    }
+
+    celdas.forEach(el => el.addEventListener('input', calcular));
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset]; if (!p) return;
+        p.forEach((v,i) => { celdas[i].value = v; });
+        calcular();
+        document.dispatchEvent(new CustomEvent('calculadora:preset', { detail:{ preset:btn.dataset.preset } }));
+      });
+    });
+    calcular();
+    return { calcular, medidas };
+  }
+  return { medidas, conectar, PRESETS };
+})();
+
+/* ===========================================================================
+   quiz.js — autoevaluación con retroalimentación pedagógica
+   La retroalimentación explica POR QUÉ, no solo si acertó.
+   =========================================================================== */
+document.querySelectorAll('[data-quiz]').forEach((q, indice) => {
+  const boton = q.querySelector('[data-verificar]');
+  if (!boton) return;
+  const id = q.dataset.quizId || ('q'+(indice+1));
+  const correcta = q.dataset.correcta;
+  const fbOk = q.querySelector('[data-fb-ok]');
+  const fbNo = q.querySelector('[data-fb-no]');
+  let intentos = 0;
+  const ocultarTodo = () => q.querySelectorAll('.quiz__fb').forEach(fb => fb.classList.remove('visible'));
+
+  // Al cambiar de opción se retira la retroalimentación previa: dejarla
+  // visible mientras se elige otra respuesta induce a error.
+  q.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', ocultarTodo));
+
+  boton.addEventListener('click', () => {
+    const sel = q.querySelector('input[type=radio]:checked');
+    if (!sel) {
+      if (fbNo) { fbNo.textContent = 'Elige una opción antes de verificar.'; fbNo.classList.add('visible'); }
+      return;
+    }
+    intentos++; ocultarTodo();
+    const ok = sel.value === correcta;
+    // Prioridad: retroalimentación específica del distractor > genérica.
+    const especifica = q.querySelector('[data-fb-para="'+sel.value+'"]');
+    const destino = ok ? (especifica || fbOk) : (especifica || fbNo);
+    if (destino) destino.classList.add('visible');
+    document.dispatchEvent(new CustomEvent('quiz:respuesta', {
+      detail:{ id, respuesta:sel.value, correcta:ok, intentos }
+    }));
+  });
+});
+
+/* ===========================================================================
+   telemetria.js — envío al tablero en vivo.
+   Apps Script no atiende el preflight de CORS: por eso text/plain y no
+   application/json. Un fallo de red NUNCA puede romper la clase.
+   =========================================================================== */
+const Telemetria = (function () {
+  let cfg = { sesion:'00', version:'1.0.0', endpoint:'', token:'', paso:()=>0 };
+  let clave = 'uan_ses00_estado';
+  const leerEstado = () => { try { return JSON.parse(sessionStorage.getItem(clave)||'{}'); } catch { return {}; } };
+
+  function equipo(valor){
+    if (valor === undefined) return leerEstado().equipo || 'sin-equipo';
+    try { const s = leerEstado(); s.equipo = valor; sessionStorage.setItem(clave, JSON.stringify(s)); } catch {}
+    return valor;
+  }
+  function marcarEstado(clase){
+    const el = document.getElementById('estado'); if (!el) return;
+    el.className = 'nav__estado' + (clase ? ' nav__estado--'+clase : '');
+    el.title = clase==='ok' ? 'Última respuesta enviada al tablero'
+             : clase==='error' ? 'No se pudo enviar: la clase continúa igual'
+             : 'Telemetría desactivada en esta sesión';
+  }
+  function enviar(datos){
+    if (!cfg.endpoint) return Promise.resolve(false);
+    return fetch(cfg.endpoint, {
+      method:'POST',
+      headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({
+        token:cfg.token, sesion:cfg.sesion, equipo:equipo(), paso:cfg.paso(),
+        htmlVersion:cfg.version, userAgent:navigator.userAgent,
+        hora:new Date().toLocaleString('es-CO',{ timeZone:'America/Bogota' }),
+      }, datos)),
+    }).then(()=>{ marcarEstado('ok'); return true; })
+      .catch(()=>{ marcarEstado('error'); return false; });
+  }
+  function iniciar(opciones={}){
+    cfg = Object.assign(cfg, opciones);
+    clave = 'uan_ses'+cfg.sesion+'_estado';
+    marcarEstado('');
+    // Se enganchan solos los eventos de quiz.js y calculadora-medidas.js.
+    document.addEventListener('quiz:respuesta',     e => enviar({ tipo:'quiz',   payload:e.detail }));
+    document.addEventListener('calculadora:preset', e => enviar({ tipo:'preset', payload:e.detail }));
+    return { enviar, equipo };
+  }
+  return { iniciar, enviar, equipo, marcarEstado };
+})();
+
+/* ===========================================================================
+   ARRANQUE
+   =========================================================================== */
+Calculadora.conectar({ diseno: CONFIG.diseno });
+Telemetria.iniciar({
+  sesion:   CONFIG.sesion,
+  version:  CONFIG.version,
+  endpoint: CONFIG.endpoint,
+  token:    CONFIG.token,
+  paso:     () => Deck.actual() + 1,
+});
+
+const btnReflexion = document.getElementById('enviar-reflexion');
+if (btnReflexion) btnReflexion.addEventListener('click', () => {
+  const dice   = document.getElementById('t-dice').value.trim();
+  const calla  = document.getElementById('t-calla').value.trim();
+  const estado = document.getElementById('envio-estado');
+  if (!dice && !calla) { estado.textContent = 'Escribe algo antes de enviar.'; return; }
+  estado.textContent = 'Enviando…';
+  Telemetria.enviar({ tipo:'reflexion', payload:{ dice, calla } }).then(ok => {
+    estado.textContent = !CONFIG.endpoint
+      ? 'Telemetría desactivada en esta sesión: guarda tu texto manualmente.'
+      : (ok ? 'Enviado. Tu respuesta aparecerá en el tablero.'
+            : 'No se pudo enviar. Copia tu texto: la clase continúa igual.');
+  });
+});
+</script>
+</body>
+</html>

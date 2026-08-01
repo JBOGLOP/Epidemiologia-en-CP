@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación 4 — La falacia ecológica · Sesión 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracota:#B5532A;
+  --terracota-dark:#8A3F1F;
+  --terracota-light:#D4785A;
+  --arena:#F0E6D2;
+  --arena-light:#F9F5EC;
+  --arena-ultra:#FCFAF4;
+  --salvia:#7B9A7E;
+  --salvia-dark:#4F6B52;
+  --salvia-light:#A8C0AA;
+  --ambar:#D4922B;
+  --ambar-light:#FBE8C4;
+  --rojo-alerta:#A03E2B;
+  --verde-ok:#5A8A5F;
+  --gris-texto:#2C2A26;
+  --gris-medio:#6B6862;
+  --gris-claro:#CCCCCC;
+  --blanco:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Source Sans 3',-apple-system,sans-serif;
+  background:var(--arena-light);
+  color:var(--gris-texto);
+  font-size:16px;line-height:1.6;
+  min-height:100vh;
+  padding:24px 12px 60px;
+}
+.container{max-width:980px;margin:0 auto}
+
+/* Header — color arena/terracota-dark para distinguir de las 3 anteriores */
+.station-header{
+  background:linear-gradient(135deg,var(--terracota-dark) 0%,#5A2914 100%);
+  color:var(--blanco);
+  padding:28px 36px;border-radius:12px 12px 0 0;
+  position:relative;overflow:hidden;
+}
+.station-header::after{
+  content:"E4";position:absolute;right:36px;top:50%;
+  transform:translateY(-50%);font-family:'Crimson Pro',serif;
+  font-size:120px;font-weight:700;opacity:0.14;line-height:1;
+}
+.station-header .kicker{
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  opacity:.9;margin-bottom:8px;font-weight:600;
+}
+.station-header h1{
+  font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;
+  line-height:1.15;margin-bottom:10px;
+}
+.station-header .meta{
+  font-size:14px;opacity:.95;display:flex;gap:24px;flex-wrap:wrap;
+  margin-top:14px;
+}
+
+/* Progress */
+.progress-wrapper{background:var(--arena);padding:14px 36px}
+.progress-track{height:8px;background:var(--arena-ultra);border-radius:4px;overflow:hidden}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--terracota-dark),var(--ambar));
+  width:0%;transition:width .4s ease;border-radius:4px;
+}
+.progress-label{
+  display:flex;justify-content:space-between;font-size:12px;
+  color:var(--gris-medio);margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Steps */
+.steps{background:var(--blanco);padding:32px 40px 40px;border-radius:0 0 12px 12px}
+.step{
+  padding-bottom:32px;margin-bottom:32px;
+  border-bottom:1px dashed var(--arena);
+}
+.step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.step.locked{opacity:.35;pointer-events:none;filter:grayscale(.4)}
+.step-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--terracota-dark);color:var(--blanco);
+  font-family:'Crimson Pro',serif;font-weight:700;font-size:18px;
+  margin-right:14px;vertical-align:middle;
+}
+.step-title{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;
+  color:var(--terracota-dark);display:inline-block;vertical-align:middle;
+  line-height:1.2;
+}
+.step-intro{
+  color:var(--gris-medio);font-size:15px;margin:10px 0 18px;
+  padding-left:48px;
+}
+
+/* Callouts */
+.callout{
+  padding:16px 22px;border-radius:8px;margin:14px 0;
+  border-left:4px solid var(--salvia);
+  background:var(--arena-ultra);
+}
+.callout.amber{
+  border-left-color:var(--ambar);
+  background:var(--ambar-light);
+}
+.callout.alert{
+  border-left-color:var(--rojo-alerta);
+  background:rgba(160,62,43,.06);
+}
+.callout.terracota{
+  border-left-color:var(--terracota);
+  background:rgba(181,83,42,.06);
+}
+.callout h4{
+  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.callout.amber h4{color:var(--terracota-dark)}
+.callout.alert h4{color:var(--rojo-alerta)}
+.callout.terracota h4{color:var(--terracota)}
+.callout p{font-size:14px;margin-bottom:6px}
+.callout p:last-child{margin-bottom:0}
+
+/* Simpson vs Ecological comparison */
+.distinction-table{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:10px;padding:20px 24px;margin:14px 0;
+}
+.distinction-grid{
+  display:grid;grid-template-columns:140px 1fr 1fr;gap:14px;
+  margin-top:10px;
+}
+.distinction-grid .dim{
+  font-size:12px;font-weight:600;color:var(--salvia-dark);
+  text-transform:uppercase;letter-spacing:1.5px;
+  display:flex;align-items:center;
+}
+.distinction-grid .simpson-col,
+.distinction-grid .eco-col{
+  background:var(--arena-ultra);padding:10px 14px;border-radius:6px;
+  font-size:13.5px;border-left:3px solid;
+}
+.distinction-grid .simpson-col{border-left-color:var(--ambar)}
+.distinction-grid .eco-col{border-left-color:var(--terracota)}
+.distinction-grid .col-header{
+  font-weight:700;text-transform:uppercase;font-size:12px;
+  letter-spacing:1.5px;margin-bottom:6px;
+  background:transparent;padding:0;
+}
+.distinction-grid .simpson-col.col-header{color:var(--terracota-dark);border-left:none;padding:6px 0 0}
+.distinction-grid .eco-col.col-header{color:var(--terracota);border-left:none;padding:6px 0 0}
+
+/* Data table for 5 departments */
+.dept-data-table{
+  background:var(--blanco);border-radius:10px;overflow:hidden;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);margin:14px 0;
+}
+.dept-data-table table{width:100%;border-collapse:collapse;font-size:13.5px}
+.dept-data-table th{
+  background:var(--terracota-dark);color:var(--blanco);
+  padding:11px 14px;text-align:left;font-weight:600;font-size:12px;
+}
+.dept-data-table td{
+  padding:9px 14px;border-bottom:1px solid var(--arena);
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+}
+.dept-data-table tr:last-child td{border-bottom:none}
+.dept-data-table tr:nth-child(even) td{background:var(--arena-ultra)}
+.dept-data-table .dept-name{
+  font-family:'Source Sans 3',sans-serif;font-weight:600;
+  color:var(--terracota-dark);
+}
+.dept-data-table tr.highlight td{background:var(--ambar-light);font-weight:600}
+
+/* Scatter plot */
+.scatter-wrapper{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:20px;margin:14px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+.scatter-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;flex-wrap:wrap;gap:12px;
+}
+.scatter-header h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:19px;
+}
+.view-toggle{
+  display:flex;gap:6px;background:var(--arena-ultra);
+  padding:4px;border-radius:8px;
+}
+.view-toggle button{
+  background:transparent;border:none;padding:8px 16px;border-radius:6px;
+  cursor:pointer;font-family:'Source Sans 3',sans-serif;
+  font-size:12px;font-weight:600;color:var(--gris-medio);
+  transition:all .2s;
+}
+.view-toggle button.active{
+  background:var(--terracota-dark);color:var(--blanco);
+}
+.scatter-svg{
+  width:100%;height:auto;display:block;
+  max-height:460px;
+  background:var(--arena-ultra);border-radius:8px;
+}
+.scatter-caption{
+  text-align:center;font-size:12px;color:var(--gris-medio);
+  font-style:italic;margin-top:8px;
+}
+.correlation-display{
+  display:flex;justify-content:center;gap:24px;margin-top:14px;
+  flex-wrap:wrap;
+}
+.corr-card{
+  background:var(--arena-ultra);padding:14px 22px;border-radius:8px;
+  text-align:center;border:1.5px solid var(--arena);
+}
+.corr-card .label{
+  font-size:11px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--gris-medio);font-weight:600;margin-bottom:4px;
+}
+.corr-card .value{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:700;
+  color:var(--terracota-dark);
+}
+.corr-card.aggregated .value{color:var(--ambar)}
+.corr-card.individual .value{color:var(--salvia-dark)}
+
+/* Department inspector */
+.dept-inspector{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:20px 24px;margin:14px 0;
+}
+.dept-inspector h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:19px;margin-bottom:12px;
+}
+.dept-selector{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
+}
+.dept-selector button{
+  background:var(--arena-ultra);border:1.5px solid var(--arena);
+  padding:9px 16px;border-radius:20px;cursor:pointer;
+  font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;
+  color:var(--gris-texto);transition:all .2s;
+}
+.dept-selector button:hover{
+  background:var(--ambar-light);border-color:var(--ambar);
+}
+.dept-selector button.active{
+  background:var(--terracota-dark);color:var(--blanco);border-color:var(--terracota-dark);
+}
+.dept-detail{
+  display:grid;grid-template-columns:1fr 260px;gap:20px;
+}
+.dept-dist-svg{
+  width:100%;height:auto;display:block;
+  background:var(--arena-ultra);border-radius:8px;
+  padding:8px;
+}
+.dept-stats{
+  display:flex;flex-direction:column;gap:10px;
+}
+.stat-card{
+  padding:10px 14px;background:var(--arena-ultra);border-radius:8px;
+  border-left:3px solid var(--terracota-dark);
+}
+.stat-card .label{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--gris-medio);font-weight:600;
+}
+.stat-card .value{
+  font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;
+  color:var(--terracota-dark);line-height:1.1;
+}
+.stat-card .detail{font-size:11px;color:var(--gris-medio);margin-top:2px}
+
+/* Worked exercise */
+.worked-exercise{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:22px 26px;margin:14px 0;
+}
+.worked-exercise h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:19px;margin-bottom:14px;
+}
+.exercise-step{
+  display:flex;gap:14px;padding:12px 0;
+  border-bottom:1px dashed var(--arena);
+}
+.exercise-step:last-child{border-bottom:none}
+.exercise-step .num{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  background:var(--terracota-dark);color:var(--blanco);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;
+}
+.exercise-step .content{flex:1}
+.exercise-step .q{font-weight:600;color:var(--terracota-dark);margin-bottom:4px;font-size:14px}
+.exercise-step .a{font-size:13.5px;line-height:1.55}
+.exercise-step .math{
+  font-family:'JetBrains Mono',monospace;background:var(--arena-ultra);
+  padding:8px 12px;border-radius:4px;margin:6px 0;font-size:12.5px;
+  color:var(--terracota-dark);display:inline-block;
+}
+
+/* Bitácora */
+.bitacora{
+  background:var(--arena-ultra);border:2px dashed var(--terracota-light);
+  border-radius:10px;padding:20px 24px;margin:14px 0;
+}
+.bitacora h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.bitacora p{font-size:13.5px;color:var(--gris-medio);margin-bottom:10px}
+.bitacora textarea{
+  width:100%;min-height:90px;padding:12px 14px;
+  border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  resize:vertical;background:var(--blanco);
+  color:var(--gris-texto);
+}
+.bitacora textarea:focus{outline:none;border-color:var(--terracota)}
+
+/* Rubric */
+.rubric{
+  background:var(--blanco);border-radius:10px;padding:22px 26px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);margin:18px 0;
+}
+.rubric h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:20px;margin-bottom:14px;
+}
+.rubric table{width:100%;border-collapse:collapse;font-size:13px}
+.rubric th{
+  background:var(--terracota-dark);color:var(--blanco);
+  padding:10px 12px;text-align:left;font-weight:600;font-size:12px;
+}
+.rubric td{
+  padding:9px 12px;border-bottom:1px solid var(--arena);
+  vertical-align:top;
+}
+.rubric tr:last-child td{border-bottom:none}
+.rubric tr:nth-child(even) td{background:var(--arena-ultra)}
+.rubric .criterion{font-weight:600;color:var(--terracota-dark)}
+
+/* Action buttons */
+.action-btn{
+  background:var(--terracota-dark);color:var(--blanco);
+  border:none;padding:12px 28px;border-radius:24px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-weight:600;letter-spacing:.5px;cursor:pointer;
+  transition:background .2s;margin-top:10px;
+}
+.action-btn:hover{background:#5A2914}
+.action-btn.ghost{
+  background:transparent;color:var(--terracota);
+  border:1.5px solid var(--terracota);
+}
+.action-btn.ghost:hover{background:var(--arena);color:var(--terracota-dark)}
+.action-btn.primary{background:var(--terracota)}
+.action-btn.primary:hover{background:var(--terracota-dark)}
+
+.final-actions{
+  display:flex;justify-content:center;gap:14px;margin-top:32px;
+  padding-top:24px;border-top:2px dashed var(--arena);flex-wrap:wrap;
+}
+
+/* Closing quote */
+.closing-ribbon{
+  background:linear-gradient(135deg,var(--terracota-dark) 0%,var(--terracota) 100%);
+  color:var(--blanco);padding:22px 28px;border-radius:12px;
+  margin:20px 0;text-align:center;
+}
+.closing-ribbon p{
+  font-family:'Crimson Pro',serif;font-style:italic;font-size:18px;
+  line-height:1.5;
+}
+
+@media print{
+  body{background:var(--blanco)}
+  .step.locked{opacity:1;pointer-events:auto;filter:none}
+  .action-btn,.final-actions{display:none}
+  .station-header::after{display:none}
+}
+
+@media (max-width:700px){
+  .station-header{padding:20px 24px}
+  .station-header h1{font-size:26px}
+  .steps{padding:20px}
+  .distinction-grid{grid-template-columns:1fr;gap:8px}
+  .distinction-grid .dim{margin-top:10px}
+  .dept-detail{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="station-header">
+    <div class="kicker">Sesión 6 · 24 abril 2026 · Bloque C</div>
+    <h1>Estación 4<br>La falacia ecológica</h1>
+    <div class="meta">
+      <span>⏱ 15 minutos</span>
+      <span>🌐 Ecológico · Agregado vs. individual</span>
+      <span>🧬 Prima hermana de Simpson</span>
+    </div>
+  </header>
+
+  <div class="progress-wrapper">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label">
+      <span>Progreso de la estación</span>
+      <span id="progressText">0 / 5 pasos</span>
+    </div>
+  </div>
+
+  <main class="steps">
+
+    <!-- PASO 1: Distinción Simpson vs ecológica -->
+    <section class="step" id="step-1" data-step="1">
+      <h2><span class="step-number">1</span><span class="step-title">Dos primas hermanas — Simpson y la ecológica</span></h2>
+      <p class="step-intro">Ambas nos enseñan desconfianza hacia los agregados. Pero operan por mecanismos distintos. No son la misma cosa.</p>
+
+      <div class="callout">
+        <h4>Pregunta vertebral</h4>
+        <p>¿Qué puede decirnos un estudio ecológico sobre don Aurelio? ¿Qué NO puede decirnos aunque tengamos datos impecables a nivel departamental?</p>
+      </div>
+
+      <div class="distinction-table">
+        <h4 style="font-family:'Crimson Pro',serif;color:var(--terracota);font-size:17px;margin-bottom:10px">Simpson vs. falacia ecológica — la distinción</h4>
+        <div class="distinction-grid">
+          <div class="dim"></div>
+          <div class="simpson-col col-header">Paradoja de Simpson (Sesión 5)</div>
+          <div class="eco-col col-header">Falacia ecológica (hoy)</div>
+
+          <div class="dim">Mecanismo</div>
+          <div class="simpson-col">Una variable Z confusora oculta invierte la asociación cuando se estratifica</div>
+          <div class="eco-col">Cambio de unidad de análisis: lo que vale entre grupos no vale dentro de cada grupo</div>
+
+          <div class="dim">Unidad</div>
+          <div class="simpson-col">Individuos — pero con estratos ocultos</div>
+          <div class="eco-col">Grupos (departamentos, países, municipios)</div>
+
+          <div class="dim">¿Hay confusor?</div>
+          <div class="simpson-col">Sí, y es el corazón del fenómeno</div>
+          <div class="eco-col">No necesariamente — puede haber heterogeneidad interna sin confusor</div>
+
+          <div class="dim">Ejemplo típico</div>
+          <div class="simpson-col">Tratamiento parece funcionar globalmente pero empeora en cada subgrupo</div>
+          <div class="eco-col">Consumo de morfina por país se correlaciona con PIB — pero dentro de cada país la relación es otra</div>
+
+          <div class="dim">Solución</div>
+          <div class="simpson-col">Estratificar, ajustar por Z, usar regresión</div>
+          <div class="eco-col">Cambiar de diseño — usar datos individuales</div>
+        </div>
+      </div>
+
+      <div class="callout terracota">
+        <h4>¿Son iguales? No.</h4>
+        <p>Las dos nos enseñan a desconfiar de los agregados, pero por caminos distintos. Simpson se resuelve estratificando; la ecológica solo se resuelve cambiando de diseño. Confundirlas es un error técnico que el docente estará atento a detectar en la bitácora.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(2)">Ver los datos de los 5 departamentos →</button>
+    </section>
+
+    <!-- PASO 2: Aggregated scatter -->
+    <section class="step locked" id="step-2" data-step="2">
+      <h2><span class="step-number">2</span><span class="step-title">Vista agregada — 5 departamentos colombianos</span></h2>
+      <p class="step-intro">Datos ilustrativos de consumo de morfina y densidad de servicios paliativos. <strong>[DATOS POR VERIFICAR contra INCB y OCCP antes de publicar]</strong></p>
+
+      <div class="dept-data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Departamento</th>
+              <th>Servicios / 100.000 hab.</th>
+              <th>Consumo morfina (mg eq / paciente-año)</th>
+              <th>Pacientes con necesidad paliativa (est.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td class="dept-name">La Guajira</td><td>0.1</td><td>4</td><td>~2.800</td>
+            </tr>
+            <tr class="highlight">
+              <td class="dept-name">Tolima</td><td>0.3</td><td>12</td><td>~4.500</td>
+            </tr>
+            <tr>
+              <td class="dept-name">Valle del Cauca</td><td>0.9</td><td>29</td><td>~14.200</td>
+            </tr>
+            <tr>
+              <td class="dept-name">Antioquia</td><td>1.2</td><td>38</td><td>~18.500</td>
+            </tr>
+            <tr>
+              <td class="dept-name">Bogotá D.C.</td><td>1.8</td><td>45</td><td>~22.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="scatter-wrapper">
+        <div class="scatter-header">
+          <h4>Diagrama de dispersión — nivel departamental</h4>
+          <div class="view-toggle">
+            <button class="active" onclick="setView('aggregated')">Agregado</button>
+            <button onclick="setView('individual')">Individual</button>
+            <button onclick="setView('both')">Ambos</button>
+          </div>
+        </div>
+
+        <svg class="scatter-svg" id="scatterSvg" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <g id="axes">
+            <line x1="70" y1="350" x2="680" y2="350" stroke="#6B6862" stroke-width="1.5"/>
+            <line x1="70" y1="30" x2="70" y2="350" stroke="#6B6862" stroke-width="1.5"/>
+            <text x="375" y="385" text-anchor="middle" font-family="Source Sans 3" font-size="12" fill="#6B6862">Servicios paliativos / 100.000 hab.</text>
+            <text x="25" y="190" text-anchor="middle" font-family="Source Sans 3" font-size="12" fill="#6B6862" transform="rotate(-90 25 190)">Consumo morfina (mg eq / paciente-año)</text>
+            <!-- X ticks -->
+            <text x="70" y="365" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B6862">0</text>
+            <text x="216" y="365" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B6862">0.5</text>
+            <text x="375" y="365" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B6862">1.0</text>
+            <text x="545" y="365" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B6862">1.5</text>
+            <text x="680" y="365" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B6862">2.0</text>
+            <!-- Y ticks -->
+            <text x="60" y="353" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6B6862">0</text>
+            <text x="60" y="291" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6B6862">10</text>
+            <text x="60" y="227" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6B6862">20</text>
+            <text x="60" y="163" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6B6862">30</text>
+            <text x="60" y="99" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6B6862">40</text>
+            <text x="60" y="35" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6B6862">50</text>
+            <!-- Gridlines -->
+            <line x1="70" y1="290" x2="680" y2="290" stroke="#F0E6D2" stroke-width="1"/>
+            <line x1="70" y1="226" x2="680" y2="226" stroke="#F0E6D2" stroke-width="1"/>
+            <line x1="70" y1="162" x2="680" y2="162" stroke="#F0E6D2" stroke-width="1"/>
+            <line x1="70" y1="98" x2="680" y2="98" stroke="#F0E6D2" stroke-width="1"/>
+          </g>
+          <!-- Aggregated group will be injected by JS -->
+          <g id="aggregatedGroup"></g>
+          <!-- Individual group will be injected by JS -->
+          <g id="individualGroup" style="display:none"></g>
+        </svg>
+        <p class="scatter-caption">Cada círculo grande representa un departamento. Cada punto pequeño (vista individual) representa un paciente.</p>
+
+        <div class="correlation-display">
+          <div class="corr-card aggregated">
+            <div class="label">Correlación entre departamentos</div>
+            <div class="value" id="aggCorr">r = —</div>
+          </div>
+          <div class="corr-card individual" id="indCorrCard" style="display:none">
+            <div class="label">Dentro de cada departamento</div>
+            <div class="value" id="indCorr">sin correlación</div>
+            <div class="detail" style="font-size:11px;color:var(--gris-medio);margin-top:4px;font-style:italic">La variable "servicios" es departamental — no varía entre pacientes del mismo depto</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout amber">
+        <h4>Primer vistazo — ¿qué vemos?</h4>
+        <p>A nivel departamental la correlación es <strong>fuerte y positiva</strong>: más servicios por habitante, más consumo promedio de morfina. Pero esto NO nos dice nada todavía sobre lo que pasa dentro de cada departamento. Pasemos al paso siguiente.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(3)">Mirar dentro de los departamentos →</button>
+    </section>
+
+    <!-- PASO 3: Individual distribution inspector -->
+    <section class="step locked" id="step-3" data-step="3">
+      <h2><span class="step-number">3</span><span class="step-title">Mirar dentro de cada departamento</span></h2>
+      <p class="step-intro">Cada departamento tiene 10 pacientes ficticios. Seleccionen un departamento y observen la distribución real de consumo individual.</p>
+
+      <div class="dept-inspector">
+        <h4>Inspector de departamentos</h4>
+        <div class="dept-selector" id="deptSelector">
+          <button data-dept="Guajira" onclick="inspectDept('Guajira')">La Guajira</button>
+          <button data-dept="Tolima" onclick="inspectDept('Tolima')">Tolima</button>
+          <button data-dept="Valle" onclick="inspectDept('Valle')">Valle del Cauca</button>
+          <button data-dept="Antioquia" onclick="inspectDept('Antioquia')">Antioquia</button>
+          <button data-dept="Bogota" onclick="inspectDept('Bogota')">Bogotá D.C.</button>
+        </div>
+
+        <div class="dept-detail">
+          <div>
+            <svg class="dept-dist-svg" id="deptDistSvg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <g id="deptDistAxes">
+                <line x1="40" y1="190" x2="380" y2="190" stroke="#6B6862" stroke-width="1"/>
+                <line x1="40" y1="20" x2="40" y2="190" stroke="#6B6862" stroke-width="1"/>
+                <text x="210" y="210" text-anchor="middle" font-family="Source Sans 3" font-size="11" fill="#6B6862">Pacientes (ordenados)</text>
+                <text x="15" y="110" text-anchor="middle" font-family="Source Sans 3" font-size="11" fill="#6B6862" transform="rotate(-90 15 110)">mg equivalente morfina / año</text>
+              </g>
+              <g id="deptDistData"></g>
+              <line id="deptAvgLine" x1="40" y1="100" x2="380" y2="100" stroke="#D4922B" stroke-width="1.5" stroke-dasharray="4,3" style="display:none"/>
+              <text id="deptAvgLabel" x="380" y="96" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#D4922B" style="display:none">promedio</text>
+            </svg>
+          </div>
+
+          <div class="dept-stats" id="deptStats">
+            <div class="stat-card">
+              <div class="label">Instrucción</div>
+              <div class="value" style="font-size:14px;font-family:'Source Sans 3',sans-serif">Seleccionen un departamento</div>
+              <div class="detail">Verán los 10 pacientes individuales</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout alert">
+        <h4>La falacia en acción</h4>
+        <p>Miren Guajira: el promedio departamental es 4 mg/paciente-año. Pero 7 de 10 pacientes reciben 0, y 3 reciben entre 12 y 15 mg. El promedio <strong>no describe a ninguno</strong>. La correlación departamental no autoriza a decir nada sobre don Aurelio.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(4)">Resolver el ejercicio paso a paso →</button>
+    </section>
+
+    <!-- PASO 4: Worked exercise -->
+    <section class="step locked" id="step-4" data-step="4">
+      <h2><span class="step-number">4</span><span class="step-title">Ejercicio trabajado — don Aurelio en La Guajira</span></h2>
+      <p class="step-intro">Cinco preguntas que decomponen la falacia. Lean cada una, hagan la cuenta mentalmente, luego descubran la respuesta.</p>
+
+      <div class="worked-exercise">
+        <h4>De promedios a personas</h4>
+
+        <div class="exercise-step">
+          <div class="num">1</div>
+          <div class="content">
+            <div class="q">Si La Guajira tiene consumo promedio de 4 mg equivalente por paciente-año, ¿cuánto recibe don Aurelio?</div>
+            <div class="a">
+              <strong>Respuesta incorrecta (falacia ecológica):</strong> "4 mg, como todos."<br>
+              <strong>Respuesta correcta:</strong> No lo sabemos. El promedio es una abstracción departamental. En La Guajira la distribución es bimodal: 7 de 10 pacientes reciben 0 mg, y 3 reciben entre 12 y 15 mg. El "4" no describe a nadie — es un artefacto matemático. Don Aurelio, como Wayúu rural, tiene altísima probabilidad de estar en el grupo de los 7 que reciben 0.
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-step">
+          <div class="num">2</div>
+          <div class="content">
+            <div class="q">La correlación r ≈ 0.95 entre servicios y consumo a nivel departamental, ¿qué justifica concluir?</div>
+            <div class="a">
+              A nivel poblacional: que los departamentos con más servicios tienen, en promedio, mayor consumo (r ≈ 0.98 en este ejercicio). Eso es útil para política pública. <strong>No autoriza concluir:</strong> que un paciente individual consuma más porque vive en un departamento con más servicios — la distribución puede ser muy desigual.
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-step">
+          <div class="num">3</div>
+          <div class="content">
+            <div class="q">En Guajira, 7 de 10 pacientes reciben 0 mg y 3 reciben 12, 13 y 15 mg. ¿Cuál es el promedio?</div>
+            <div class="math">Promedio = (0×7 + 12 + 13 + 15) / 10 = 40/10 = 4.0 mg/paciente-año</div>
+            <div class="a">El promedio "4" es matemáticamente correcto — pero <em>descriptivamente falso</em> de cada paciente. Ninguno recibe 4. O reciben 0 o reciben entre 12 y 15. El agregado oculta la distribución.</div>
+          </div>
+        </div>
+
+        <div class="exercise-step">
+          <div class="num">4</div>
+          <div class="content">
+            <div class="q">¿En qué se parece esto a la paradoja de Simpson? ¿En qué se diferencia?</div>
+            <div class="a">
+              <strong>Se parece en:</strong> ambas enseñan que los agregados pueden mentir sobre los individuos.<br>
+              <strong>Se diferencian en:</strong> Simpson requiere una variable de estratificación confusora que invierte la asociación. La ecológica opera por cambio de unidad de análisis — no requiere confusor oculto, basta la heterogeneidad interna.
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-step">
+          <div class="num">5</div>
+          <div class="content">
+            <div class="q">¿Qué diseño necesitaríamos para saber si don Aurelio recibe morfina o no?</div>
+            <div class="a">
+              Un diseño con datos individuales: una serie de casos (¿cuántos Wayúu reciben opioides?), un transversal (¿qué proporción de pacientes paliativos en Guajira accede a morfina?), o una cohorte (¿cómo evoluciona el acceso a lo largo del tiempo?). <strong>El ecológico sirve para políticas — no para don Aurelio.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout terracota">
+        <h4>¿Cuándo SÍ es útil un estudio ecológico?</h4>
+        <p>Cuando la pregunta es poblacional, no individual. "¿Tiene impacto la política X a nivel país?" "¿Qué países con mayor PIB consumen más opioides médicos?" (Knaul et al., 2018 funciona así). Para evaluar intervenciones poblacionales, el ecológico es apropiado. Para saber qué le pasa a una persona, no.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(5)">Cerrar con bitácora y rúbrica →</button>
+    </section>
+
+    <!-- PASO 5: Bitácora + Rúbrica -->
+    <section class="step locked" id="step-5" data-step="5">
+      <h2><span class="step-number">5</span><span class="step-title">Bitácora y rúbrica</span></h2>
+      <p class="step-intro">Esta es la última estación. Dos entradas de bitácora, revisión de rúbrica, y terminan su recorrido por Sesión 6.</p>
+
+      <div class="bitacora">
+        <h4>Conexión entre Sesión 5 y Sesión 6</h4>
+        <p>En una frase precisa, <strong>¿cómo conectan la paradoja de Simpson (Sesión 5) con la falacia ecológica (hoy)?</strong> No digan que son iguales. Nombren la semejanza y la diferencia.</p>
+        <textarea id="bit-conexion" placeholder="Simpson y la ecológica se parecen en... pero se diferencian en..."></textarea>
+      </div>
+
+      <div class="bitacora">
+        <h4>Síntesis de Sesión 6</h4>
+        <p>Ya recorrieron las cuatro estaciones. <strong>¿Cuál fue el momento que más les movió algo — intelectualmente o emocionalmente — y por qué?</strong></p>
+        <textarea id="bit-cierre" placeholder="El momento que más me movió fue... porque..."></textarea>
+      </div>
+
+      <div class="rubric">
+        <h4>Rúbrica Estación 4 (2 puntos)</h4>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">Criterio</th>
+              <th style="width:24%">Logrado (0.5)</th>
+              <th style="width:24%">En desarrollo (0.3)</th>
+              <th style="width:24%">No logrado (0.1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="criterion">Interpretación del diagrama de dispersión</td>
+              <td>Identifica la correlación agregada y reconoce sus límites</td>
+              <td>Identifica la correlación sin reconocer límites</td>
+              <td>Interpretación errónea</td>
+            </tr>
+            <tr>
+              <td class="criterion">Identificación de la falacia</td>
+              <td>Verifica con los datos individuales que la correlación agregada no se sostiene</td>
+              <td>Nombra la falacia sin verificación numérica</td>
+              <td>No identifica la falacia</td>
+            </tr>
+            <tr>
+              <td class="criterion">Distinción ecológica / Simpson</td>
+              <td>Articula que son mecanismos distintos con ejemplo</td>
+              <td>Las nombra como iguales</td>
+              <td>No las relaciona</td>
+            </tr>
+            <tr>
+              <td class="criterion">Bitácora</td>
+              <td>Conecta Sesión 5 con Sesión 6 en una línea precisa</td>
+              <td>Conexión débil</td>
+              <td>Sin entrada</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="closing-ribbon">
+        <p>"No se trata solo de saber qué diseño usar. Se trata de escuchar la pregunta que cada persona enferma trae consigo, y elegir el método que menos traiciona esa pregunta."</p>
+      </div>
+
+      <div class="final-actions">
+        <button class="action-btn ghost" onclick="window.print()">🖨 Imprimir mi bitácora</button>
+        <button class="action-btn primary" onclick="alert('¡Felicitaciones! Han terminado el recorrido de las cuatro estaciones. Nos vemos en la plenaria de cierre.')">He terminado Sesión 6 ✓</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:var(--gris-medio);font-size:12px;font-style:italic">
+    Epidemiología del Cuidado Paliativo · UAN · Maestría en Cuidados Paliativos · Sesión 6 — 24 abril 2026
+  </footer>
+</div>
+
+<script>
+// =================================================
+// STEP UNLOCKING
+// =================================================
+let currentStep = 1;
+const totalSteps = 5;
+
+function unlockStep(n){
+  const step = document.getElementById('step-'+n);
+  if(!step) return;
+  step.classList.remove('locked');
+  currentStep = Math.max(currentStep, n);
+  updateProgress();
+  step.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function updateProgress(){
+  const pct = (currentStep / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = currentStep + ' / ' + totalSteps + ' pasos';
+}
+updateProgress();
+
+// =================================================
+// DEPARTMENTAL DATA (ilustrativos - [DATO POR VERIFICAR])
+// =================================================
+const depts = [
+  {key:'Guajira',name:'La Guajira',services:0.1,consumoAvg:4,color:'#8A3F1F',
+   individual:[0,0,0,0,0,0,0,12,13,15]},
+  {key:'Tolima',name:'Tolima',services:0.3,consumoAvg:12,color:'#A03E2B',
+   individual:[0,0,0,0,0,8,15,25,35,37]},
+  {key:'Valle',name:'Valle del Cauca',services:0.9,consumoAvg:29,color:'#B5532A',
+   individual:[0,0,5,18,25,32,40,50,60,60]},
+  {key:'Antioquia',name:'Antioquia',services:1.2,consumoAvg:38,color:'#D4785A',
+   individual:[0,0,15,25,35,40,50,60,70,85]},
+  {key:'Bogota',name:'Bogotá D.C.',services:1.8,consumoAvg:45,color:'#D4922B',
+   individual:[0,5,15,30,40,55,65,75,90,75]}
+];
+
+// Verify averages computed from individual data closely match consumoAvg
+// (This is a pedagogical dataset, not real — verified by JS)
+depts.forEach(d => {
+  const computed = d.individual.reduce((a,b)=>a+b,0)/d.individual.length;
+  d.consumoAvgComputed = computed;
+});
+
+// =================================================
+// SCATTER PLOT (aggregated + individual views)
+// =================================================
+const svgW = 700, svgH = 400;
+const xMin = 0, xMax = 2.0;
+const yMin = 0, yMax = 50;
+// Plot area
+const plotL = 70, plotR = 680, plotT = 30, plotB = 350;
+
+function xScale(v){ return plotL + (v - xMin) / (xMax - xMin) * (plotR - plotL); }
+function yScale(v){ return plotB - (v - yMin) / (yMax - yMin) * (plotB - plotT); }
+
+// Pearson correlation
+function pearson(xs, ys){
+  const n = xs.length;
+  const mx = xs.reduce((a,b)=>a+b,0)/n;
+  const my = ys.reduce((a,b)=>a+b,0)/n;
+  let num=0, dx2=0, dy2=0;
+  for(let i=0;i<n;i++){
+    num += (xs[i]-mx)*(ys[i]-my);
+    dx2 += (xs[i]-mx)**2;
+    dy2 += (ys[i]-my)**2;
+  }
+  const den = Math.sqrt(dx2*dy2);
+  return den === 0 ? 0 : num/den;
+}
+
+// Render aggregated dots + regression line
+function renderAggregated(){
+  const group = document.getElementById('aggregatedGroup');
+  group.innerHTML = '';
+  const xs = depts.map(d => d.services);
+  const ys = depts.map(d => d.consumoAvg);
+  const r = pearson(xs, ys);
+  document.getElementById('aggCorr').textContent = 'r = ' + r.toFixed(2);
+
+  // Regression line
+  const n = xs.length;
+  const mx = xs.reduce((a,b)=>a+b,0)/n;
+  const my = ys.reduce((a,b)=>a+b,0)/n;
+  let num=0, den=0;
+  for(let i=0;i<n;i++){ num += (xs[i]-mx)*(ys[i]-my); den += (xs[i]-mx)**2; }
+  const slope = num/den;
+  const intercept = my - slope*mx;
+  const x1 = xMin, y1 = slope*x1 + intercept;
+  const x2 = xMax, y2 = slope*x2 + intercept;
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1', xScale(x1));
+  line.setAttribute('y1', yScale(y1));
+  line.setAttribute('x2', xScale(x2));
+  line.setAttribute('y2', yScale(y2));
+  line.setAttribute('stroke', '#D4922B');
+  line.setAttribute('stroke-width', '2');
+  line.setAttribute('stroke-dasharray', '6,4');
+  group.appendChild(line);
+
+  // Dots
+  depts.forEach(d => {
+    const cx = xScale(d.services);
+    const cy = yScale(d.consumoAvg);
+    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx', cx);
+    circle.setAttribute('cy', cy);
+    circle.setAttribute('r', 16);
+    circle.setAttribute('fill', d.color);
+    circle.setAttribute('opacity', 0.85);
+    circle.setAttribute('stroke', '#FFFFFF');
+    circle.setAttribute('stroke-width', 2);
+    group.appendChild(circle);
+    const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x', cx);
+    label.setAttribute('y', cy + 4);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('font-family', 'Source Sans 3');
+    label.setAttribute('font-size', '10');
+    label.setAttribute('font-weight', '600');
+    label.setAttribute('fill', '#FFFFFF');
+    label.textContent = d.key.slice(0,3);
+    group.appendChild(label);
+    // Name label below
+    const name = document.createElementNS('http://www.w3.org/2000/svg','text');
+    name.setAttribute('x', cx);
+    name.setAttribute('y', cy + 30);
+    name.setAttribute('text-anchor', 'middle');
+    name.setAttribute('font-family', 'Source Sans 3');
+    name.setAttribute('font-size', '10');
+    name.setAttribute('fill', '#2C2A26');
+    name.textContent = d.name.length > 12 ? d.key : d.name;
+    group.appendChild(name);
+  });
+}
+
+// Render individual points (all patients of all departments at their dept x)
+function renderIndividual(){
+  const group = document.getElementById('individualGroup');
+  group.innerHTML = '';
+  const allIndCorrs = [];
+
+  depts.forEach(d => {
+    // Jitter x slightly for each patient so they don't all stack
+    const patients = d.individual;
+    const deptX = d.services;
+    // Build xs and ys for within-dept correlation (but all patients have the same services-per-hab)
+    // So within-dept correlation by services is 0 by definition. Instead we compute the spread.
+    // For pedagogy, we'll compute Pearson correlation of (jitter, consumo) which is near 0 — showing no within-dept relationship.
+    const jitters = patients.map((_,i) => (i - patients.length/2) * 0.015);
+    const xs = jitters.map(j => deptX + j);
+    const ys = patients.slice();
+    const r = pearson(xs, ys);
+    allIndCorrs.push(r);
+
+    patients.forEach((val, i) => {
+      const cx = xScale(xs[i]);
+      const cy = yScale(val);
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx', cx);
+      dot.setAttribute('cy', cy);
+      dot.setAttribute('r', 3.5);
+      dot.setAttribute('fill', d.color);
+      dot.setAttribute('opacity', 0.7);
+      group.appendChild(dot);
+    });
+  });
+
+  // Mean within-dept correlation is not meaningful because services is a dept-level variable
+  // Instead, we report the dispersion (range) to show the heterogeneity that the aggregate hides
+  // Already set statically in HTML — no JS update needed for the individual card value
+}
+
+function setView(view){
+  const buttons = document.querySelectorAll('.view-toggle button');
+  buttons.forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const agg = document.getElementById('aggregatedGroup');
+  const ind = document.getElementById('individualGroup');
+  const indCard = document.getElementById('indCorrCard');
+  if(view === 'aggregated'){
+    agg.style.display = '';
+    ind.style.display = 'none';
+    indCard.style.display = 'none';
+  } else if(view === 'individual'){
+    agg.style.display = 'none';
+    ind.style.display = '';
+    indCard.style.display = '';
+  } else {
+    agg.style.display = '';
+    ind.style.display = '';
+    indCard.style.display = '';
+  }
+}
+
+renderAggregated();
+renderIndividual();
+
+// =================================================
+// DEPARTMENT INSPECTOR
+// =================================================
+function inspectDept(key){
+  const d = depts.find(x => x.key === key);
+  if(!d) return;
+
+  // Activate button
+  document.querySelectorAll('.dept-selector button').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.dept-selector button[data-dept="${key}"]`).classList.add('active');
+
+  // Plot individual distribution - sorted
+  const sorted = d.individual.slice().sort((a,b) => a-b);
+  const svg = document.getElementById('deptDistSvg');
+  const data = document.getElementById('deptDistData');
+  data.innerHTML = '';
+
+  const plotW = 340, plotStart = 40;
+  const barW = plotW / sorted.length - 4;
+  const maxY = 100;
+  const plotHeight = 170;
+  const baseline = 190;
+
+  sorted.forEach((val, i) => {
+    const x = plotStart + i * (plotW / sorted.length);
+    const h = (val / maxY) * plotHeight;
+    const y = baseline - h;
+    const bar = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    bar.setAttribute('x', x + 2);
+    bar.setAttribute('y', y);
+    bar.setAttribute('width', barW);
+    bar.setAttribute('height', val > 0 ? h : 2);
+    bar.setAttribute('fill', val === 0 ? '#CCCCCC' : d.color);
+    bar.setAttribute('rx', 2);
+    data.appendChild(bar);
+    // Value label
+    const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x', x + 2 + barW/2);
+    label.setAttribute('y', val > 5 ? y - 3 : baseline - 3);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('font-family', 'JetBrains Mono');
+    label.setAttribute('font-size', '9');
+    label.setAttribute('fill', val > 5 ? d.color : '#6B6862');
+    label.setAttribute('font-weight', '600');
+    label.textContent = val;
+    data.appendChild(label);
+  });
+
+  // Average line
+  const avgLine = document.getElementById('deptAvgLine');
+  const avgLabel = document.getElementById('deptAvgLabel');
+  const avgY = baseline - (d.consumoAvgComputed / maxY) * plotHeight;
+  avgLine.setAttribute('y1', avgY);
+  avgLine.setAttribute('y2', avgY);
+  avgLine.style.display = '';
+  avgLabel.setAttribute('y', avgY - 3);
+  avgLabel.textContent = `promedio = ${d.consumoAvgComputed.toFixed(1)}`;
+  avgLabel.style.display = '';
+
+  // Stats
+  const zeros = d.individual.filter(v => v === 0).length;
+  const maxVal = Math.max(...d.individual);
+  const median = sorted[Math.floor(sorted.length/2)];
+  const stats = document.getElementById('deptStats');
+  stats.innerHTML = `
+    <div class="stat-card">
+      <div class="label">Promedio departamental</div>
+      <div class="value">${d.consumoAvgComputed.toFixed(1)} mg</div>
+      <div class="detail">Dato usado en el scatter agregado</div>
+    </div>
+    <div class="stat-card" style="border-left-color:var(--rojo-alerta)">
+      <div class="label">Pacientes con 0 mg</div>
+      <div class="value" style="color:var(--rojo-alerta)">${zeros} de 10</div>
+      <div class="detail">${(zeros/10*100).toFixed(0)}% sin acceso</div>
+    </div>
+    <div class="stat-card" style="border-left-color:var(--verde-ok)">
+      <div class="label">Máximo individual</div>
+      <div class="value" style="color:var(--verde-ok)">${maxVal} mg</div>
+      <div class="detail">Paciente con mayor acceso</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Mediana</div>
+      <div class="value">${median} mg</div>
+      <div class="detail">${median === 0 ? 'La mitad recibe 0' : 'Valor central'}</div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

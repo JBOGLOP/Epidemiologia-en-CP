@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramienta CARE — Reporte de Caso en Cuidados Paliativos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracota:#b85a3e;
+  --terracota-oscuro:#8a3f28;
+  --terracota-claro:#d4826a;
+  --arena:#f2e6d4;
+  --arena-clara:#faf4e8;
+  --arena-oscura:#e0cfb4;
+  --salvia:#8aa185;
+  --salvia-oscuro:#5d7558;
+  --salvia-claro:#b5c4b0;
+  --ambar:#d4a147;
+  --ambar-oscuro:#a87e2e;
+  --tinta:#2b2420;
+  --tinta-suave:#4a3f36;
+  --papel:#fdfaf4;
+  --linea:#d9c9ae;
+  --sombra:rgba(139, 80, 50, 0.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Source Sans 3', sans-serif;
+  background:var(--papel);
+  color:var(--tinta);
+  line-height:1.6;
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(184,90,62,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(138,161,133,0.05) 0%, transparent 50%);
+}
+
+/* === ENCABEZADO === */
+.encabezado{
+  background:linear-gradient(135deg, var(--terracota) 0%, var(--terracota-oscuro) 100%);
+  color:var(--papel);
+  padding:2.5rem 2rem 3.5rem;
+  position:relative;
+  overflow:hidden;
+}
+
+.encabezado::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  right:-10%;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle, rgba(212,161,71,0.25) 0%, transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.encabezado::after{
+  content:'CARE';
+  position:absolute;
+  bottom:-40px;
+  right:20px;
+  font-family:'Crimson Pro', serif;
+  font-size:14rem;
+  font-weight:700;
+  color:rgba(253,250,244,0.05);
+  letter-spacing:-0.05em;
+  line-height:1;
+  pointer-events:none;
+}
+
+.contenedor-encabezado{
+  max-width:1100px;
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+
+.kicker{
+  font-family:'Source Sans 3', sans-serif;
+  font-size:0.85rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--ambar);
+  font-weight:500;
+  margin-bottom:0.8rem;
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+}
+
+.kicker::before{
+  content:'';
+  display:inline-block;
+  width:30px;
+  height:1px;
+  background:var(--ambar);
+}
+
+.titulo-principal{
+  font-family:'Crimson Pro', serif;
+  font-size:clamp(2.2rem, 5vw, 3.4rem);
+  font-weight:600;
+  line-height:1.1;
+  margin-bottom:1rem;
+  max-width:800px;
+}
+
+.subtitulo{
+  font-family:'Crimson Pro', serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:1.2rem;
+  opacity:0.92;
+  max-width:700px;
+}
+
+.meta-curso{
+  margin-top:2rem;
+  display:flex;
+  gap:2rem;
+  flex-wrap:wrap;
+  font-size:0.85rem;
+  opacity:0.9;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(253,250,244,0.2);
+}
+
+.meta-curso span strong{
+  color:var(--ambar);
+  font-weight:600;
+}
+
+/* === CUERPO PRINCIPAL === */
+.cuerpo{
+  max-width:1100px;
+  margin:-2rem auto 0;
+  padding:0 2rem 4rem;
+  position:relative;
+  z-index:3;
+}
+
+/* === PANEL DE ESTADO === */
+.panel-estado{
+  background:var(--papel);
+  border:1px solid var(--linea);
+  border-radius:4px;
+  padding:1.75rem 2rem;
+  margin-bottom:2rem;
+  box-shadow:0 4px 20px var(--sombra);
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:2rem;
+  align-items:center;
+}
+
+@media (max-width:700px){
+  .panel-estado{grid-template-columns:1fr}
+}
+
+.progreso-etiqueta{
+  font-size:0.75rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--salvia-oscuro);
+  font-weight:600;
+  margin-bottom:0.5rem;
+}
+
+.progreso-numeros{
+  font-family:'Crimson Pro', serif;
+  font-size:2rem;
+  font-weight:600;
+  color:var(--terracota);
+  line-height:1;
+  margin-bottom:0.8rem;
+}
+
+.progreso-numeros .denominador{
+  color:var(--tinta-suave);
+  font-weight:400;
+  opacity:0.6;
+}
+
+.barra-progreso{
+  height:6px;
+  background:var(--arena);
+  border-radius:3px;
+  overflow:hidden;
+  position:relative;
+}
+
+.barra-progreso-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--salvia) 0%, var(--ambar) 50%, var(--terracota) 100%);
+  width:0%;
+  transition:width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius:3px;
+}
+
+.acciones{
+  display:flex;
+  gap:0.75rem;
+  flex-wrap:wrap;
+}
+
+.btn{
+  font-family:'Source Sans 3', sans-serif;
+  font-size:0.85rem;
+  font-weight:600;
+  letter-spacing:0.05em;
+  padding:0.7rem 1.2rem;
+  border:1px solid var(--linea);
+  background:var(--papel);
+  color:var(--tinta);
+  cursor:pointer;
+  transition:all 0.2s ease;
+  border-radius:2px;
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+}
+
+.btn:hover{
+  background:var(--arena);
+  border-color:var(--terracota);
+  color:var(--terracota);
+  transform:translateY(-1px);
+}
+
+.btn-principal{
+  background:var(--terracota);
+  color:var(--papel);
+  border-color:var(--terracota);
+}
+
+.btn-principal:hover{
+  background:var(--terracota-oscuro);
+  color:var(--papel);
+  border-color:var(--terracota-oscuro);
+}
+
+.btn-danger:hover{
+  background:#fdf0e6;
+  border-color:var(--terracota);
+  color:var(--terracota);
+}
+
+/* === INSTRUCCIONES === */
+.instrucciones{
+  background:linear-gradient(135deg, var(--arena-clara) 0%, var(--arena) 100%);
+  border-left:4px solid var(--salvia);
+  padding:1.75rem 2rem;
+  margin-bottom:2.5rem;
+  border-radius:0 4px 4px 0;
+}
+
+.instrucciones h3{
+  font-family:'Crimson Pro', serif;
+  font-size:1.3rem;
+  font-weight:600;
+  color:var(--salvia-oscuro);
+  margin-bottom:0.75rem;
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+}
+
+.instrucciones h3::before{
+  content:'❋';
+  color:var(--ambar);
+  font-size:1.5rem;
+}
+
+.instrucciones p{
+  color:var(--tinta-suave);
+  font-size:0.95rem;
+  max-width:900px;
+}
+
+.instrucciones p + p{margin-top:0.6rem}
+
+/* === CHECKLIST === */
+.checklist{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+
+.item{
+  background:var(--papel);
+  border:1px solid var(--linea);
+  border-left:4px solid var(--arena-oscura);
+  border-radius:2px;
+  overflow:hidden;
+  transition:all 0.3s ease;
+  box-shadow:0 2px 8px rgba(139,80,50,0.05);
+}
+
+.item.completo{
+  border-left-color:var(--salvia);
+  background:linear-gradient(90deg, rgba(138,161,133,0.03) 0%, var(--papel) 30%);
+}
+
+.item.distintivo{
+  border-left-color:var(--ambar);
+}
+
+.item.distintivo.completo{
+  border-left-color:var(--salvia);
+}
+
+.item.expandido{
+  box-shadow:0 8px 30px rgba(139,80,50,0.12);
+}
+
+.item-cabecera{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  gap:1rem;
+  align-items:center;
+  padding:1.25rem 1.5rem;
+  cursor:pointer;
+  user-select:none;
+  transition:background 0.2s ease;
+}
+
+.item-cabecera:hover{
+  background:var(--arena-clara);
+}
+
+.numero-item{
+  font-family:'Crimson Pro', serif;
+  font-size:1.6rem;
+  font-weight:600;
+  color:var(--terracota);
+  min-width:40px;
+  text-align:center;
+  line-height:1;
+}
+
+.item.completo .numero-item{
+  color:var(--salvia-oscuro);
+}
+
+.info-item h3{
+  font-family:'Crimson Pro', serif;
+  font-size:1.25rem;
+  font-weight:600;
+  color:var(--tinta);
+  line-height:1.3;
+  margin-bottom:0.2rem;
+}
+
+.info-item .subtitulo-item{
+  font-size:0.85rem;
+  color:var(--tinta-suave);
+  font-style:italic;
+}
+
+.badge-distintivo{
+  display:inline-block;
+  background:var(--ambar);
+  color:var(--papel);
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  padding:0.2rem 0.6rem;
+  border-radius:2px;
+  margin-left:0.5rem;
+  font-weight:700;
+  vertical-align:middle;
+}
+
+.estado-item{
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:0.8rem;
+  color:var(--tinta-suave);
+  font-weight:500;
+}
+
+.indicador-estado{
+  width:20px;
+  height:20px;
+  border:2px solid var(--linea);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all 0.3s ease;
+  background:var(--papel);
+}
+
+.item.completo .indicador-estado{
+  background:var(--salvia);
+  border-color:var(--salvia);
+}
+
+.item.completo .indicador-estado::after{
+  content:'✓';
+  color:var(--papel);
+  font-size:0.8rem;
+  font-weight:bold;
+}
+
+.flecha{
+  color:var(--tinta-suave);
+  transition:transform 0.3s ease;
+  font-size:1.2rem;
+}
+
+.item.expandido .flecha{
+  transform:rotate(180deg);
+}
+
+.item-contenido{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease;
+}
+
+.item.expandido .item-contenido{
+  max-height:2500px;
+}
+
+.item-contenido-interior{
+  padding:0 1.5rem 1.5rem;
+  border-top:1px solid var(--arena);
+  padding-top:1.5rem;
+}
+
+.explicacion{
+  background:var(--arena-clara);
+  border-left:3px solid var(--terracota-claro);
+  padding:1rem 1.25rem;
+  margin-bottom:1.25rem;
+  border-radius:0 2px 2px 0;
+  font-size:0.9rem;
+  color:var(--tinta-suave);
+}
+
+.explicacion strong{
+  color:var(--terracota-oscuro);
+  font-weight:600;
+}
+
+.ejemplo-paliativo{
+  background:rgba(138,161,133,0.08);
+  border:1px dashed var(--salvia);
+  padding:1rem 1.25rem;
+  margin-bottom:1.25rem;
+  border-radius:2px;
+  font-size:0.88rem;
+  font-style:italic;
+  color:var(--salvia-oscuro);
+}
+
+.ejemplo-paliativo strong{
+  font-style:normal;
+  color:var(--salvia-oscuro);
+}
+
+.subitems{
+  margin-bottom:1.25rem;
+}
+
+.subitems-titulo{
+  font-size:0.75rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--tinta-suave);
+  font-weight:600;
+  margin-bottom:0.6rem;
+}
+
+.subitem{
+  display:flex;
+  align-items:flex-start;
+  gap:0.6rem;
+  padding:0.45rem 0;
+  font-size:0.88rem;
+  color:var(--tinta-suave);
+  cursor:pointer;
+  transition:color 0.2s ease;
+}
+
+.subitem:hover{color:var(--terracota)}
+
+.subitem input[type="checkbox"]{
+  margin-top:0.35rem;
+  accent-color:var(--salvia);
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.subitem.marcado{
+  color:var(--salvia-oscuro);
+  text-decoration:line-through;
+  text-decoration-color:var(--salvia-claro);
+  text-decoration-thickness:1px;
+}
+
+.editor-label{
+  font-size:0.75rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--tinta-suave);
+  font-weight:600;
+  margin-bottom:0.5rem;
+  display:block;
+}
+
+.editor{
+  width:100%;
+  min-height:120px;
+  font-family:'Source Sans 3', sans-serif;
+  font-size:0.95rem;
+  color:var(--tinta);
+  padding:0.9rem 1rem;
+  border:1px solid var(--linea);
+  border-radius:2px;
+  background:var(--papel);
+  resize:vertical;
+  line-height:1.6;
+  transition:border-color 0.2s ease;
+}
+
+.editor:focus{
+  outline:none;
+  border-color:var(--terracota);
+  box-shadow:0 0 0 3px rgba(184,90,62,0.08);
+}
+
+.editor::placeholder{
+  color:var(--tinta-suave);
+  opacity:0.5;
+  font-style:italic;
+}
+
+.contador-palabras{
+  text-align:right;
+  font-size:0.75rem;
+  color:var(--tinta-suave);
+  margin-top:0.4rem;
+  font-variant-numeric:tabular-nums;
+}
+
+/* === SECCIÓN ÉTICA === */
+.nota-etica{
+  background:linear-gradient(135deg, rgba(184,90,62,0.05) 0%, rgba(212,161,71,0.08) 100%);
+  border:1px solid var(--terracota-claro);
+  padding:1.75rem 2rem;
+  border-radius:4px;
+  margin:2.5rem 0;
+}
+
+.nota-etica h3{
+  font-family:'Crimson Pro', serif;
+  font-size:1.3rem;
+  font-weight:600;
+  color:var(--terracota-oscuro);
+  margin-bottom:0.75rem;
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+}
+
+.nota-etica h3::before{content:'⚖'}
+
+.nota-etica p{
+  font-size:0.9rem;
+  color:var(--tinta-suave);
+  line-height:1.65;
+}
+
+.nota-etica ul{
+  margin-top:0.75rem;
+  padding-left:1.5rem;
+  font-size:0.88rem;
+  color:var(--tinta-suave);
+}
+
+.nota-etica ul li{margin-bottom:0.3rem}
+
+/* === PIE === */
+.pie{
+  text-align:center;
+  padding:2rem 0 0;
+  margin-top:2rem;
+  border-top:1px solid var(--linea);
+  font-size:0.8rem;
+  color:var(--tinta-suave);
+  line-height:1.5;
+}
+
+.pie strong{color:var(--terracota-oscuro)}
+
+/* === MODAL EXPORTAR === */
+.modal-fondo{
+  position:fixed;
+  inset:0;
+  background:rgba(43,36,32,0.6);
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  padding:2rem;
+}
+
+.modal-fondo.activo{display:flex}
+
+.modal{
+  background:var(--papel);
+  max-width:700px;
+  width:100%;
+  max-height:85vh;
+  overflow-y:auto;
+  padding:2rem 2.5rem;
+  border-radius:4px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+  position:relative;
+  border:1px solid var(--linea);
+}
+
+.modal h2{
+  font-family:'Crimson Pro', serif;
+  font-size:1.6rem;
+  color:var(--terracota);
+  margin-bottom:0.5rem;
+}
+
+.modal p.subtitulo-modal{
+  font-family:'Crimson Pro', serif;
+  font-style:italic;
+  color:var(--tinta-suave);
+  margin-bottom:1.5rem;
+  font-size:0.95rem;
+}
+
+.cerrar-modal{
+  position:absolute;
+  top:1rem;
+  right:1.2rem;
+  background:none;
+  border:none;
+  font-size:1.5rem;
+  color:var(--tinta-suave);
+  cursor:pointer;
+  padding:0.3rem 0.6rem;
+  border-radius:2px;
+  transition:all 0.2s ease;
+}
+
+.cerrar-modal:hover{
+  background:var(--arena);
+  color:var(--terracota);
+}
+
+.vista-previa{
+  background:var(--arena-clara);
+  border:1px solid var(--linea);
+  padding:1.5rem;
+  border-radius:2px;
+  font-size:0.85rem;
+  line-height:1.7;
+  max-height:400px;
+  overflow-y:auto;
+  white-space:pre-wrap;
+  font-family:'Source Sans 3', monospace;
+  color:var(--tinta);
+}
+
+.acciones-modal{
+  display:flex;
+  gap:0.75rem;
+  margin-top:1.5rem;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+}
+
+/* === NOTIFICACIÓN === */
+.notificacion{
+  position:fixed;
+  bottom:2rem;
+  right:2rem;
+  background:var(--salvia-oscuro);
+  color:var(--papel);
+  padding:1rem 1.5rem;
+  border-radius:2px;
+  font-size:0.9rem;
+  font-weight:500;
+  box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  transform:translateY(100px);
+  opacity:0;
+  transition:all 0.3s ease;
+  z-index:2000;
+  max-width:320px;
+}
+
+.notificacion.activo{
+  transform:translateY(0);
+  opacity:1;
+}
+
+/* === RESPONSIVE === */
+@media (max-width:768px){
+  .encabezado{padding:2rem 1.5rem 3rem}
+  .cuerpo{padding:0 1.5rem 3rem}
+  .item-cabecera{
+    grid-template-columns:auto 1fr auto;
+    padding:1rem 1rem;
+    gap:0.75rem;
+  }
+  .estado-item span:not(.indicador-estado){display:none}
+  .numero-item{font-size:1.4rem}
+  .info-item h3{font-size:1.1rem}
+  .modal{padding:1.5rem}
+}
+
+@media print{
+  .encabezado::after, .acciones, .btn, .modal-fondo, .notificacion{display:none !important}
+  .item-contenido{max-height:none !important}
+  .item{break-inside:avoid; box-shadow:none; border:1px solid #999}
+  body{background:white}
+}
+</style>
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor-encabezado">
+    <div class="kicker">Herramienta metodológica · Sesión 6</div>
+    <h1 class="titulo-principal">Checklist CARE para Reporte de Caso</h1>
+    <p class="subtitulo">Guía estructurada de 13 ítems para documentar casos clínicos en cuidados paliativos con rigor, transparencia y respeto por la narrativa del paciente.</p>
+    <div class="meta-curso">
+      <span><strong>Asignatura:</strong> Epidemiología del Cuidado Paliativo</span>
+      <span><strong>Maestría en Cuidados Paliativos</strong></span>
+      <span><strong>Facultad de Enfermería — UAN</strong></span>
+    </div>
+  </div>
+</header>
+
+<main class="cuerpo">
+
+  <section class="panel-estado">
+    <div>
+      <div class="progreso-etiqueta">Progreso del reporte</div>
+      <div class="progreso-numeros"><span id="items-completos">0</span><span class="denominador">/13 ítems</span></div>
+      <div class="barra-progreso"><div class="barra-progreso-fill" id="barra-progreso"></div></div>
+    </div>
+    <div class="acciones">
+      <button class="btn" onclick="expandirTodos()">Abrir todos</button>
+      <button class="btn" onclick="colapsarTodos()">Cerrar todos</button>
+      <button class="btn btn-principal" onclick="abrirExportar()">Exportar reporte</button>
+      <button class="btn btn-danger" onclick="reiniciar()">Reiniciar</button>
+    </div>
+  </section>
+
+  <section class="instrucciones">
+    <h3>Cómo usar esta herramienta</h3>
+    <p>Cada ítem del checklist CARE se ha desplegado con su <strong>propósito metodológico</strong>, los <strong>subítems verificables</strong> y un <strong>ejemplo contextualizado</strong> en cuidados paliativos — algunos anclados en el caso de María Luisa. Marca los subítems a medida que los cumplas y utiliza el editor para registrar tu contenido.</p>
+    <p>Al terminar, exporta el reporte completo como borrador de trabajo. Este documento es un <em>andamio</em>, no un sustituto de la lectura de Gagnier et al. (2013) y Riley et al. (2017).</p>
+  </section>
+
+  <section class="checklist" id="checklist"></section>
+
+  <section class="nota-etica">
+    <h3>Consideraciones éticas y de confidencialidad</h3>
+    <p>Todo reporte de caso en cuidados paliativos requiere un cuidado ético reforzado. La fragilidad del paciente, la proximidad de la muerte y la carga emocional del entorno familiar obligan a una protección especial:</p>
+    <ul>
+      <li>Obtén consentimiento informado del paciente cuando sea posible; si el paciente ha fallecido, de su representante legal o familiar autorizado.</li>
+      <li>Desidentifica rigurosamente: elimina nombres, fechas precisas, identificadores geográficos específicos y cualquier combinación de datos que permita reidentificación.</li>
+      <li>Respeta la <strong>Resolución 8430 de 1993</strong> del Ministerio de Salud de Colombia y la declaración de Helsinki.</li>
+      <li>Considera la aprobación del Comité de Ética en Investigación correspondiente antes de la publicación.</li>
+      <li>Recuerda: las personas atendidas en cuidados paliativos son personas <em>vulnerabilizadas</em> por condiciones estructurales — la publicación de su caso debe servir al reconocimiento de esas condiciones, no solo al interés académico.</li>
+    </ul>
+  </section>
+
+  <div class="pie">
+    <p><strong>Referencias metodológicas:</strong></p>
+    <p>Gagnier, J. J., Kienle, G., Altman, D. G., Moher, D., Sox, H., Riley, D., & CARE Group (2013). The CARE guidelines: consensus-based clinical case reporting guideline development. <em>Journal of Clinical Epidemiology, 67</em>(1), 46–51.</p>
+    <p>Riley, D. S., Barber, M. S., Kienle, G. S., et al. (2017). CARE guidelines for case reports: explanation and elaboration document. <em>Journal of Clinical Epidemiology, 89</em>, 218–235.</p>
+    <p style="margin-top:1rem">Herramienta desarrollada para el curso Epidemiología del Cuidado Paliativo · Prof. Jorge W. Bogoya López · UAN 2026</p>
+  </div>
+</main>
+
+<div class="modal-fondo" id="modal-exportar">
+  <div class="modal">
+    <button class="cerrar-modal" onclick="cerrarExportar()">✕</button>
+    <h2>Vista previa del reporte</h2>
+    <p class="subtitulo-modal">Borrador estructurado según la guía CARE — revísalo y expórtalo</p>
+    <div class="vista-previa" id="vista-previa"></div>
+    <div class="acciones-modal">
+      <button class="btn" onclick="copiarAlPortapapeles()">Copiar al portapapeles</button>
+      <button class="btn btn-principal" onclick="descargarTexto()">Descargar como .txt</button>
+    </div>
+  </div>
+</div>
+
+<div class="notificacion" id="notificacion"></div>
+
+<script>
+// === DATOS DE LOS 13 ÍTEMS CARE ===
+const itemsCARE = [
+  {
+    n: 1,
+    titulo: "Título",
+    subtitulo: 'Incluir las palabras "reporte de caso" y el fenómeno clínico principal',
+    distintivo: false,
+    explicacion: "El título debe permitir al lector identificar inmediatamente que se trata de un reporte de caso y cuál es el fenómeno central. Evita títulos genéricos. Un buen título anticipa la relevancia clínica y el aporte singular del caso.",
+    subitems: [
+      'Las palabras "reporte de caso" o "case report" aparecen en el título',
+      "El fenómeno clínico principal está explícito (síntoma, diagnóstico, intervención)",
+      "El contexto asistencial es identificable (paliativo, domiciliario, hospitalario)",
+      "El título es específico, no genérico"
+    ],
+    ejemplo: "Reporte de caso: trayectoria de cuidado paliativo ausente en mujer rural con cáncer cervicouterino avanzado fallecida en domicilio sin registro en el Sistema General de Seguridad Social en Salud",
+    placeholder: "Escribe aquí el título de tu reporte de caso..."
+  },
+  {
+    n: 2,
+    titulo: "Palabras clave",
+    subtitulo: "De 2 a 5 términos que faciliten la indexación y recuperación del artículo",
+    distintivo: false,
+    explicacion: "Las palabras clave permiten que otros investigadores encuentren tu reporte. Usa términos MeSH cuando sea posible. En cuidados paliativos, considera combinar términos clínicos con términos de contexto asistencial y territorial.",
+    subitems: [
+      "Entre 2 y 5 palabras clave seleccionadas",
+      'La expresión "reporte de caso" o "case report" está incluida',
+      "Al menos un término MeSH reconocido",
+      "Al menos una palabra clave contextual (población, territorio, sistema)"
+    ],
+    ejemplo: "Cuidados paliativos; cáncer cervicouterino; acceso a servicios de salud; mujer rural; Colombia; reporte de caso",
+    placeholder: "Escribe aquí tus palabras clave, separadas por punto y coma..."
+  },
+  {
+    n: 3,
+    titulo: "Resumen (abstract estructurado)",
+    subtitulo: "Síntesis breve que recoja introducción, presentación clínica y conclusiones",
+    distintivo: false,
+    explicacion: "El resumen debe seguir una estructura clara: introducción breve (por qué importa este caso), presentación clínica sintética, intervenciones y desenlaces principales, y conclusión con el aprendizaje. Extensión habitual: 200–300 palabras. No incluyas citas bibliográficas en el resumen.",
+    subitems: [
+      "Introducción que contextualiza la relevancia del caso",
+      "Presentación clínica del paciente con datos esenciales",
+      "Intervenciones realizadas y desenlaces observados",
+      "Conclusión con el aporte del caso a la literatura",
+      "Extensión apropiada (200–300 palabras)"
+    ],
+    ejemplo: "Introducción: La cobertura de cuidados paliativos en zonas rurales colombianas presenta brechas documentadas por el OCCP. Presentamos el caso de una mujer con cáncer avanzado que no accedió a cuidados paliativos formales. Caso clínico: Mujer de 54 años, residente en zona rural del Tolima, diagnosticada con cáncer cervicouterino estadio IVA. Pese a múltiples consultas, nunca fue referida a servicios paliativos. Falleció en domicilio sin registro en RIPS. Conclusión: Este caso ilustra la cascada de necesidad paliativa no satisfecha en Colombia rural y plantea la necesidad de rutas de acceso territorial.",
+    placeholder: "Escribe aquí tu resumen estructurado..."
+  },
+  {
+    n: 4,
+    titulo: "Introducción",
+    subtitulo: "Contextualización del caso en la literatura existente",
+    distintivo: false,
+    explicacion: "La introducción responde a la pregunta: ¿por qué este caso merece ser publicado? Debe ubicar el caso en la literatura relevante (epidemiológica, clínica o de política pública), identificar la brecha de conocimiento que el caso contribuye a iluminar, y anticipar el aporte del reporte. Extensión breve: 1 o 2 párrafos.",
+    subitems: [
+      "Contexto epidemiológico del fenómeno documentado con cifras",
+      "Brecha de conocimiento o práctica identificada",
+      "Referencias bibliográficas pertinentes y actuales",
+      "Justificación clara de por qué el caso es publicable",
+      "Anticipación del aporte principal del reporte"
+    ],
+    ejemplo: "En Colombia, el 70% de las personas con necesidad de cuidados paliativos no accede a estos servicios (OCCP, 2023). La brecha es mayor en zonas rurales, donde la densidad de equipos paliativos es inferior a un equipo por 100 000 habitantes. El caso de María Luisa ilustra no solo la ausencia de servicios, sino la invisibilidad estadística de quienes mueren fuera del sistema formal.",
+    placeholder: "Escribe aquí la introducción de tu reporte de caso..."
+  },
+  {
+    n: 5,
+    titulo: "Información del paciente",
+    subtitulo: "Datos demográficos y clínicos esenciales, con rigurosa desidentificación",
+    distintivo: false,
+    explicacion: "Presenta los datos demográficos relevantes (edad, sexo, lugar de residencia a nivel general, ocupación cuando aporte), antecedentes médicos significativos y preocupaciones principales que motivaron la consulta inicial o el registro del caso. La desidentificación debe ser rigurosa: no incluyas nombres, fechas precisas, números de historia clínica ni datos combinables que permitan reidentificación.",
+    subitems: [
+      "Edad y sexo del paciente",
+      "Contexto sociodemográfico relevante (sin identificadores específicos)",
+      "Antecedentes médicos pertinentes",
+      "Preocupación principal o motivo del registro",
+      "Desidentificación verificada (sin nombres, fechas exactas, ni datos combinables)"
+    ],
+    ejemplo: "Mujer de 54 años, residente en zona rural del centro de Colombia, agricultora, con afiliación al régimen subsidiado. Antecedentes de tres gestaciones a término, sin controles citológicos durante más de una década. No refería comorbilidades previas al diagnóstico actual.",
+    placeholder: "Escribe aquí la información desidentificada del paciente..."
+  },
+  {
+    n: 6,
+    titulo: "Hallazgos clínicos",
+    subtitulo: "Examen físico, síntomas y signos relevantes al momento de la presentación",
+    distintivo: false,
+    explicacion: "Describe los hallazgos del examen físico inicial y las manifestaciones clínicas que el paciente presentaba. En cuidados paliativos, esto incluye no solo signos vitales y examen segmentario, sino también carga sintomática (ESAS-r), estado funcional (PPS, Karnofsky) y hallazgos psicoemocionales y familiares. La descripción debe ser concisa pero suficiente para reconstruir el estado clínico.",
+    subitems: [
+      "Examen físico documentado de manera sistemática",
+      "Síntomas principales descritos con intensidad y duración",
+      "Estado funcional evaluado con escala reconocida (PPS, Karnofsky, ECOG)",
+      "Carga sintomática valorada con instrumento validado (ESAS-r, IPOS)",
+      "Dimensión psicoemocional y familiar documentada"
+    ],
+    ejemplo: "A la primera evaluación domiciliaria: caquexia marcada (pérdida de 18 kg en 4 meses), dolor pélvico irradiado a miembros inferiores EVA 8/10, PPS 40%, sangrado vaginal crónico de bajo volumen. ESAS-r reveló dolor, fatiga y angustia como síntomas predominantes. La cuidadora principal (hija) reportaba agotamiento severo y ausencia de soporte externo.",
+    placeholder: "Escribe aquí los hallazgos clínicos relevantes..."
+  },
+  {
+    n: 7,
+    titulo: "Cronología (timeline)",
+    subtitulo: "Organización temporal de eventos, intervenciones y desenlaces",
+    distintivo: true,
+    explicacion: "Este es uno de los dos ítems distintivos de CARE frente a otras guías. Exige organizar visualmente (tabla, línea de tiempo) la secuencia temporal de eventos desde el inicio de síntomas hasta el desenlace, pasando por consultas, diagnósticos, tratamientos y respuestas. La cronología es un ejercicio analítico: obliga a identificar puntos críticos de la trayectoria y momentos clave de decisión o inflexión.",
+    subitems: [
+      "Formato visual claro (tabla o diagrama temporal)",
+      "Fechas o períodos indicados sin identificadores personales (ej. mes -6, mes 0, mes +2)",
+      "Eventos clínicos significativos registrados en orden",
+      "Intervenciones y decisiones terapéuticas documentadas",
+      "Puntos de inflexión o hitos de la trayectoria identificados"
+    ],
+    ejemplo: "Mes -14: sangrado vaginal intermitente, consulta a promotora de salud. Mes -12: consulta médica rural, remisión a ginecología. Mes -8: diagnóstico de cáncer cervicouterino estadio IVA. Mes -6: inicio de radioterapia interrumpida por dificultades de transporte. Mes -3: abandono de tratamiento curativo. Mes -1: primera valoración domiciliaria informal por promotora. Mes 0: fallecimiento en domicilio sin contacto previo con equipo paliativo formal.",
+    placeholder: "Escribe aquí la cronología del caso..."
+  },
+  {
+    n: 8,
+    titulo: "Evaluación diagnóstica",
+    subtitulo: "Pruebas diagnósticas realizadas, razonamiento clínico y diagnóstico final",
+    distintivo: false,
+    explicacion: "Documenta las pruebas diagnósticas realizadas con sus resultados relevantes, el razonamiento clínico que llevó al diagnóstico definitivo, y —cuando corresponda— los diagnósticos diferenciales considerados y descartados. En cuidados paliativos, este apartado también puede incluir el proceso de identificación de necesidades paliativas (NECPAL, SPICT) y la evaluación pronóstica.",
+    subitems: [
+      "Pruebas diagnósticas enumeradas con resultados clave",
+      "Razonamiento clínico explicitado",
+      "Diagnósticos diferenciales considerados",
+      "Diagnóstico definitivo establecido",
+      "Identificación formal de necesidades paliativas (si aplica)"
+    ],
+    ejemplo: "Diagnóstico histopatológico: carcinoma epidermoide de cérvix poco diferenciado. Estadificación FIGO IVA confirmada por resonancia magnética pélvica. Identificación de necesidades paliativas con NECPAL CCOMS-ICO 4.0: positivo por pregunta sorpresa, demanda implícita de la familia, síntomas refractarios y progresión documentada. Pronóstico estimado por criterios funcionales: menos de 3 meses.",
+    placeholder: "Escribe aquí la evaluación diagnóstica..."
+  },
+  {
+    n: 9,
+    titulo: "Intervenciones terapéuticas",
+    subtitulo: "Tratamientos administrados, dosis, duración y modificaciones",
+    distintivo: false,
+    explicacion: "Describe con precisión las intervenciones realizadas: farmacológicas (principio activo, dosis, vía, frecuencia), no farmacológicas, psicosociales, espirituales, de soporte familiar y de coordinación asistencial. Registra las modificaciones terapéuticas y su justificación. En cuidados paliativos, incluye intervenciones sobre el entorno del paciente y la familia.",
+    subitems: [
+      "Intervenciones farmacológicas con dosis, vía y frecuencia",
+      "Intervenciones no farmacológicas descritas",
+      "Soporte psicosocial y espiritual documentado",
+      "Intervenciones dirigidas al cuidador familiar",
+      "Modificaciones terapéuticas justificadas",
+      "Coordinación interinstitucional si aplica"
+    ],
+    ejemplo: "En ausencia de equipo paliativo formal, una enfermera del centro de salud local realizó tres visitas domiciliarias informales durante las últimas tres semanas. Se orientó a la familia en manejo básico del dolor con analgesia disponible en el primer nivel, sin acceso a opioides mayores. Apoyo espiritual provisto por líder religiosa comunitaria. No se realizó coordinación formal con la EPS por ausencia de ruta establecida.",
+    placeholder: "Escribe aquí las intervenciones terapéuticas..."
+  },
+  {
+    n: 10,
+    titulo: "Seguimiento y desenlaces",
+    subtitulo: "Evolución clínica, desenlaces finales y eventos adversos",
+    distintivo: false,
+    explicacion: "Documenta el curso clínico posterior a las intervenciones: respuesta terapéutica, evolución de síntomas, modificaciones del estado funcional, aparición de eventos adversos o complicaciones. Registra el desenlace final (estabilización, progresión, muerte) y —cuando sea posible— la valoración de calidad de muerte o satisfacción con el cuidado. En cuidados paliativos, el desenlace incluye la experiencia del proceso de muerte y el duelo anticipatorio/inicial del entorno.",
+    subitems: [
+      "Evolución clínica descrita con hitos objetivos",
+      "Desenlace final documentado (estabilización, progresión, muerte)",
+      "Eventos adversos o complicaciones reportados",
+      "Valoración de la calidad del proceso final (si aplica)",
+      "Impacto en el entorno familiar documentado"
+    ],
+    ejemplo: "La paciente falleció en su domicilio, rodeada de su hija y nietos, tras 36 horas de disminución progresiva del nivel de conciencia. La familia reportó dolor mal controlado las últimas 48 horas por ausencia de analgésicos potentes. No se emitió certificado de defunción en las primeras 72 horas por distancia al centro de salud. El caso no fue registrado en RIPS en ningún momento del proceso paliativo.",
+    placeholder: "Escribe aquí el seguimiento y desenlaces..."
+  },
+  {
+    n: 11,
+    titulo: "Discusión",
+    subtitulo: "Análisis crítico del caso en el marco de la literatura y sus implicaciones",
+    distintivo: false,
+    explicacion: "La discusión es el corazón argumentativo del reporte. Analiza el caso a la luz de la literatura existente: ¿confirma, amplía o cuestiona lo publicado? Identifica las fortalezas y limitaciones del caso como fuente de evidencia. Discute las implicaciones para la práctica clínica, la política pública o la investigación futura. Evita afirmaciones causales que el diseño no permite.",
+    subitems: [
+      "Análisis del caso en contexto de la literatura citada",
+      "Fortalezas del reporte identificadas",
+      "Limitaciones del diseño reconocidas explícitamente",
+      "Implicaciones clínicas discutidas",
+      "Implicaciones para política pública (cuando aplique)",
+      "Hipótesis generadas para investigación futura",
+      "Sin afirmaciones causales indebidas"
+    ],
+    ejemplo: "Este caso ilustra de manera concreta la cascada de necesidad paliativa no satisfecha descrita por Knaul et al. (2018): carga de enfermedad existente, necesidad estimada no registrada, cobertura ausente, acceso nulo y calidad de muerte deficiente. Las limitaciones son inherentes a un diseño n=1: no permite inferir prevalencia ni establecer causalidad. Sin embargo, como señalan Sánchez-Cárdenas et al. respecto al contexto colombiano, la acumulación de casos similares documentados con rigor puede ser base para reformas regulatorias sobre rutas de acceso paliativo territorial.",
+    placeholder: "Escribe aquí la discusión del caso..."
+  },
+  {
+    n: 12,
+    titulo: "Perspectiva del paciente",
+    subtitulo: "La voz del paciente o su representante, en sus propias palabras",
+    distintivo: true,
+    explicacion: "Este es el segundo ítem distintivo de CARE. Siempre que sea posible, el reporte debe incluir la perspectiva del paciente sobre su experiencia: el significado atribuido a la enfermedad, la experiencia del cuidado recibido, sus preocupaciones y esperanzas. Cuando el paciente ha fallecido, puede recogerse la perspectiva del cuidador principal con consentimiento explícito. Esta sección dignifica el relato: el paciente deja de ser objeto para convertirse en sujeto del reporte.",
+    subitems: [
+      "Perspectiva del paciente o representante incluida",
+      "Voz preservada en primera persona cuando posible",
+      "Significado subjetivo de la enfermedad o cuidado documentado",
+      "Preocupaciones y expectativas registradas",
+      "Consentimiento explícito para incluir esta perspectiva"
+    ],
+    ejemplo: "La hija y cuidadora principal relató, en entrevista posterior con consentimiento: «Mi mamá nunca entendió por qué le dieron citas tan lejos. Decía que ella iba a morir igual, que para qué tanto viaje. Lo que más le dolió no fue la enfermedad, fue sentir que nadie la estaba viendo realmente. Cuando vino la enfermera del pueblo por primera vez, fue la primera vez que alguien le preguntó cómo se sentía, no qué le dolía.»",
+    placeholder: "Escribe aquí la perspectiva del paciente o su representante..."
+  },
+  {
+    n: 13,
+    titulo: "Consentimiento informado",
+    subtitulo: "Declaración explícita de la obtención del consentimiento para publicar",
+    distintivo: false,
+    explicacion: "Debe incluirse una declaración explícita de que se obtuvo el consentimiento informado del paciente o, en caso de fallecimiento o incapacidad, del representante legal. Especifica el tipo de consentimiento (verbal, escrito), quién lo otorgó, y si hubo revisión por un Comité de Ética en Investigación. En cuidados paliativos, la obtención de consentimiento requiere sensibilidad: el paciente vulnerabilizado no debe sentir presión para autorizar.",
+    subitems: [
+      "Declaración explícita de consentimiento informado",
+      "Identificación del otorgante (paciente o representante)",
+      "Tipo de consentimiento especificado (verbal, escrito)",
+      "Aprobación por Comité de Ética cuando aplique",
+      "Cumplimiento con Resolución 8430/1993 y Declaración de Helsinki"
+    ],
+    ejemplo: "Se obtuvo consentimiento informado escrito de la hija mayor, cuidadora principal y representante legal de la paciente fallecida, para la publicación del caso anonimizado con fines académicos. El protocolo fue avalado por el Comité de Ética en Investigación de la Universidad Antonio Nariño (acta N° [DATO POR VERIFICAR]). Se cumplieron las disposiciones de la Resolución 8430 de 1993 del Ministerio de Salud de Colombia y los principios de la Declaración de Helsinki.",
+    placeholder: "Escribe aquí la declaración de consentimiento informado..."
+  }
+];
+
+// === ESTADO ===
+let estado = {
+  items: itemsCARE.map(item => ({
+    subitems: item.subitems.map(() => false),
+    texto: ''
+  }))
+};
+
+// === PERSISTENCIA EN MEMORIA ===
+// Nota: no se usa localStorage por restricciones del entorno. El estado persiste durante la sesión.
+
+// === RENDERIZADO ===
+function renderizar() {
+  const cont = document.getElementById('checklist');
+  cont.innerHTML = '';
+
+  itemsCARE.forEach((item, i) => {
+    const completo = itemCompleto(i);
+    const div = document.createElement('div');
+    div.className = 'item' + (completo ? ' completo' : '') + (item.distintivo ? ' distintivo' : '');
+    div.id = 'item-' + i;
+
+    div.innerHTML = `
+      <div class="item-cabecera" onclick="alternarItem(${i})">
+        <div class="numero-item">${item.n}</div>
+        <div class="info-item">
+          <h3>${item.titulo}${item.distintivo ? '<span class="badge-distintivo">Distintivo CARE</span>' : ''}</h3>
+          <p class="subtitulo-item">${item.subtitulo}</p>
+        </div>
+        <div class="estado-item">
+          <div class="indicador-estado"></div>
+          <span>${completo ? 'Completo' : 'Pendiente'}</span>
+        </div>
+        <span class="flecha">▾</span>
+      </div>
+      <div class="item-contenido">
+        <div class="item-contenido-interior">
+          <div class="explicacion"><strong>Propósito metodológico:</strong> ${item.explicacion}</div>
+          <div class="subitems">
+            <div class="subitems-titulo">Verificación de cumplimiento</div>
+            ${item.subitems.map((sub, j) => `
+              <label class="subitem ${estado.items[i].subitems[j] ? 'marcado' : ''}" onclick="event.stopPropagation()">
+                <input type="checkbox" ${estado.items[i].subitems[j] ? 'checked' : ''} onchange="alternarSubitem(${i},${j})">
+                <span>${sub}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="ejemplo-paliativo"><strong>Ejemplo contextualizado en cuidados paliativos:</strong><br>${item.ejemplo}</div>
+          <label class="editor-label">Tu redacción</label>
+          <textarea class="editor" placeholder="${item.placeholder}" oninput="actualizarTexto(${i}, this.value)" onclick="event.stopPropagation()">${estado.items[i].texto}</textarea>
+          <div class="contador-palabras" id="contador-${i}">0 palabras</div>
+        </div>
+      </div>
+    `;
+    cont.appendChild(div);
+
+    actualizarContador(i);
+  });
+
+  actualizarProgreso();
+}
+
+function itemCompleto(i) {
+  const todosSubitems = estado.items[i].subitems.every(s => s);
+  const tieneTexto = estado.items[i].texto.trim().length > 0;
+  return todosSubitems && tieneTexto;
+}
+
+function alternarItem(i) {
+  const item = document.getElementById('item-' + i);
+  item.classList.toggle('expandido');
+}
+
+function alternarSubitem(i, j) {
+  estado.items[i].subitems[j] = !estado.items[i].subitems[j];
+  renderizarItem(i);
+  actualizarProgreso();
+}
+
+function actualizarTexto(i, valor) {
+  estado.items[i].texto = valor;
+  actualizarContador(i);
+
+  // Actualizar el estado visual del ítem sin re-renderizar todo
+  const item = document.getElementById('item-' + i);
+  const completo = itemCompleto(i);
+  item.classList.toggle('completo', completo);
+  const estadoSpan = item.querySelector('.estado-item span:last-child');
+  if (estadoSpan) estadoSpan.textContent = completo ? 'Completo' : 'Pendiente';
+
+  actualizarProgreso();
+}
+
+function actualizarContador(i) {
+  const cont = document.getElementById('contador-' + i);
+  if (!cont) return;
+  const texto = estado.items[i].texto.trim();
+  const palabras = texto === '' ? 0 : texto.split(/\s+/).length;
+  cont.textContent = palabras + ' ' + (palabras === 1 ? 'palabra' : 'palabras');
+}
+
+function renderizarItem(i) {
+  const item = document.getElementById('item-' + i);
+  const expandido = item.classList.contains('expandido');
+  const itemData = itemsCARE[i];
+  const completo = itemCompleto(i);
+
+  item.className = 'item' + (completo ? ' completo' : '') + (itemData.distintivo ? ' distintivo' : '') + (expandido ? ' expandido' : '');
+
+  // Actualizar subítems
+  itemData.subitems.forEach((sub, j) => {
+    const labels = item.querySelectorAll('.subitem');
+    if (labels[j]) {
+      labels[j].classList.toggle('marcado', estado.items[i].subitems[j]);
+    }
+  });
+
+  const estadoSpan = item.querySelector('.estado-item span:last-child');
+  if (estadoSpan) estadoSpan.textContent = completo ? 'Completo' : 'Pendiente';
+}
+
+function actualizarProgreso() {
+  const completos = itemsCARE.map((_, i) => itemCompleto(i)).filter(Boolean).length;
+  document.getElementById('items-completos').textContent = completos;
+  const pct = (completos / 13) * 100;
+  document.getElementById('barra-progreso').style.width = pct + '%';
+}
+
+function expandirTodos() {
+  document.querySelectorAll('.item').forEach(i => i.classList.add('expandido'));
+}
+
+function colapsarTodos() {
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('expandido'));
+}
+
+function reiniciar() {
+  if (!confirm('¿Estás seguro? Se perderá todo el contenido ingresado.')) return;
+  estado = {
+    items: itemsCARE.map(item => ({
+      subitems: item.subitems.map(() => false),
+      texto: ''
+    }))
+  };
+  renderizar();
+  mostrarNotificacion('Reporte reiniciado');
+}
+
+// === EXPORTAR ===
+function generarTextoExportacion() {
+  const fecha = new Date().toLocaleDateString('es-CO', {year:'numeric', month:'long', day:'numeric'});
+  let texto = '';
+  texto += '===========================================================\n';
+  texto += '  REPORTE DE CASO — GUÍA CARE\n';
+  texto += '  Epidemiología del Cuidado Paliativo\n';
+  texto += '  Maestría en Cuidados Paliativos · UAN\n';
+  texto += '  Fecha de generación: ' + fecha + '\n';
+  texto += '===========================================================\n\n';
+
+  itemsCARE.forEach((item, i) => {
+    const completo = itemCompleto(i);
+    texto += '-----------------------------------------------------------\n';
+    texto += `ÍTEM ${item.n}. ${item.titulo.toUpperCase()}${item.distintivo ? ' [DISTINTIVO CARE]' : ''}\n`;
+    texto += `Estado: ${completo ? '✓ Completo' : '○ Pendiente'}\n`;
+    texto += '-----------------------------------------------------------\n\n';
+
+    texto += 'Verificación de cumplimiento:\n';
+    item.subitems.forEach((sub, j) => {
+      const marcado = estado.items[i].subitems[j] ? '[x]' : '[ ]';
+      texto += `  ${marcado} ${sub}\n`;
+    });
+    texto += '\n';
+
+    texto += 'Contenido:\n';
+    texto += (estado.items[i].texto.trim() || '[Sin contenido]') + '\n\n';
+  });
+
+  const completos = itemsCARE.map((_, i) => itemCompleto(i)).filter(Boolean).length;
+  texto += '===========================================================\n';
+  texto += `  RESUMEN: ${completos}/13 ítems completos (${Math.round(completos/13*100)}%)\n`;
+  texto += '===========================================================\n\n';
+  texto += 'Referencias metodológicas:\n';
+  texto += '  Gagnier, J. J., et al. (2013). The CARE guidelines. Journal of Clinical Epidemiology, 67(1), 46-51.\n';
+  texto += '  Riley, D. S., et al. (2017). CARE guidelines for case reports: explanation and elaboration. JCE, 89, 218-235.\n';
+
+  return texto;
+}
+
+function abrirExportar() {
+  const texto = generarTextoExportacion();
+  document.getElementById('vista-previa').textContent = texto;
+  document.getElementById('modal-exportar').classList.add('activo');
+}
+
+function cerrarExportar() {
+  document.getElementById('modal-exportar').classList.remove('activo');
+}
+
+function copiarAlPortapapeles() {
+  const texto = generarTextoExportacion();
+  navigator.clipboard.writeText(texto).then(() => {
+    mostrarNotificacion('Reporte copiado al portapapeles');
+  }).catch(() => {
+    // Fallback para navegadores antiguos
+    const ta = document.createElement('textarea');
+    ta.value = texto;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      mostrarNotificacion('Reporte copiado al portapapeles');
+    } catch(e) {
+      mostrarNotificacion('No se pudo copiar; usa la opción de descarga');
+    }
+    document.body.removeChild(ta);
+  });
+}
+
+function descargarTexto() {
+  const texto = generarTextoExportacion();
+  const blob = new Blob([texto], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const fecha = new Date().toISOString().split('T')[0];
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `reporte_CARE_${fecha}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarNotificacion('Reporte descargado');
+}
+
+function mostrarNotificacion(mensaje) {
+  const n = document.getElementById('notificacion');
+  n.textContent = mensaje;
+  n.classList.add('activo');
+  setTimeout(() => n.classList.remove('activo'), 3000);
+}
+
+// Cerrar modal con click afuera
+document.getElementById('modal-exportar').addEventListener('click', e => {
+  if (e.target === e.currentTarget) cerrarExportar();
+});
+
+// Cerrar modal con Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') cerrarExportar();
+});
+
+// Inicializar
+renderizar();
+</script>
+
+</body>
+</html>

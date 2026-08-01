@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemiología del Cuidado Paliativo · Maestría en Cuidados Paliativos · UAN</title>
+<meta name="description" content="Material del curso Epidemiología del Cuidado Paliativo (37542002), Maestría en Cuidados Paliativos, Universidad Antonio Nariño. Semestre 2026-1.">
+<style>
+/* === tokens.css (copia en línea · ver _shared/README.md) ================== */
+:root{
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --shadow-medium:0 6px 20px rgba(45,45,45,.12);
+  --radius:12px; --radius-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier New',monospace;
+  --serif:Georgia,serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0; font-family:var(--sans); color:var(--charcoal);
+  background:var(--crema); line-height:1.6;
+}
+:focus-visible{outline:3px solid var(--terracota); outline-offset:2px}
+a{color:var(--terracota-dark)}
+.envoltura{max-width:64rem; margin:0 auto; padding:0 1.25rem}
+
+/* --- Cabecera ----------------------------------------------------------- */
+.hero{
+  background:linear-gradient(160deg,var(--crema) 0%,var(--salvia-soft) 55%,var(--terracota-soft) 100%);
+  padding:clamp(2.5rem,7vw,4.5rem) 0 clamp(2rem,5vw,3rem);
+  border-bottom:1px solid rgba(45,45,45,.08);
+}
+.hero__eyebrow{
+  font-size:.78rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--terracota-dark); font-weight:700; margin:0 0 .5rem;
+}
+h1{font-size:clamp(1.9rem,5vw,3.1rem); line-height:1.12; letter-spacing:-.02em; margin:0 0 .6rem}
+.hero__sub{font-size:1.05rem; color:var(--gris); max-width:60ch; margin:0}
+.vertebral{
+  font-family:var(--serif); font-style:italic;
+  font-size:clamp(1.05rem,2.4vw,1.45rem); color:var(--terracota-dark);
+  border-left:4px solid var(--terracota); padding:.5em 0 .5em 1.1em;
+  max-width:56ch; margin:1.6rem 0 0;
+}
+.meta{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem}
+.chip{
+  background:var(--blanco); border:1px solid rgba(45,45,45,.1); border-radius:999px;
+  padding:.32rem .9rem; font-size:.84rem; box-shadow:var(--shadow-soft);
+}
+
+/* --- Secciones ---------------------------------------------------------- */
+section{padding:clamp(2rem,5vw,3.25rem) 0}
+h2{font-size:clamp(1.35rem,3vw,1.9rem); margin:0 0 .35rem; color:var(--charcoal)}
+.seccion__intro{color:var(--gris); max-width:64ch; margin:0 0 1.5rem}
+
+/* --- Cascada ------------------------------------------------------------ */
+.cascada{display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}
+.eslabon{
+  background:var(--blanco); border-radius:var(--radius-sm); padding:.85rem .9rem;
+  box-shadow:var(--shadow-soft); border-top:3px solid var(--arena); font-size:.88rem;
+}
+.eslabon strong{display:block; font-size:.72rem; font-family:var(--mono); color:var(--gris); font-weight:400}
+
+/* --- Anclajes ----------------------------------------------------------- */
+.anclajes{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.anclaje{
+  background:var(--blanco); border-radius:var(--radius); padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow-soft); border-left:4px solid var(--salvia);
+}
+.anclaje h3{margin:0 0 .4rem; font-size:1.05rem; color:var(--salvia-dark)}
+.anclaje p{margin:0; font-size:.92rem; color:var(--gris)}
+
+/* --- Unidades y sesiones ------------------------------------------------ */
+.unidad{margin-bottom:2.25rem}
+.unidad__cabeza{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.75rem;
+  padding-bottom:.5rem; margin-bottom:1rem;
+  border-bottom:2px solid var(--u-color,var(--gris-claro));
+}
+.unidad__num{
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:700; color:var(--u-dark,var(--gris));
+}
+.unidad__titulo{font-size:1.15rem; font-weight:700; margin:0}
+.unidad__nota{font-size:.85rem; color:var(--gris); margin-left:auto}
+
+.sesiones{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.sesion{
+  display:flex; flex-direction:column; background:var(--blanco); border-radius:var(--radius);
+  padding:1.1rem 1.25rem; box-shadow:var(--shadow-soft);
+  border-top:3px solid var(--u-color,var(--gris-claro));
+}
+.sesion--pendiente{background:rgba(255,255,255,.55); border-top-style:dashed}
+.sesion__alto{display:flex; align-items:baseline; gap:.6rem; margin-bottom:.15rem}
+.sesion__num{
+  font-family:var(--mono); font-weight:700; font-size:.8rem;
+  color:var(--u-dark,var(--gris)); white-space:nowrap;
+}
+.sesion__fecha{font-size:.78rem; color:var(--gris-claro); margin-left:auto; white-space:nowrap}
+.sesion h3{margin:0 0 .35rem; font-size:1.06rem; line-height:1.3}
+.sesion__tema{font-size:.9rem; color:var(--gris); margin:0 0 .7rem; flex:1}
+.sesion__eslabon{
+  font-size:.75rem; color:var(--u-dark,var(--gris)); font-weight:600;
+  margin:0 0 .7rem; letter-spacing:.02em;
+}
+.enlaces{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:auto}
+.enlace{
+  font-size:.82rem; font-weight:600; text-decoration:none;
+  border:1px solid var(--u-color,var(--gris-claro)); color:var(--u-dark,var(--gris));
+  border-radius:999px; padding:.28rem .8rem; transition:background .15s ease;
+}
+.enlace:hover{background:var(--u-soft,var(--crema))}
+.enlace--principal{background:var(--u-color,var(--gris)); color:var(--blanco); border-color:transparent}
+.enlace--principal:hover{background:var(--u-dark,var(--charcoal))}
+.estado{
+  display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; padding:.16em .6em; border-radius:4px;
+}
+.estado--publicada{background:var(--salvia-soft); color:var(--salvia-dark)}
+.estado--pendiente{background:var(--arena-soft); color:var(--arena-deep)}
+
+/* Color por unidad: el color significa algo, no decora. */
+.u1{--u-color:var(--salvia);    --u-dark:var(--salvia-dark);    --u-soft:var(--salvia-soft)}
+.u2{--u-color:var(--ambar);     --u-dark:var(--ambar-deep);     --u-soft:var(--ambar-soft)}
+.u3{--u-color:var(--terracota); --u-dark:var(--terracota-dark); --u-soft:var(--terracota-soft)}
+.u4{--u-color:var(--arena);     --u-dark:var(--arena-deep);     --u-soft:var(--arena-soft)}
+
+/* --- Aviso -------------------------------------------------------------- */
+.nota{
+  background:var(--blanco); border-left:4px solid var(--arena);
+  border-radius:var(--radius-sm); padding:1rem 1.2rem; box-shadow:var(--shadow-soft);
+  font-size:.92rem; color:var(--gris); max-width:64ch;
+}
+.nota strong{color:var(--charcoal)}
+
+/* --- Pie ---------------------------------------------------------------- */
+footer{
+  background:var(--charcoal); color:var(--crema); margin-top:2rem;
+  padding:2.25rem 0; font-size:.88rem;
+}
+footer a{color:var(--arena-soft)}
+footer p{margin:0 0 .5rem; max-width:64ch}
+.footer__legal{color:var(--gris-claro); font-size:.82rem; margin-top:1rem}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="envoltura">
+    <p class="hero__eyebrow">Universidad Antonio Nariño · Facultad de Enfermería</p>
+    <h1>Epidemiología del Cuidado Paliativo</h1>
+    <p class="hero__sub">
+      Maestría en Cuidados Paliativos · Código 37542002 · 2 créditos · Semestre 2026-1.
+      Material de las sesiones: presentaciones, estaciones de trabajo y tableros en vivo.
+    </p>
+    <p class="vertebral">
+      ¿Qué dice —y qué calla— el panorama epidemiológico sobre las personas
+      que necesitan cuidados paliativos?
+    </p>
+    <div class="meta">
+      <span class="chip">8 encuentros · quincenales · 10:00–12:00</span>
+      <span class="chip">96 horas · 32 presenciales</span>
+      <span class="chip">Aula invertida · aprendizaje activo</span>
+      <span class="chip">Prof. Jorge Wilhelm Bogoya López</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== CASCADA ==================================================== -->
+  <section class="envoltura">
+    <h2>La cascada de necesidad paliativa no satisfecha</h2>
+    <p class="seccion__intro">
+      El modelo conceptual que organiza el semestre. Cada diseño epidemiológico ilumina
+      un eslabón distinto y deja los demás en penumbra: nombrar lo que un enfoque
+      <em>no</em> alcanza a ver es parte del contenido, no un descuido.
+    </p>
+    <div class="cascada">
+      <div class="eslabon"><strong>1</strong> Carga de enfermedad</div>
+      <div class="eslabon"><strong>2</strong> Necesidad estimada</div>
+      <div class="eslabon"><strong>3</strong> Cobertura del sistema</div>
+      <div class="eslabon"><strong>4</strong> Brecha de acceso</div>
+      <div class="eslabon"><strong>5</strong> Calidad del morir</div>
+    </div>
+  </section>
+
+  <!-- ===== ANCLAJES =================================================== -->
+  <section class="envoltura">
+    <h2>Dos personas atraviesan todo el curso</h2>
+    <p class="seccion__intro">
+      No son ejemplos intercambiables: son la estructura del semestre. Cada sesión vuelve
+      sobre ellas desde el diseño epidemiológico que le corresponde.
+    </p>
+    <div class="anclajes">
+      <article class="anclaje">
+        <h3>María Luisa</h3>
+        <p>
+          Mujer rural del Tolima, cáncer de cérvix en estadio avanzado. Falleció en su
+          casa sin contacto formal con el sistema de cuidados paliativos. Su muerte no
+          quedó registrada en RIPS.
+        </p>
+      </article>
+      <article class="anclaje">
+        <h3>Don Aurelio</h3>
+        <p>
+          Hombre wayúu de La Guajira, EPOC GOLD IV. Sin acceso a programas de cuidados
+          paliativos en su departamento, donde no hay servicios disponibles.
+        </p>
+      </article>
+    </div>
+    <p class="nota" style="margin-top:1.25rem">
+      <strong>Personas vulnerabilizadas, no vulnerables.</strong> La vulnerabilidad no es
+      una característica de quien la padece: es algo que se produce estructuralmente. El
+      lenguaje de todo el material sigue este principio.
+    </p>
+  </section>
+
+  <!-- ===== SESIONES =================================================== -->
+  <section class="envoltura">
+    <h2>Las sesiones</h2>
+    <p class="seccion__intro">
+      El semestre se dictó en <strong>8 encuentros</strong>. El material publicado se
+      reorganizó por sesión en julio de 2026; los enlaces antiguos siguen funcionando.
+    </p>
+
+    <!-- ---- Unidad 1 ---- -->
+    <div class="unidad u1">
+      <div class="unidad__cabeza">
+        <span class="unidad__num">Unidad 1</span>
+        <h3 class="unidad__titulo">Epidemiología de los cuidados paliativos</h3>
+        <span class="unidad__nota">Primer corte · 35 %</span>
+      </div>
+      <div class="sesiones">
+
+        <article class="sesion sesion--pendiente">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 1</span>
+            <span class="estado estado--pendiente">por publicar</span>
+            <span class="sesion__fecha">6 feb 2026</span>
+          </div>
+          <h3>Modelos epidemiológicos y componentes causales</h3>
+          <p class="sesion__tema">
+            Introducción a la asignatura. Tríada ecológica, historia natural, red de
+            causalidad y modelo de causas componentes de Rothman.
+          </p>
+          <p class="sesion__eslabon">Eslabón 1 · Carga de enfermedad</p>
+        </article>
+
+        <article class="sesion sesion--pendiente">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 2</span>
+            <span class="estado estado--pendiente">por publicar</span>
+            <span class="sesion__fecha">20 feb 2026</span>
+          </div>
+          <h3>Panorama epidemiológico</h3>
+          <p class="sesion__tema">
+            Transición epidemiológica, carga global de necesidad paliativa, sufrimiento
+            grave relacionado con la salud y el abismo de acceso al alivio del dolor.
+          </p>
+          <p class="sesion__eslabon">Eslabones 1–2 · Carga y necesidad estimada</p>
+        </article>
+
+        <article class="sesion sesion--pendiente">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 3</span>
+            <span class="estado estado--pendiente">por publicar</span>
+            <span class="sesion__fecha">6 mar 2026</span>
+          </div>
+          <h3>Determinantes sociales, APS y enfoque de riesgo</h3>
+          <p class="sesion__tema">
+            Modelo de Dahlgren-Whitehead, gradiente social, equidad frente a igualdad, y
+            la estrategia poblacional de Rose.
+          </p>
+          <p class="sesion__eslabon">Eslabón 4 · Brecha de acceso</p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- Unidad 2 ---- -->
+    <div class="unidad u2">
+      <div class="unidad__cabeza">
+        <span class="unidad__num">Unidad 2</span>
+        <h3 class="unidad__titulo">Análisis de medidas epidemiológicas</h3>
+        <span class="unidad__nota">Segundo corte · 35 %</span>
+      </div>
+      <div class="sesiones">
+
+        <article class="sesion sesion--pendiente">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 4</span>
+            <span class="estado estado--pendiente">por publicar</span>
+            <span class="sesion__fecha">20 mar 2026</span>
+          </div>
+          <h3>Medidas de frecuencia, asociación e impacto</h3>
+          <p class="sesion__tema">
+            Prevalencia e incidencia, persona-tiempo, RR, OR, diferencia de riesgos,
+            riesgo atribuible y fracción atribuible poblacional.
+          </p>
+          <p class="sesion__eslabon">Transversal a toda la cascada</p>
+        </article>
+
+        <article class="sesion sesion--pendiente">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 5</span>
+            <span class="estado estado--pendiente">por publicar</span>
+            <span class="sesion__fecha">10 abr 2026</span>
+          </div>
+          <h3>Indicadores en salud y variables de confusión</h3>
+          <p class="sesion__tema">
+            Ficha técnica de un indicador, confusión frente a mediación y modificación
+            de efecto, estratificación y paradoja de Simpson.
+          </p>
+          <p class="sesion__eslabon">Eslabones 3 y 5 · Cobertura y calidad del morir</p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- Unidad 3 ---- -->
+    <div class="unidad u3">
+      <div class="unidad__cabeza">
+        <span class="unidad__num">Unidad 3</span>
+        <h3 class="unidad__titulo">Análisis crítico de estudios epidemiológicos</h3>
+        <span class="unidad__nota">Segundo y tercer corte</span>
+      </div>
+      <div class="sesiones">
+
+        <article class="sesion">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 6</span>
+            <span class="estado estado--publicada">publicada</span>
+            <span class="sesion__fecha">24 abr 2026</span>
+          </div>
+          <h3>Epidemiología descriptiva</h3>
+          <p class="sesion__tema">
+            Reporte y serie de casos, estudios transversales o de prevalencia, estudios
+            ecológicos y falacia ecológica.
+          </p>
+          <p class="sesion__eslabon">Eslabones 1–2 · Carga y necesidad estimada</p>
+          <div class="enlaces">
+            <a class="enlace enlace--principal" href="sesiones/s06-descriptivos/clase.html">Presentación</a>
+            <a class="enlace" href="sesiones/s06-descriptivos/estudiante.html">Paquete del estudiante</a>
+            <a class="enlace" href="sesiones/s06-descriptivos/estacion-a.html">Estaciones</a>
+            <a class="enlace" href="sesiones/s06-descriptivos/herramienta-care.html">Herramienta CARE</a>
+          </div>
+        </article>
+
+        <article class="sesion">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 7</span>
+            <span class="estado estado--publicada">publicada</span>
+            <span class="sesion__fecha">8 may 2026</span>
+          </div>
+          <h3>Epidemiología analítica</h3>
+          <p class="sesion__tema">
+            Cuatro estaciones rotativas: casos y controles, cohorte prospectiva, cohorte
+            histórica y casos-controles anidados. Cada diseño es una linterna.
+          </p>
+          <p class="sesion__eslabon">Eslabones 2–5 · una estación por eslabón</p>
+          <div class="enlaces">
+            <a class="enlace enlace--principal" href="sesiones/s07-analiticos/clase.html">Presentación</a>
+            <a class="enlace" href="sesiones/s07-analiticos/estacion-a.html">A · Casos y controles</a>
+            <a class="enlace" href="sesiones/s07-analiticos/estacion-b.html">B · Cohorte</a>
+            <a class="enlace" href="sesiones/s07-analiticos/estacion-c.html">C · Cohorte histórica</a>
+            <a class="enlace" href="sesiones/s07-analiticos/estacion-d.html">D · Anidado</a>
+            <a class="enlace" href="sesiones/s07-analiticos/dashboard.html">Tablero</a>
+            <a class="enlace" href="sesiones/s07-analiticos/README.md">Guía</a>
+          </div>
+        </article>
+
+        <article class="sesion">
+          <div class="sesion__alto">
+            <span class="sesion__num">Sesión 8</span>
+            <span class="estado estado--publicada">publicada</span>
+            <span class="sesion__fecha">29 may 2026</span>
+          </div>
+          <h3>Epidemiología experimental y cierre del curso</h3>
+          <p class="sesion__tema">
+            Ensayos clínicos y cuasi-experimentales en cuidados paliativos, con el ensayo
+            ADAPT como caso modelo. Diseño de protocolo con ficha PICO+S.
+          </p>
+          <p class="sesion__eslabon">Encuentro final · incluye el cierre de la Unidad 4</p>
+          <div class="enlaces">
+            <a class="enlace enlace--principal" href="sesiones/s08-experimentales/clase.html">Presentación</a>
+            <a class="enlace" href="sesiones/s08-experimentales/estudiante.html">Ficha PICO+S</a>
+            <a class="enlace" href="sesiones/s08-experimentales/dashboard.html">Tablero</a>
+            <a class="enlace" href="sesiones/s08-experimentales/README.md">Guía</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- Unidad 4 ---- -->
+    <div class="unidad u4">
+      <div class="unidad__cabeza">
+        <span class="unidad__num">Unidad 4</span>
+        <h3 class="unidad__titulo">Programs used in epidemiological studies</h3>
+        <span class="unidad__nota">Tercer corte · 30 %</span>
+      </div>
+      <p class="nota">
+        <strong>Sin sesión propia.</strong> El programador preveía un noveno encuentro
+        para herramientas de análisis (SPSS, Jamovi, Epi Info, R). En la práctica el
+        semestre se cerró en 8 sesiones y esta unidad se cubrió en el encuentro final del
+        29 de mayo, junto con la epidemiología experimental. Se documenta así por
+        fidelidad a lo que ocurrió, no como material faltante.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ===== ESTADO DEL REPOSITORIO ===================================== -->
+  <section class="envoltura">
+    <h2>Estado de la publicación</h2>
+    <p class="nota">
+      Las sesiones 6, 7 y 8 están publicadas. Las sesiones 1 a 5 se dictaron y su
+      material existe, pero aún no se ha migrado ni homologado al estándar del curso;
+      aparecen como <em>por publicar</em> mientras tanto.
+      <br><br>
+      <strong>Sobre los datos:</strong> las cifras ilustrativas van rotuladas como
+      <em>didáctico</em> y las no confirmadas contra fuente primaria, como
+      <em>dato por verificar</em>. Ningún formulario del curso recoge datos
+      identificables de pacientes: los estudiantes trabajan siempre con casos
+      anonimizados.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p><strong>Epidemiología del Cuidado Paliativo</strong> · 37542002 · Plan 2377</p>
+    <p>
+      Maestría en Cuidados Paliativos · Facultad de Enfermería ·
+      <a href="https://www.uan.edu.co">Universidad Antonio Nariño</a>
+    </p>
+    <p>Docente: Jorge Wilhelm Bogoya López · Semestre 2026-1</p>
+    <p class="footer__legal">
+      Material docente de acceso abierto. Las obras de terceros citadas en el curso no se
+      redistribuyen aquí: se referencian en APA 7 con su DOI o enlace al editor.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

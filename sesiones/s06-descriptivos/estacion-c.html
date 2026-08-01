@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación 3 — La fotografía y sus ángulos muertos · Sesión 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracota:#B5532A;
+  --terracota-dark:#8A3F1F;
+  --terracota-light:#D4785A;
+  --arena:#F0E6D2;
+  --arena-light:#F9F5EC;
+  --arena-ultra:#FCFAF4;
+  --salvia:#7B9A7E;
+  --salvia-dark:#4F6B52;
+  --salvia-light:#A8C0AA;
+  --ambar:#D4922B;
+  --ambar-light:#FBE8C4;
+  --rojo-alerta:#A03E2B;
+  --verde-ok:#5A8A5F;
+  --gris-texto:#2C2A26;
+  --gris-medio:#6B6862;
+  --gris-claro:#CCCCCC;
+  --blanco:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Source Sans 3',-apple-system,sans-serif;
+  background:var(--arena-light);
+  color:var(--gris-texto);
+  font-size:16px;line-height:1.6;
+  min-height:100vh;
+  padding:24px 12px 60px;
+}
+.container{max-width:980px;margin:0 auto}
+
+/* Header */
+.station-header{
+  background:linear-gradient(135deg,var(--ambar) 0%,#B8781F 100%);
+  color:var(--blanco);
+  padding:28px 36px;border-radius:12px 12px 0 0;
+  position:relative;overflow:hidden;
+}
+.station-header::after{
+  content:"E3";position:absolute;right:36px;top:50%;
+  transform:translateY(-50%);font-family:'Crimson Pro',serif;
+  font-size:120px;font-weight:700;opacity:0.14;line-height:1;
+}
+.station-header .kicker{
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  opacity:.9;margin-bottom:8px;font-weight:600;
+}
+.station-header h1{
+  font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;
+  line-height:1.15;margin-bottom:10px;
+}
+.station-header .meta{
+  font-size:14px;opacity:.95;display:flex;gap:24px;flex-wrap:wrap;
+  margin-top:14px;
+}
+
+/* Progress */
+.progress-wrapper{background:var(--arena);padding:14px 36px}
+.progress-track{
+  height:8px;background:var(--arena-ultra);border-radius:4px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--ambar),var(--terracota));
+  width:0%;transition:width .4s ease;border-radius:4px;
+}
+.progress-label{
+  display:flex;justify-content:space-between;font-size:12px;
+  color:var(--gris-medio);margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* Steps */
+.steps{background:var(--blanco);padding:32px 40px 40px;border-radius:0 0 12px 12px}
+.step{
+  padding-bottom:32px;margin-bottom:32px;
+  border-bottom:1px dashed var(--arena);
+}
+.step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.step.locked{opacity:.35;pointer-events:none;filter:grayscale(.4)}
+.step-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--ambar);color:var(--blanco);
+  font-family:'Crimson Pro',serif;font-weight:700;font-size:18px;
+  margin-right:14px;vertical-align:middle;
+}
+.step-title{
+  font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;
+  color:var(--terracota-dark);display:inline-block;vertical-align:middle;
+  line-height:1.2;
+}
+.step-intro{
+  color:var(--gris-medio);font-size:15px;margin:10px 0 18px;
+  padding-left:48px;
+}
+
+/* Callouts */
+.callout{
+  padding:16px 22px;border-radius:8px;margin:14px 0;
+  border-left:4px solid var(--salvia);
+  background:var(--arena-ultra);
+}
+.callout.amber{
+  border-left-color:var(--ambar);
+  background:var(--ambar-light);
+}
+.callout.alert{
+  border-left-color:var(--rojo-alerta);
+  background:rgba(160,62,43,.06);
+}
+.callout h4{
+  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.callout.amber h4{color:var(--terracota-dark)}
+.callout.alert h4{color:var(--rojo-alerta)}
+.callout p{font-size:14px;margin-bottom:6px}
+.callout p:last-child{margin-bottom:0}
+
+/* Formula reference card */
+.formula-ref{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:10px;padding:18px 22px;margin:14px 0;
+}
+.formula-ref h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:17px;margin-bottom:12px;
+}
+.formula-list{display:flex;flex-direction:column;gap:10px}
+.formula-item{
+  display:grid;grid-template-columns:180px 1fr;gap:14px;
+  padding:8px 0;align-items:center;
+  border-bottom:1px dotted var(--arena);
+}
+.formula-item:last-child{border-bottom:none}
+.formula-item .name{
+  font-size:13px;font-weight:600;color:var(--salvia-dark);
+}
+.formula-item .formula{
+  font-family:'JetBrains Mono',monospace;font-size:14px;
+  color:var(--terracota-dark);
+  background:var(--arena-ultra);padding:8px 12px;border-radius:4px;
+}
+
+/* Calculator */
+.calculator{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:22px 26px;margin:16px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+.calc-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;padding-bottom:12px;
+  border-bottom:2px solid var(--arena);
+}
+.calc-header h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:19px;
+}
+.calc-preset{
+  background:var(--arena-ultra);border:1px solid var(--arena);
+  padding:6px 14px;border-radius:16px;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--salvia-dark);
+  transition:all .2s;
+}
+.calc-preset:hover{background:var(--salvia);color:var(--blanco);border-color:var(--salvia)}
+
+.input-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-bottom:18px;
+}
+.input-field{
+  display:flex;flex-direction:column;gap:6px;
+}
+.input-field label{
+  font-size:12px;font-weight:600;color:var(--salvia-dark);
+  text-transform:uppercase;letter-spacing:1px;
+}
+.input-field input{
+  width:100%;padding:10px 14px;
+  border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'JetBrains Mono',monospace;font-size:16px;
+  font-weight:600;color:var(--gris-texto);
+  background:var(--arena-ultra);
+}
+.input-field input:focus{
+  outline:none;border-color:var(--ambar);background:var(--blanco);
+}
+.input-field .hint{
+  font-size:11px;color:var(--gris-medio);font-style:italic;
+}
+
+/* Steps of calculation */
+.calc-steps{
+  background:var(--arena-ultra);border-radius:8px;padding:16px 20px;
+  margin-top:16px;
+}
+.calc-step{
+  display:grid;grid-template-columns:30px 1fr 120px;gap:12px;
+  align-items:center;padding:10px 0;
+  border-bottom:1px dashed var(--arena);
+  font-family:'JetBrains Mono',monospace;font-size:13.5px;
+}
+.calc-step:last-child{border-bottom:none}
+.calc-step .step-num{
+  background:var(--ambar);color:var(--blanco);
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;
+}
+.calc-step .expression{color:var(--gris-texto)}
+.calc-step .result{
+  color:var(--terracota-dark);font-weight:700;
+  text-align:right;background:var(--blanco);
+  padding:4px 10px;border-radius:4px;
+}
+
+.calc-result{
+  margin-top:16px;padding:18px 22px;
+  background:linear-gradient(135deg,var(--ambar-light) 0%,rgba(251,232,196,.4) 100%);
+  border:2px solid var(--ambar);border-radius:10px;
+  text-align:center;
+}
+.calc-result .label{
+  font-size:12px;text-transform:uppercase;letter-spacing:2px;
+  color:var(--terracota-dark);font-weight:700;margin-bottom:6px;
+}
+.calc-result .value{
+  font-family:'Crimson Pro',serif;font-size:28px;font-weight:700;
+  color:var(--terracota-dark);line-height:1.2;
+}
+.calc-result .interpretation{
+  font-size:13px;color:var(--gris-texto);margin-top:10px;
+  line-height:1.5;max-width:550px;margin-left:auto;margin-right:auto;
+}
+
+/* 2x2 Table for OR vs PR */
+.twobytwo{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:12px;padding:22px 26px;margin:16px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+.twobytwo h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:19px;margin-bottom:14px;
+}
+.twobytwo-table{
+  display:grid;grid-template-columns:140px 1fr 1fr 80px;gap:4px;
+  margin:14px 0;
+}
+.twobytwo-table .cell{
+  padding:10px 12px;text-align:center;border-radius:4px;
+  font-family:'JetBrains Mono',monospace;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+}
+.twobytwo-table .label-cell{
+  background:var(--salvia-dark);color:var(--blanco);font-weight:600;font-size:12px;
+  text-align:left;padding:10px 12px;justify-content:flex-start;
+}
+.twobytwo-table .header-cell{
+  background:var(--terracota);color:var(--blanco);font-weight:600;font-size:12px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.twobytwo-table .data-cell{
+  background:var(--arena-ultra);border:1.5px solid var(--arena);
+}
+.twobytwo-table .data-cell input{
+  width:100%;border:none;background:transparent;
+  font-family:'JetBrains Mono',monospace;font-size:16px;
+  font-weight:700;color:var(--terracota-dark);text-align:center;
+  padding:4px;
+}
+.twobytwo-table .data-cell input:focus{outline:none}
+.twobytwo-table .total-cell{
+  background:var(--arena);color:var(--gris-texto);font-weight:700;
+}
+
+.comparison-result{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;
+}
+.comparison-box{
+  padding:18px 20px;border-radius:10px;text-align:center;
+  border:2px solid;
+}
+.comparison-box.pr{
+  background:rgba(90,138,95,.08);
+  border-color:var(--verde-ok);
+}
+.comparison-box.or{
+  background:rgba(160,62,43,.06);
+  border-color:var(--rojo-alerta);
+}
+.comparison-box .label{
+  font-size:11px;text-transform:uppercase;letter-spacing:1.5px;
+  font-weight:700;margin-bottom:6px;
+}
+.comparison-box.pr .label{color:var(--verde-ok)}
+.comparison-box.or .label{color:var(--rojo-alerta)}
+.comparison-box .value{
+  font-family:'Crimson Pro',serif;font-size:32px;font-weight:700;
+  line-height:1;margin-bottom:8px;
+}
+.comparison-box.pr .value{color:var(--verde-ok)}
+.comparison-box.or .value{color:var(--rojo-alerta)}
+.comparison-box .detail{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--gris-medio);
+}
+.inflation-badge{
+  margin-top:14px;padding:12px 18px;
+  background:var(--rojo-alerta);color:var(--blanco);
+  border-radius:8px;text-align:center;
+  font-weight:600;font-size:14px;
+  display:none;
+}
+.inflation-badge.show{display:block}
+.inflation-badge .percent{
+  font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;
+}
+
+/* Bias identifier */
+.bias-items{
+  display:flex;flex-direction:column;gap:12px;
+}
+.bias-card{
+  background:var(--blanco);border:2px solid var(--arena);
+  border-radius:10px;padding:16px 20px;
+  transition:border-color .2s;
+}
+.bias-card.answered{border-color:var(--salvia-light)}
+.bias-card.correct{border-color:var(--verde-ok);background:rgba(90,138,95,.04)}
+.bias-card.incorrect{border-color:var(--rojo-alerta);background:rgba(160,62,43,.04)}
+.bias-question{
+  font-size:14.5px;line-height:1.5;color:var(--gris-texto);
+  margin-bottom:12px;
+}
+.bias-question .quote{
+  display:block;padding:10px 14px;background:var(--arena-ultra);
+  border-left:3px solid var(--ambar);border-radius:4px;
+  font-style:italic;margin-top:8px;
+  font-family:'Crimson Pro',serif;
+}
+.bias-options{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+}
+.bias-options button{
+  background:var(--arena-ultra);border:1.5px solid var(--arena);
+  padding:10px 12px;border-radius:6px;cursor:pointer;
+  font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:500;
+  color:var(--gris-texto);text-align:left;transition:all .15s;
+}
+.bias-options button:hover:not(:disabled){
+  background:var(--ambar-light);border-color:var(--ambar);
+}
+.bias-options button.selected{
+  background:var(--ambar);color:var(--blanco);border-color:var(--ambar);
+}
+.bias-options button.correct-answer{
+  background:var(--verde-ok);color:var(--blanco);border-color:var(--verde-ok);
+}
+.bias-options button.wrong-pick{
+  background:rgba(160,62,43,.12);border-color:var(--rojo-alerta);color:var(--rojo-alerta);
+}
+.bias-options button:disabled{cursor:default}
+.bias-feedback{
+  margin-top:10px;padding:10px 12px;border-radius:6px;font-size:13px;
+  display:none;line-height:1.5;
+}
+.bias-feedback.show{display:block}
+.bias-feedback.ok{
+  background:rgba(90,138,95,.1);border-left:3px solid var(--verde-ok);
+  color:var(--verde-ok);
+}
+.bias-feedback.err{
+  background:rgba(160,62,43,.08);border-left:3px solid var(--rojo-alerta);
+  color:var(--rojo-alerta);
+}
+.bias-feedback strong{color:inherit}
+
+/* Bitácora */
+.bitacora{
+  background:var(--arena-ultra);border:2px dashed var(--terracota-light);
+  border-radius:10px;padding:20px 24px;margin:14px 0;
+}
+.bitacora h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-size:17px;margin-bottom:6px;
+}
+.bitacora p{font-size:13.5px;color:var(--gris-medio);margin-bottom:10px}
+.bitacora textarea{
+  width:100%;min-height:90px;padding:12px 14px;
+  border:1.5px solid var(--arena);border-radius:6px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  resize:vertical;background:var(--blanco);
+  color:var(--gris-texto);
+}
+.bitacora textarea:focus{outline:none;border-color:var(--terracota)}
+
+/* Rubric */
+.rubric{
+  background:var(--blanco);border-radius:10px;padding:22px 26px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);margin:18px 0;
+}
+.rubric h4{
+  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-size:20px;margin-bottom:14px;
+}
+.rubric table{width:100%;border-collapse:collapse;font-size:13px}
+.rubric th{
+  background:var(--ambar);color:var(--blanco);
+  padding:10px 12px;text-align:left;font-weight:600;font-size:12px;
+}
+.rubric td{
+  padding:9px 12px;border-bottom:1px solid var(--arena);
+  vertical-align:top;
+}
+.rubric tr:last-child td{border-bottom:none}
+.rubric tr:nth-child(even) td{background:var(--arena-ultra)}
+.rubric .criterion{font-weight:600;color:var(--terracota-dark)}
+
+/* Action button */
+.action-btn{
+  background:var(--ambar);color:var(--blanco);
+  border:none;padding:12px 28px;border-radius:24px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-weight:600;letter-spacing:.5px;cursor:pointer;
+  transition:background .2s;margin-top:10px;
+}
+.action-btn:hover{background:#B8781F}
+.action-btn.ghost{
+  background:transparent;color:var(--terracota);
+  border:1.5px solid var(--terracota);
+}
+.action-btn.ghost:hover{background:var(--arena);color:var(--terracota-dark)}
+.action-btn.primary{background:var(--terracota)}
+.action-btn.primary:hover{background:var(--terracota-dark)}
+
+.final-actions{
+  display:flex;justify-content:center;gap:14px;margin-top:32px;
+  padding-top:24px;border-top:2px dashed var(--arena);flex-wrap:wrap;
+}
+
+@media print{
+  body{background:var(--blanco)}
+  .step.locked{opacity:1;pointer-events:auto;filter:none}
+  .action-btn,.final-actions{display:none}
+  .station-header::after{display:none}
+  .bias-feedback{display:block !important}
+}
+
+@media (max-width:700px){
+  .station-header{padding:20px 24px}
+  .station-header h1{font-size:26px}
+  .steps{padding:20px}
+  .input-grid{grid-template-columns:1fr}
+  .formula-item{grid-template-columns:1fr;gap:6px}
+  .twobytwo-table{grid-template-columns:100px 1fr 1fr 70px;font-size:12px}
+  .comparison-result{grid-template-columns:1fr}
+  .bias-options{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="station-header">
+    <div class="kicker">Sesión 6 · 24 abril 2026 · Bloque C</div>
+    <h1>Estación 3<br>La fotografía y sus ángulos muertos</h1>
+    <div class="meta">
+      <span>⏱ 15 minutos</span>
+      <span>🧮 Prevalencia · IC95% · OR vs. PR · Sesgos</span>
+      <span>📷 Transversal</span>
+    </div>
+  </header>
+
+  <div class="progress-wrapper">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label">
+      <span>Progreso de la estación</span>
+      <span id="progressText">0 / 5 pasos</span>
+    </div>
+  </div>
+
+  <main class="steps">
+
+    <!-- PASO 1: Objetivo y fórmulas -->
+    <section class="step" id="step-1" data-step="1">
+      <h2><span class="step-number">1</span><span class="step-title">¿Qué vamos a calcular — y por qué?</span></h2>
+      <p class="step-intro">Un transversal es una fotografía: veamos qué muestra, qué oculta, y dónde los números pueden engañarnos.</p>
+
+      <div class="callout">
+        <h4>Pregunta vertebral</h4>
+        <p>Dado un estudio transversal publicado, ¿podemos leer sus números con criterio? ¿Reconocer quiénes no están en la fotografía? ¿Detectar cuándo el OR está inflado?</p>
+      </div>
+
+      <div class="formula-ref">
+        <h4>Fórmulas que usaremos</h4>
+        <div class="formula-list">
+          <div class="formula-item">
+            <div class="name">Prevalencia puntual</div>
+            <div class="formula">P = casos / población total en el momento t</div>
+          </div>
+          <div class="formula-item">
+            <div class="name">IC 95% de una proporción (Wald)</div>
+            <div class="formula">IC95% = P ± 1.96 × √[P(1−P) / n]</div>
+          </div>
+          <div class="formula-item">
+            <div class="name">Razón de prevalencias (PR)</div>
+            <div class="formula">PR = P₁ / P₀</div>
+          </div>
+          <div class="formula-item">
+            <div class="name">Odds Ratio (OR)</div>
+            <div class="formula">OR = (a·d) / (b·c)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout alert">
+        <h4>⚠ Alerta que traemos de Sesión 5</h4>
+        <p>El OR <strong>infla</strong> la razón de prevalencias cuando el desenlace es frecuente. En cuidados paliativos, con prevalencias de dolor, disnea o fatiga por encima del 50%, usar OR puede distorsionar la realidad. Lo veremos en vivo en el Paso 3.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(2)">Calcular prevalencia e IC95% →</button>
+    </section>
+
+    <!-- PASO 2: Prevalencia + IC95% calculator -->
+    <section class="step locked" id="step-2" data-step="2">
+      <h2><span class="step-number">2</span><span class="step-title">Calcular prevalencia e IC 95%</span></h2>
+      <p class="step-intro">Imaginen un estudio transversal en 240 pacientes ingresados a cuidados paliativos en un hospital de tercer nivel. 156 presentaron dolor moderado-severo al ingreso. Modifiquen los números: vean cómo cambia el intervalo.</p>
+
+      <div class="calculator">
+        <div class="calc-header">
+          <h4>Calculadora: prevalencia e IC 95% (Wald)</h4>
+          <button class="calc-preset" onclick="loadPreset()">↺ Cargar datos del ejemplo</button>
+        </div>
+
+        <div class="input-grid">
+          <div class="input-field">
+            <label for="cal-casos">Casos (x)</label>
+            <input type="number" id="cal-casos" value="156" min="0" oninput="updateCalc()">
+            <div class="hint">Personas con el desenlace</div>
+          </div>
+          <div class="input-field">
+            <label for="cal-total">Población total (n)</label>
+            <input type="number" id="cal-total" value="240" min="1" oninput="updateCalc()">
+            <div class="hint">Tamaño de la muestra</div>
+          </div>
+          <div class="input-field">
+            <label for="cal-z">Z (nivel de confianza)</label>
+            <input type="number" id="cal-z" value="1.96" step="0.01" oninput="updateCalc()">
+            <div class="hint">1.96 = 95%, 2.58 = 99%</div>
+          </div>
+        </div>
+
+        <div class="calc-steps" id="calcSteps"></div>
+
+        <div class="calc-result" id="calcResult"></div>
+      </div>
+
+      <div class="callout amber">
+        <h4>Pregunta de interpretación</h4>
+        <p>Con 95% de confianza, la prevalencia <em>poblacional</em> está dentro del intervalo. <strong>Atención:</strong> esto NO significa que "el 95% de los pacientes tengan dolor entre el X% y el Y%". El intervalo es sobre la estimación poblacional, no sobre los individuos.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(3)">Comparar PR vs. OR →</button>
+    </section>
+
+    <!-- PASO 3: OR vs PR comparator -->
+    <section class="step locked" id="step-3" data-step="3">
+      <h2><span class="step-number">3</span><span class="step-title">PR vs. OR — el momento de la verdad</span></h2>
+      <p class="step-intro">El estudio compara dolor entre pacientes oncológicos (70%, 84/120) y no oncológicos (55%, 66/120). Calculemos PR y OR al mismo tiempo y veamos la inflación.</p>
+
+      <div class="twobytwo">
+        <h4>Tabla 2×2 — prevalencia de dolor por grupo</h4>
+        <div class="twobytwo-table">
+          <div class="cell"></div>
+          <div class="cell header-cell">Con dolor</div>
+          <div class="cell header-cell">Sin dolor</div>
+          <div class="cell header-cell">Total</div>
+
+          <div class="cell label-cell">Oncológicos</div>
+          <div class="cell data-cell"><input type="number" id="ta" value="84" min="0" oninput="updateTwoByTwo()"></div>
+          <div class="cell data-cell"><input type="number" id="tb" value="36" min="0" oninput="updateTwoByTwo()"></div>
+          <div class="cell total-cell" id="row1Total">120</div>
+
+          <div class="cell label-cell">No oncológicos</div>
+          <div class="cell data-cell"><input type="number" id="tc" value="66" min="0" oninput="updateTwoByTwo()"></div>
+          <div class="cell data-cell"><input type="number" id="td" value="54" min="0" oninput="updateTwoByTwo()"></div>
+          <div class="cell total-cell" id="row2Total">120</div>
+        </div>
+
+        <div style="margin-top:10px;font-size:13px;color:var(--gris-medio);text-align:center">
+          <span>P₁ (oncológicos con dolor) = <strong id="p1Val" style="color:var(--terracota-dark)">—</strong></span>
+          &nbsp;·&nbsp;
+          <span>P₀ (no oncológicos con dolor) = <strong id="p0Val" style="color:var(--terracota-dark)">—</strong></span>
+        </div>
+
+        <div class="comparison-result">
+          <div class="comparison-box pr">
+            <div class="label">Razón de prevalencias (correcto)</div>
+            <div class="value" id="prValue">—</div>
+            <div class="detail" id="prFormula">PR = P₁ / P₀</div>
+          </div>
+          <div class="comparison-box or">
+            <div class="label">Odds Ratio (sobreestima)</div>
+            <div class="value" id="orValue">—</div>
+            <div class="detail" id="orFormula">OR = (a·d) / (b·c)</div>
+          </div>
+        </div>
+
+        <div class="inflation-badge" id="inflationBadge">
+          El OR sobreestima la razón de prevalencias en un <span class="percent" id="inflationPct">—</span>
+        </div>
+      </div>
+
+      <div class="callout alert">
+        <h4>¿Por qué importa esto en paliativos?</h4>
+        <p>Muchos artículos publicados sobre dolor en cuidados paliativos reportan ORs. Con prevalencias superiores al 50% — que son la norma en nuestra práctica — esos ORs están <em>inflados</em> respecto a la razón de prevalencias real. Cuando leemos literatura paliativa, <strong>preguntarse siempre:</strong> ¿cuál es la prevalencia del desenlace? Si es >10%, la PR es la medida apropiada.</p>
+      </div>
+
+      <div class="callout">
+        <h4>Experimenten</h4>
+        <p>Cambien los valores de la tabla: suban los "con dolor" en ambos grupos (ej: 108 y 96, con prevalencias 90% y 80%). Vean cómo la inflación del OR se dispara. Luego bajen la prevalencia (ej: 12 y 6, prevalencias 10% y 5%): el OR y la PR convergen.</p>
+      </div>
+
+      <button class="action-btn" onclick="unlockStep(4)">Identificar sesgos →</button>
+    </section>
+
+    <!-- PASO 4: Bias identifier -->
+    <section class="step locked" id="step-4" data-step="4">
+      <h2><span class="step-number">4</span><span class="step-title">Quiénes NO están en la fotografía</span></h2>
+      <p class="step-intro">Cada afirmación describe un posible sesgo del estudio. Identifiquen cuál es. Una sola respuesta por pregunta — el feedback es inmediato.</p>
+
+      <div class="bias-items" id="biasItems"></div>
+
+      <button class="action-btn" onclick="unlockStep(5)" style="margin-top:16px">Reflexionar y cerrar →</button>
+    </section>
+
+    <!-- PASO 5: Reflection + Rubric -->
+    <section class="step locked" id="step-5" data-step="5">
+      <h2><span class="step-number">5</span><span class="step-title">Bitácora y rúbrica</span></h2>
+      <p class="step-intro">Antes de rotar, completen estas dos entradas. Luego revisen con qué criterios serán evaluadas.</p>
+
+      <div class="bitacora">
+        <h4>El ángulo muerto más inquietante</h4>
+        <p>De todos los sesgos que vieron — supervivencia, selección hospitalaria, causalidad reversa, información — <strong>¿cuál les resultó más inquietante y por qué?</strong> Piensen en "Tu María Luisa" y "Don Aurelio": ¿cuál sesgo los invisibiliza más?</p>
+        <textarea id="bit-sesgo" placeholder="El sesgo más inquietante fue... porque en el caso de..."></textarea>
+      </div>
+
+      <div class="bitacora">
+        <h4>Conexión con Sesión 5</h4>
+        <p><strong>¿Cómo conectan lo de la Estación 2 de Sesión 5 (OR vs. RR en cohortes) con lo que acaban de ver aquí (OR vs. PR en transversales)?</strong> Escriban una línea precisa.</p>
+        <textarea id="bit-conexion" placeholder="La conexión entre Sesión 5 y Sesión 6 es..."></textarea>
+      </div>
+
+      <div class="rubric">
+        <h4>Rúbrica Estación 3 (2 puntos)</h4>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">Criterio</th>
+              <th style="width:24%">Logrado (0.5)</th>
+              <th style="width:24%">En desarrollo (0.3)</th>
+              <th style="width:24%">No logrado (0.1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="criterion">Cálculo correcto de prevalencia e IC95%</td>
+              <td>Ambos cálculos correctos con interpretación precisa</td>
+              <td>Cálculo correcto, interpretación débil</td>
+              <td>Error aritmético o sin interpretación</td>
+            </tr>
+            <tr>
+              <td class="criterion">Identificación de sesgo de supervivencia</td>
+              <td>Nombra el sesgo y da un ejemplo específico</td>
+              <td>Nombra el sesgo sin ejemplo</td>
+              <td>No identifica o lo confunde con otro</td>
+            </tr>
+            <tr>
+              <td class="criterion">Reconocimiento del problema OR vs. PR</td>
+              <td>Identifica la inflación del OR y recalcula la PR</td>
+              <td>Identifica sin recalcular</td>
+              <td>No detecta o dice que OR y PR son iguales</td>
+            </tr>
+            <tr>
+              <td class="criterion">Bitácora</td>
+              <td>Nombra un ángulo muerto con precisión situada</td>
+              <td>Nombra sin elaborar</td>
+              <td>Sin entrada</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout amber">
+        <h4>Principio rector</h4>
+        <p>La fotografía transversal es útil — pero <strong>la honestidad epistémica</strong> está en saber qué queda fuera de ella. Saber calcular es necesario; saber interpretar lo que no se ve es lo que distingue a una epidemióloga con oído territorial.</p>
+      </div>
+
+      <div class="final-actions">
+        <button class="action-btn ghost" onclick="window.print()">🖨 Imprimir mi bitácora</button>
+        <button class="action-btn primary" onclick="alert('¡Listas para la siguiente estación! Rota el grupo al siguiente color.')">He terminado la estación ✓</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:var(--gris-medio);font-size:12px;font-style:italic">
+    Epidemiología del Cuidado Paliativo · UAN · Maestría en Cuidados Paliativos · Sesión 6 — 24 abril 2026
+  </footer>
+</div>
+
+<script>
+// =================================================
+// STEP UNLOCKING
+// =================================================
+let currentStep = 1;
+const totalSteps = 5;
+
+function unlockStep(n){
+  const step = document.getElementById('step-'+n);
+  if(!step) return;
+  step.classList.remove('locked');
+  currentStep = Math.max(currentStep, n);
+  updateProgress();
+  step.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function updateProgress(){
+  const pct = (currentStep / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = currentStep + ' / ' + totalSteps + ' pasos';
+}
+updateProgress();
+
+// =================================================
+// CALCULATOR: Prevalence + IC95%
+// =================================================
+function loadPreset(){
+  document.getElementById('cal-casos').value = 156;
+  document.getElementById('cal-total').value = 240;
+  document.getElementById('cal-z').value = 1.96;
+  updateCalc();
+}
+
+function updateCalc(){
+  const x = parseFloat(document.getElementById('cal-casos').value);
+  const n = parseFloat(document.getElementById('cal-total').value);
+  const z = parseFloat(document.getElementById('cal-z').value);
+  const stepsEl = document.getElementById('calcSteps');
+  const resultEl = document.getElementById('calcResult');
+
+  if(isNaN(x) || isNaN(n) || isNaN(z) || n <= 0 || x < 0 || x > n){
+    stepsEl.innerHTML = '<div class="calc-step"><div class="step-num">!</div><div class="expression">Ingresen valores válidos (0 ≤ casos ≤ total)</div><div class="result">—</div></div>';
+    resultEl.innerHTML = '';
+    return;
+  }
+
+  const P = x / n;
+  const Pq = P * (1 - P);
+  const se = Math.sqrt(Pq / n);
+  const margin = z * se;
+  const lower = Math.max(0, P - margin);
+  const upper = Math.min(1, P + margin);
+
+  stepsEl.innerHTML = `
+    <div class="calc-step">
+      <div class="step-num">1</div>
+      <div class="expression">P = ${x} / ${n}</div>
+      <div class="result">${P.toFixed(4)}</div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num">2</div>
+      <div class="expression">P(1−P) = ${P.toFixed(3)} × ${(1-P).toFixed(3)}</div>
+      <div class="result">${Pq.toFixed(5)}</div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num">3</div>
+      <div class="expression">EE = √[${Pq.toFixed(5)} / ${n}]</div>
+      <div class="result">${se.toFixed(5)}</div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num">4</div>
+      <div class="expression">Margen = ${z} × ${se.toFixed(5)}</div>
+      <div class="result">${margin.toFixed(4)}</div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num">5</div>
+      <div class="expression">IC95% = ${P.toFixed(4)} ± ${margin.toFixed(4)}</div>
+      <div class="result">[${lower.toFixed(4)} ; ${upper.toFixed(4)}]</div>
+    </div>
+  `;
+
+  const Ppct = (P*100).toFixed(1);
+  const lpct = (lower*100).toFixed(1);
+  const upct = (upper*100).toFixed(1);
+
+  resultEl.innerHTML = `
+    <div class="label">Resultado final</div>
+    <div class="value">Prevalencia = ${Ppct}%<br>IC 95% = [${lpct}% ; ${upct}%]</div>
+    <div class="interpretation">
+      Con 95% de confianza, la prevalencia poblacional del desenlace está entre <strong>${lpct}%</strong> y <strong>${upct}%</strong>. El punto estimado es ${Ppct}%.
+    </div>
+  `;
+}
+
+updateCalc();
+
+// =================================================
+// 2×2 TABLE: OR vs PR
+// =================================================
+function updateTwoByTwo(){
+  const a = parseFloat(document.getElementById('ta').value);
+  const b = parseFloat(document.getElementById('tb').value);
+  const c = parseFloat(document.getElementById('tc').value);
+  const d = parseFloat(document.getElementById('td').value);
+
+  if(isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) return;
+
+  const row1 = a + b;
+  const row2 = c + d;
+  document.getElementById('row1Total').textContent = row1;
+  document.getElementById('row2Total').textContent = row2;
+
+  if(row1 === 0 || row2 === 0) return;
+
+  const P1 = a / row1;
+  const P0 = c / row2;
+
+  document.getElementById('p1Val').textContent = (P1*100).toFixed(1) + '%';
+  document.getElementById('p0Val').textContent = (P0*100).toFixed(1) + '%';
+
+  // PR
+  let PR, PRtext;
+  if(P0 === 0){
+    PR = null;
+    PRtext = '—';
+  } else {
+    PR = P1 / P0;
+    PRtext = PR.toFixed(2);
+  }
+  document.getElementById('prValue').textContent = PRtext;
+  document.getElementById('prFormula').textContent = `${(P1*100).toFixed(1)}% / ${(P0*100).toFixed(1)}% = ${PRtext}`;
+
+  // OR
+  let OR, ORtext;
+  if(b === 0 || c === 0){
+    OR = null;
+    ORtext = '—';
+  } else {
+    OR = (a * d) / (b * c);
+    ORtext = OR.toFixed(2);
+  }
+  document.getElementById('orValue').textContent = ORtext;
+  document.getElementById('orFormula').textContent = `(${a}×${d}) / (${b}×${c}) = ${ORtext}`;
+
+  // Inflation
+  const badge = document.getElementById('inflationBadge');
+  if(PR !== null && OR !== null && PR > 0){
+    const infl = ((OR - PR) / PR) * 100;
+    if(infl > 5){
+      document.getElementById('inflationPct').textContent = infl.toFixed(0) + '%';
+      badge.classList.add('show');
+    } else if(infl < -5){
+      document.getElementById('inflationPct').textContent = infl.toFixed(0) + '%';
+      badge.classList.add('show');
+    } else {
+      badge.classList.remove('show');
+    }
+  } else {
+    badge.classList.remove('show');
+  }
+}
+updateTwoByTwo();
+
+// =================================================
+// BIAS IDENTIFIER
+// =================================================
+const biasQuestions = [
+  {
+    id:1,
+    setup:"El estudio transversal fue realizado en la unidad de cuidados paliativos del hospital X. Los investigadores afirman que la prevalencia de dolor severo en pacientes oncológicos terminales en Colombia es del 65%.",
+    quote:"La prevalencia encontrada refleja la situación nacional del dolor oncológico paliativo.",
+    question:"¿Qué sesgo presenta esta inferencia?",
+    options:[
+      {key:"supervivencia",label:"Sesgo de supervivencia"},
+      {key:"seleccion",label:"Sesgo de selección (hospitalaria)"},
+      {key:"informacion",label:"Sesgo de información"},
+      {key:"causalidad",label:"Causalidad reversa"}
+    ],
+    correct:"seleccion",
+    explanation:"Sesgo de selección hospitalaria: los pacientes que llegan a una unidad paliativa de tercer nivel no representan a todos los pacientes oncológicos terminales de Colombia. Quedan fuera quienes nunca accedieron al sistema (como María Luisa) — que probablemente sufrieron más dolor sin ser registrados."
+  },
+  {
+    id:2,
+    setup:"El estudio incluyó solo a pacientes que estaban presentes en la unidad en la fecha del corte. Los autores reportan que la prevalencia de dolor severo es 45%.",
+    quote:"45% de los pacientes paliativos presentan dolor severo al momento del corte.",
+    question:"¿Qué sesgo podría estar subestimando la cifra real?",
+    options:[
+      {key:"supervivencia",label:"Sesgo de supervivencia"},
+      {key:"seleccion",label:"Sesgo de selección"},
+      {key:"causalidad",label:"Causalidad reversa"},
+      {key:"informacion",label:"Sesgo de información"}
+    ],
+    correct:"supervivencia",
+    explanation:"Sesgo de supervivencia: los pacientes con dolor más severo pueden haber fallecido ANTES de la fecha del corte. Las fotografías transversales solo ven a quienes están vivos en el momento t, subestimando desenlaces asociados a mortalidad más rápida."
+  },
+  {
+    id:3,
+    setup:"El estudio encuentra que los pacientes que reciben sedación paliativa tienen mayor prevalencia de ansiedad que los que no la reciben.",
+    quote:"La sedación paliativa se asocia con mayor ansiedad en el paciente.",
+    question:"¿Qué problema de inferencia tiene esta afirmación?",
+    options:[
+      {key:"causalidad",label:"Causalidad reversa"},
+      {key:"supervivencia",label:"Sesgo de supervivencia"},
+      {key:"ecologica",label:"Falacia ecológica"},
+      {key:"informacion",label:"Sesgo de información"}
+    ],
+    correct:"causalidad",
+    explanation:"Causalidad reversa: es probable que la sedación se haya ofrecido PORQUE los pacientes tenían más ansiedad (no al revés). Como el transversal mide exposición y desenlace al mismo tiempo, no podemos distinguir qué fue primero. Un diseño analítico (cohorte con seguimiento) lo resolvería."
+  },
+  {
+    id:4,
+    setup:"El cuestionario de dolor fue aplicado por el médico tratante, quien conocía el diagnóstico oncológico de cada paciente antes de hacer la evaluación.",
+    quote:"El estudio encontró mayor intensidad de dolor en pacientes oncológicos que en no oncológicos.",
+    question:"¿Qué sesgo podría estar distorsionando esta comparación?",
+    options:[
+      {key:"informacion",label:"Sesgo de información (medición)"},
+      {key:"supervivencia",label:"Sesgo de supervivencia"},
+      {key:"seleccion",label:"Sesgo de selección"},
+      {key:"causalidad",label:"Causalidad reversa"}
+    ],
+    correct:"informacion",
+    explanation:"Sesgo de información (específicamente, sesgo de medición u observador): quien mide conoce la exposición, lo que puede influir — consciente o inconscientemente — en cómo interpreta la respuesta del paciente. El enmascaramiento del evaluador ayudaría a evitarlo."
+  }
+];
+
+const biasItems = document.getElementById('biasItems');
+const biasState = {};
+
+biasQuestions.forEach(q => {
+  const card = document.createElement('div');
+  card.className = 'bias-card';
+  card.id = 'bias-'+q.id;
+  card.innerHTML = `
+    <div class="bias-question">
+      <strong>Situación ${q.id}:</strong> ${q.setup}
+      <span class="quote">"${q.quote}"</span>
+      <br>${q.question}
+    </div>
+    <div class="bias-options">
+      ${q.options.map(opt =>
+        `<button data-option="${opt.key}" onclick="pickBias(${q.id},'${opt.key}')">${opt.label}</button>`
+      ).join('')}
+    </div>
+    <div class="bias-feedback" id="bias-feedback-${q.id}"></div>
+  `;
+  biasItems.appendChild(card);
+});
+
+function pickBias(qid, picked){
+  if(biasState[qid]) return;
+  const q = biasQuestions.find(x => x.id === qid);
+  const card = document.getElementById('bias-'+qid);
+  const feedback = document.getElementById('bias-feedback-'+qid);
+  const buttons = card.querySelectorAll('.bias-options button');
+
+  biasState[qid] = {picked, correct: picked === q.correct};
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    const opt = btn.dataset.option;
+    if(opt === q.correct){
+      btn.classList.add('correct-answer');
+    } else if(opt === picked){
+      btn.classList.add('wrong-pick');
+    }
+  });
+
+  if(picked === q.correct){
+    card.classList.add('correct');
+    feedback.className = 'bias-feedback ok show';
+    feedback.innerHTML = `<strong>Correcto.</strong> ${q.explanation}`;
+  } else {
+    card.classList.add('incorrect');
+    feedback.className = 'bias-feedback err show';
+    feedback.innerHTML = `<strong>Revisen.</strong> El sesgo aquí es <em>${q.options.find(o => o.key === q.correct).label}</em>. ${q.explanation}`;
+  }
+}
+</script>
+
+</body>
+</html>
