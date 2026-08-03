@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase 3 — Las fuerzas invisibles: Determinantes sociales, APS y enfoque de riesgo</title>
+<style>
+:root {
+    --deep-teal: #5C6E54;
+    --warm-gold: #A07930;
+    --terracotta: #B85C3C;
+    --sage: #7A8B6F;
+    --sand: #F5EEDD;
+    --light-teal: #D9E0D2;
+    --pale-gold: #F4E4BC;
+    --pale-terra: #EFD5C8;
+    --pale-sage: #D9E0D2;
+    --dark: #2D2D2D;
+    --medium: #595959;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--sand);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* ═══ NAVIGATION ═══ */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(27,94,107,0.97);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav-brand {
+    font-family: Georgia, serif;
+    color: var(--warm-gold);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    padding: 12px 20px 12px 0;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    margin-right: 8px;
+  }
+
+  .nav-link {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 14px 14px;
+    white-space: nowrap;
+    transition: all 0.3s;
+    border-bottom: 2px solid transparent;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--white);
+    border-bottom-color: var(--warm-gold);
+  }
+
+  /* ═══ HERO ═══ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--deep-teal) 0%, #5C6E54 100%);
+    padding: 100px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 40%, rgba(194,139,45,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(184,97,78,0.06) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, 15px); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+  .hero-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: var(--warm-gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span { color: var(--warm-gold); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+    font-weight: 300;
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-meta-item strong { color: rgba(255,255,255,0.8); }
+
+  /* ═══ SECTIONS ═══ */
+  section {
+    padding: 80px 40px;
+    scroll-margin-top: 60px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    color: var(--terracotta);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: Georgia, serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    color: var(--deep-teal);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--medium);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--warm-gold);
+    margin: 20px 0 30px;
+  }
+
+  /* ═══ TEXT ELEMENTS ═══ */
+  p.body { margin-bottom: 20px; font-size: 1rem; line-height: 1.8; color: var(--dark); }
+
+  .narrative {
+    background: var(--pale-terra);
+    border-left: 4px solid var(--terracotta);
+    padding: 24px 28px;
+    margin: 30px 0;
+    border-radius: 0 8px 8px 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #9C4830;
+    line-height: 1.8;
+  }
+
+  .narrative::before { content: '\275D '; color: var(--terracotta); font-size: 1.3rem; }
+  .narrative::after { content: ' \275E'; color: var(--terracotta); font-size: 1.3rem; }
+
+  .question-box {
+    background: linear-gradient(135deg, var(--terracotta), #9C4830);
+    color: var(--white);
+    padding: 32px 36px;
+    border-radius: 12px;
+    margin: 35px 0;
+    position: relative;
+  }
+
+  .question-box .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .question-box p {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ═══ CARDS & BOXES ═══ */
+  .concept-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 25px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--deep-teal);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .concept-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+
+  .concept-card h3 {
+    font-family: Georgia, serif;
+    color: var(--deep-teal);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+
+  .concept-card p { font-size: 0.95rem; color: var(--medium); line-height: 1.7; }
+
+  .highlight-box {
+    background: var(--light-teal);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 30px 0;
+  }
+
+  .highlight-box.gold { background: var(--pale-gold); }
+  .highlight-box.sage { background: var(--pale-sage); }
+  .highlight-box.terra { background: var(--pale-terra); }
+
+  .highlight-box h4 {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep-teal);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .highlight-box ul { list-style: none; padding: 0; }
+  .highlight-box li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .highlight-box li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 0.8rem;
+  }
+
+  /* ═══ DATA GRID ═══ */
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+
+  .data-stat {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+  }
+
+  .data-stat:hover { transform: translateY(-3px); }
+
+  .data-stat .number {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .data-stat .label {
+    font-size: 0.8rem;
+    color: var(--medium);
+    line-height: 1.5;
+  }
+
+  .data-stat .source {
+    font-size: 0.65rem;
+    color: #A6A6A6;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* ═══ TIMELINE / CONTRAST ═══ */
+  .contrast-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 25px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+  }
+
+  .contrast-col {
+    padding: 24px 28px;
+  }
+
+  .contrast-col.bad {
+    background: #EFD5C8;
+    border-right: 2px solid var(--terracotta);
+  }
+
+  .contrast-col.good { background: #D9E0D2; }
+
+  .contrast-col h5 {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .contrast-col.bad h5 { color: var(--terracotta); }
+  .contrast-col.good h5 { color: var(--sage); }
+  .contrast-col p { font-size: 0.9rem; line-height: 1.65; }
+
+  /* ═══ ACTIVITY BOX ═══ */
+  .activity-box {
+    background: var(--white);
+    border: 2px solid var(--terracotta);
+    border-radius: 12px;
+    margin: 35px 0;
+    overflow: hidden;
+  }
+
+  .activity-header {
+    background: var(--terracotta);
+    color: var(--white);
+    padding: 14px 28px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .activity-body {
+    padding: 28px;
+  }
+
+  .activity-body ol {
+    padding-left: 24px;
+    counter-reset: step;
+    list-style: none;
+  }
+
+  .activity-body ol li {
+    counter-increment: step;
+    padding: 10px 0 10px 8px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .activity-body ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: -28px;
+    top: 12px;
+    background: var(--terracotta);
+    color: var(--white);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* ═══ MODEL DIAGRAM ═══ */
+  .model-diagram {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px;
+    margin: 30px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+  }
+
+  .model-layer {
+    padding: 18px 24px;
+    border-radius: 8px;
+    margin: 10px 0;
+    position: relative;
+  }
+
+  .model-layer.structural {
+    background: linear-gradient(135deg, #5C6E5415, #5C6E5408);
+    border-left: 4px solid var(--deep-teal);
+  }
+
+  .model-layer.intermediate {
+    background: linear-gradient(135deg, #A0793015, #A0793008);
+    border-left: 4px solid var(--warm-gold);
+    margin-left: 30px;
+  }
+
+  .model-layer.outcome {
+    background: linear-gradient(135deg, #B85C3C15, #B85C3C08);
+    border-left: 4px solid var(--terracotta);
+    margin-left: 60px;
+  }
+
+  .model-layer h5 {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .model-layer.structural h5 { color: var(--deep-teal); }
+  .model-layer.intermediate h5 { color: var(--warm-gold); }
+  .model-layer.outcome h5 { color: var(--terracotta); }
+  .model-layer p { font-size: 0.9rem; color: var(--medium); line-height: 1.6; }
+
+  .arrow-down {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--warm-gold);
+    margin: 5px 0;
+  }
+
+  /* ═══ RISK PYRAMID ═══ */
+  .risk-pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 30px 0;
+  }
+
+  .risk-level {
+    padding: 16px 24px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: transform 0.3s;
+  }
+
+  .risk-level:hover { transform: scale(1.03); }
+  .risk-level.critical { background: #9C4830; width: 40%; }
+  .risk-level.high { background: var(--terracotta); width: 55%; }
+  .risk-level.medium { background: var(--warm-gold); width: 70%; }
+  .risk-level.low { background: var(--sage); width: 85%; }
+
+  .risk-level .level-title { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; }
+  .risk-level .level-desc { font-size: 0.78rem; opacity: 0.9; margin-top: 4px; }
+
+  /* ═══ QUOTE ═══ */
+  .epigraph {
+    text-align: center;
+    padding: 50px 40px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .epigraph blockquote {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--deep-teal);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .epigraph cite {
+    font-size: 0.85rem;
+    color: var(--medium);
+    font-style: normal;
+  }
+
+  /* ═══ BRIDGE SECTION ═══ */
+  .bridge {
+    background: linear-gradient(135deg, var(--deep-teal) 0%, #5C6E54 100%);
+    color: var(--white);
+    padding: 80px 40px;
+  }
+
+  .bridge .section-tag { color: var(--warm-gold); }
+  .bridge .section-title { color: var(--white); }
+  .bridge .divider { background: var(--warm-gold); }
+  .bridge p.body { color: rgba(255,255,255,0.85); }
+
+  .bridge .task-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 20px 0;
+  }
+
+  .bridge .task-card h4 {
+    color: var(--warm-gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .bridge .task-card p, .bridge .task-card li {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .bridge .task-card ul { list-style: none; padding: 0; }
+  .bridge .task-card li { padding: 5px 0 5px 18px; position: relative; }
+  .bridge .task-card li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--warm-gold);
+  }
+
+  /* ═══ FOOTER ═══ */
+  footer {
+    background: var(--deep-teal);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 30px;
+    font-size: 0.8rem;
+  }
+
+  footer strong { color: var(--warm-gold); }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 768px) {
+    section { padding: 60px 24px; }
+    .contrast-row { grid-template-columns: 1fr; }
+    .data-grid { grid-template-columns: 1fr 1fr; }
+    .nav-inner { padding: 0 12px; }
+    .nav-link { padding: 12px 10px; font-size: 0.7rem; }
+    .risk-level { width: 90% !important; }
+  }
+
+/* Rótulos de honestidad de datos (CLAUDE.md, reglas de contenido) */
+.rotulo{display:inline-block;font-size:.68em;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;padding:.15em .55em;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.rotulo--didactico{background:#D9E0D2;color:#5C6E54}
+.rotulo--verificar{background:#F4E4BC;color:#6B4F0F}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Clase 3</div>
+    <a href="#hero" class="nav-link active">Inicio</a>
+    <a href="#apertura" class="nav-link">Apertura</a>
+    <a href="#determinantes" class="nav-link">Determinantes</a>
+    <a href="#aps" class="nav-link">APS</a>
+    <a href="#riesgo" class="nav-link">Riesgo</a>
+
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <p class="hero-tag">Maestría en Cuidados Paliativos · Epidemiología del Cuidado Paliativo</p>
+    <h1>Las <span>fuerzas invisibles</span>:<br>Determinantes sociales, APS<br>y el riesgo de morir sin cuidado</h1>
+    <p class="hero-sub">Cuando las historias individuales revelan fallas estructurales</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>Clase 3</strong> · 2º encuentro presencial</div>
+      <div class="hero-meta-item"><strong>Unidad 1</strong> · Temas 4 y 5</div>
+      <div class="hero-meta-item"><strong>180</strong> minutos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APERTURA ═══ -->
+<section id="apertura">
+  <div class="container">
+    <p class="section-tag">Parte I · 20 minutos</p>
+    <h2 class="section-title">Sus María Luisas hablan</h2>
+    <div class="divider"></div>
+
+    <div class="narrative">
+      En la clase pasada les pedí que me contaran la historia de alguien real. De una persona que necesitaba cuidados paliativos y encontró barreras. Ustedes me trajeron historias poderosas. Hoy vamos a hacer algo con ellas.
+    </div>
+
+    <div class="highlight-box gold">
+      <h4>Fragmentos anónimos extraídos de sus trabajos</h4>
+      <ul>
+        <li>"Sabíamos que existía una opción que funcionaba, pero no estaba disponible. El dolor se volvió progresivamente más complejo y refractario."</li>
+        <li>"Mi EPS no tiene un programa para los que no queremos vivir."</li>
+        <li>"Tuvo que retirarse voluntariamente y viajar tres horas sin tratamiento hasta llegar a otro hospital."</li>
+        <li>"Nadie les explicó qué era cuidado paliativo. Solo entendían como si ya fuera el final de su vida. Nadie los visitó, nadie les explicó."</li>
+        <li>"Mis hermanos no están de acuerdo ya que era mi responsabilidad cuidar la casa."</li>
+        <li>"Generalmente esperamos que el paciente dé el primer paso para hablar del final de vida."</li>
+        <li>"Vine a conocer los hermanos de mi paciente el día que ella murió."</li>
+        <li>"Lo que terminó por apagar su llama fue un día cualquiera en que la única funcionalidad que le quedaba — su mano para dar clic en el mouse y poner música — la perdió."</li>
+      </ul>
+    </div>
+
+    <div class="narrative">
+      Miren estas frases. Cada una viene de un trabajo distinto, una persona distinta, una ciudad distinta. Pero ¿notan algo? Hay patrones. Hay fuerzas que se repiten. Hoy vamos a darles nombre a esas fuerzas.
+    </div>
+
+    <div class="question-box">
+      <p class="tag">Pregunta detonante</p>
+      <p>¿Por qué una mujer con cáncer de vesícula tuvo que viajar tres horas sin tratamiento? ¿Por qué una joven con enfermedad renal no encontró programa paliativo? ¿Por qué un paciente del pueblo Rrom pasó seis años sin tratamiento? ¿Son decisiones individuales… o fuerzas que las sobrepasan?</p>
+    </div>
+
+    <div class="activity-box">
+      <div class="activity-header">✋ Actividad presencial — Mural de tarjetas</div>
+      <div class="activity-body">
+        <p style="margin-bottom:14px;">Escriba en una tarjeta:</p>
+        <p style="font-family:Georgia,serif; font-style:italic; font-size:1.05rem; color:var(--terracotta); margin-bottom:14px;">"¿Cuál fue la fuerza más poderosa que impidió que su María Luisa recibiera el cuidado que necesitaba?"</p>
+        <p>Pegue la tarjeta en el mural. Regresaremos a este mural al final de la clase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DETERMINANTES SOCIALES ═══ -->
+<section id="determinantes" style="background: var(--white);">
+  <div class="container">
+    <p class="section-tag">Parte II · 50 minutos</p>
+    <h2 class="section-title">Determinantes sociales de la salud en cuidados paliativos</h2>
+    <p class="section-subtitle">Del caso individual a las fuerzas estructurales</p>
+    <div class="divider"></div>
+
+    <div class="narrative">
+      Lo que ustedes escribieron en esas tarjetas tiene una arquitectura. No es casualidad que una paciente del régimen subsidiado en el Huila tuviera que viajar tres horas sin tratamiento, que una mujer joven con lupus no encontrara programa paliativo porque su enfermedad "no era cáncer", o que un paciente del pueblo Rrom pasara seis años sin tratamiento porque el especialista decidió que su "limitación cultural" impedía cualquier intervención. Esas no son "circunstancias" — son capas de determinación social.
+    </div>
+
+    <!-- Model Diagram -->
+    <div class="model-diagram">
+      <h3 style="font-family:Georgia,serif; color:var(--deep-teal); margin-bottom:20px; text-align:center;">Modelo de Solar e Irwin (OMS, 2010) — aplicado a cuidados paliativos</h3>
+      
+      <div class="model-layer structural">
+        <h5>Determinantes estructurales</h5>
+        <p>Gobernanza y políticas (Ley 1733/2014, política de CP) · Posición socioeconómica (ingreso, educación, ocupación, género, etnia, territorio) · Normas culturales sobre la muerte y el "buen morir"</p>
+      </div>
+      <div class="arrow-down">⬇</div>
+      <div class="model-layer intermediate">
+        <h5>Determinantes intermedios</h5>
+        <p>Condiciones de vida (vivienda, acceso geográfico) · Condiciones de trabajo (informalidad) · Factores conductuales (búsqueda de atención) · Factores psicosociales (redes de apoyo, carga del cuidador) · Sistema de salud (disponibilidad, accesibilidad, calidad de CP)</p>
+      </div>
+      <div class="arrow-down">⬇</div>
+      <div class="model-layer outcome">
+        <h5>Resultado</h5>
+        <p>Distribución desigual del sufrimiento evitable al final de la vida</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:Georgia,serif; color:var(--deep-teal); margin:40px 0 20px;">La geografía del morir en Colombia</h3>
+
+    <div class="narrative">
+      Imaginen dos personas con la misma enfermedad: cáncer de páncreas avanzado, mismo estadio, mismo pronóstico. Una vive en el norte de Bogotá, la otra en una vereda de Nariño. ¿Van a morir igual? ¿Van a sufrir igual? ¿Van a tener las mismas opciones?
+    </div>
+
+    <div class="data-grid">
+      <div class="data-stat">
+        <span class="number">68%</span>
+        <span class="label">de servicios de CP concentrados en 5 ciudades</span>
+        <span class="source">MSPS, 2023</span>
+      </div>
+      <div class="data-stat">
+        <span class="number">85%</span>
+        <span class="label">del consumo de morfina oral en 4 ciudades</span>
+        <span class="source">Obs. Col. CP, 2022</span>
+      </div>
+      <div class="data-stat">
+        <span class="number">7×</span>
+        <span class="label">menor acceso a CP en zonas rurales vs. urbanas</span>
+        <span class="source">DANE, 2022</span>
+      </div>
+      <div class="data-stat">
+        <span class="number">2.3%</span>
+        <span class="label">de pacientes subsidiados acceden a CP especializado</span>
+        <span class="source">Cuenta Alto Costo, 2023</span>
+      </div>
+    </div>
+
+    <div class="highlight-box terra">
+      <h4>Conclusión clave</h4>
+      <p style="font-size:1.05rem; line-height:1.7;">El código postal predice mejor el acceso a una muerte digna que el diagnóstico clínico.</p>
+    </div>
+
+    <h3 style="font-family:Georgia,serif; color:var(--deep-teal); margin:40px 0 20px;">Los determinantes que no se miden</h3>
+
+    <div class="concept-card" style="border-top-color: var(--terracotta);">
+      <h3 style="color:var(--terracotta);">1. Violencia estructural</h3>
+      <p style="font-style:italic; color:var(--terracotta); margin-bottom:8px;">"Tuvo que retirarse voluntariamente y viajar tres horas sin tratamiento hasta llegar a otro hospital."</p>
+      <p>Mujer con cáncer de vesícula avanzado, régimen subsidiado en el Huila. Eso no es "falta de acceso" — es violencia estructural (Farmer, 2004).</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--warm-gold);">
+      <h3 style="color:var(--warm-gold);">2. Determinantes de género</h3>
+      <p style="font-style:italic; color:var(--warm-gold); margin-bottom:8px;">"Mis hermanos no están de acuerdo ya que era mi responsabilidad cuidar la casa."</p>
+      <p>Una mujer de 29 años que decidió suspender diálisis no pudo morir en paz porque sus hermanos la necesitaban para cuidar a la madre. Las mujeres son el 70-80% de los cuidadores informales — y a veces, ni siquiera pueden morir cuando quieren.</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--sage);">
+      <h3 style="color:var(--sage);">3. Determinantes culturales</h3>
+      <p style="font-style:italic; color:var(--sage); margin-bottom:8px;">"Su esposa y su madre — ambas analfabetas — hablan entre ellos su idioma romaní. El especialista decidió no darle tratamiento por la 'limitación cultural'."</p>
+      <p>Un paciente del pueblo Rrom pasó 6 años sin tratamiento oncológico. La "limitación" no era del paciente: era del sistema que no sabía comunicarse con él.</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--deep-teal);">
+      <h3>4. Empobrecimiento por enfermedad</h3>
+      <p style="font-style:italic; color:var(--deep-teal); margin-bottom:8px;">"Cada 3 a 6 meses le cambiaban de reumatólogo y muchas veces no había medicamentos. El último trasplante se perdió por falta de inmunosupresores."</p>
+      <p>10 años de enfermedad autoinmune, dos trasplantes fallidos por desabastecimiento. El costo no es solo económico: es vital.</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: #8B7B5C;">
+      <h3 style="color:#8B7B5C;">5. Determinantes del profesional</h3>
+      <p style="font-style:italic; color:#8B7B5C; margin-bottom:8px;">"Generalmente esperamos que el paciente dé el primer paso para hablar del final de vida."<br>"Vine a conocer los hermanos de mi paciente el día que ella murió."</p>
+      <p>El miedo, la evitación y el desconocimiento del equipo de salud es, en sí mismo, un determinante social que retrasa el acceso a cuidados paliativos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APS ═══ -->
+<section id="aps">
+  <div class="container">
+    <p class="section-tag">Parte III · 35 minutos</p>
+    <h2 class="section-title">Atención Primaria en Salud como respuesta estructural</h2>
+    <p class="section-subtitle">La llave más subutilizada para universalizar los cuidados paliativos</p>
+    <div class="divider"></div>
+
+    <div class="narrative">
+      Ya sabemos qué fuerzas producen el sufrimiento. Ahora la pregunta es: ¿dónde está la respuesta? No está en construir más hospitales de cuarto nivel. Está en algo que ya existe, que está ahí, pero que hemos abandonado como instrumento de cuidado al final de la vida: la Atención Primaria en Salud.
+    </div>
+
+    <div class="highlight-box">
+      <h4>Fundamentos de la APS para cuidados paliativos</h4>
+      <ul>
+        <li><strong>Declaración de Astaná (2018):</strong> APS como derecho al más alto nivel posible de salud, incluyendo el final de la vida</li>
+        <li><strong>Resolución WHA67.19 (OMS, 2014):</strong> Integrar CP en todos los niveles, con énfasis en APS y atención domiciliaria</li>
+        <li><strong>Comisión Lancet (Knaul et al., 2018):</strong> Paquete esencial de CP ofrecido desde APS: control del dolor, apoyo psicosocial, acompañamiento al duelo, planificación anticipada</li>
+        <li><strong>Marco colombiano (MIAS/MAITE):</strong> Ya contempla integración de CP en rutas integrales — pero la implementación sigue fragmentada</li>
+      </ul>
+    </div>
+
+    <h3 style="font-family:Georgia,serif; color:var(--deep-teal); margin:40px 0 20px;">Trayectorias reales que pudieron ser distintas</h3>
+
+    <p class="body" style="margin-bottom:20px; font-style:italic; color:var(--terracotta);">Ya no necesitamos casos hipotéticos. Tenemos los de ustedes.</p>
+
+    <h4 style="color:var(--terracotta); margin:24px 0 12px; font-size:0.95rem; letter-spacing:0.05em;">CASO 1: "Mi EPS no tiene un programa para los que no queremos vivir"</h4>
+    <p class="body" style="font-size:0.88rem; margin-bottom:12px;">Mujer de 29 años, enfermedad renal terminal por lupus, dos trasplantes fallidos. Decidió suspender diálisis. Murió 3 días después sin equipo paliativo.</p>
+    <div class="contrast-row">
+      <div class="contrast-col bad">
+        <h5>✖ Lo que pasó</h5>
+        <p>No había programa paliativo para enfermedad no oncológica. Nadie exploró su red familiar. "Me siento abandonada y sola."</p>
+      </div>
+      <div class="contrast-col good">
+        <h5>✔ Lo que la APS pudo hacer</h5>
+        <p>Identificación paliativa no oncológica. Acompañamiento domiciliario. Mediación familiar ante la decisión. Planificación anticipada del cuidado.</p>
+      </div>
+    </div>
+
+    <h4 style="color:var(--terracotta); margin:24px 0 12px; font-size:0.95rem; letter-spacing:0.05em;">CASO 2: "Nadie les explicó qué era cuidado paliativo"</h4>
+    <p class="body" style="font-size:0.88rem; margin-bottom:12px;">Hombre con parkinsonismo avanzado. El neurólogo dijo "no hay nada que hacer" y lo derivó a paliativos sin explicación. La esposa cargó sola con todo.</p>
+    <div class="contrast-row">
+      <div class="contrast-col bad">
+        <h5>✖ Lo que pasó</h5>
+        <p>"Nunca asistió una psicóloga, una trabajadora social, un médico." La última funcionalidad — dar clic para poner música — se perdió. Depresión terminal.</p>
+      </div>
+      <div class="contrast-col good">
+        <h5>✔ Lo que la APS pudo hacer</h5>
+        <p>Visita domiciliaria interdisciplinaria. Soporte al cuidador. Transición explicada entre curativo y paliativo. Duelo anticipado.</p>
+      </div>
+    </div>
+
+    <h4 style="color:var(--terracotta); margin:24px 0 12px; font-size:0.95rem; letter-spacing:0.05em;">CASO 3: "El especialista decidió no darle tratamiento por la 'limitación cultural'"</h4>
+    <p class="body" style="font-size:0.88rem; margin-bottom:12px;">Hombre de 77 años, pueblo Rrom, régimen subsidiado, cáncer de próstata. Sin tratamiento 6 años. Llegó a CP con metástasis óseas y dolor severo, mes y medio después de la orden.</p>
+    <div class="contrast-row">
+      <div class="contrast-col bad">
+        <h5>✖ Lo que pasó</h5>
+        <p>Familia analfabeta, idioma romaní. Autorizaciones demoradas. Derivado sin analgesia. "No le formularon ningún tratamiento analgésico."</p>
+      </div>
+      <div class="contrast-col good">
+        <h5>✔ Lo que la APS pudo hacer</h5>
+        <p>Agente comunitario culturalmente competente. Navegación del sistema. Mediación intercultural. Analgesia básica desde primer nivel.</p>
+      </div>
+    </div>
+
+    <div class="narrative">
+      No estoy diciendo que la APS es la solución mágica. Estoy diciendo que es la llave más subutilizada para llegar a las personas que los hospitales nunca alcanzan. Y en cuidados paliativos, llegar tarde es llegar demasiado tarde.
+    </div>
+
+    <h3 style="font-family:Georgia,serif; color:var(--deep-teal); margin:40px 0 20px;">Modelos que muestran que es posible</h3>
+
+    <div class="concept-card">
+      <h3>🇮🇳 Kerala, India — El modelo comunitario</h3>
+      <p>Cuidados paliativos integrados en APS con participación comunitaria. Cobertura >70% con recursos limitados. Demuestra que CP universales no requieren alta tecnología sino organización social.</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--sage);">
+      <h3 style="color:var(--sage);">🇨🇷 Costa Rica — CP en EBAIS</h3>
+      <p>Integración de cuidados paliativos básicos en Equipos Básicos de Atención Integral. Modelo adaptable al contexto colombiano.</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--warm-gold);">
+      <h3 style="color:var(--warm-gold);">🇨🇴 Colombia — Experiencias locales</h3>
+      <p>Programas de atención domiciliaria con articulación CP-APS. Reducción de hospitalizaciones innecesarias al final de la vida hasta en un 40%.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ENFOQUE DE RIESGO ═══ -->
+<section id="riesgo" style="background: var(--white);">
+  <div class="container">
+    <p class="section-tag">Parte IV · 35 minutos</p>
+    <h2 class="section-title">Enfoque de riesgo: ¿a quién cuidar primero y por qué?</h2>
+    <p class="section-subtitle">De la descripción a la priorización con justicia</p>
+    <div class="divider"></div>
+
+    <div class="narrative">
+      Si los determinantes sociales nos dicen por qué las cosas son como son, el enfoque de riesgo nos da una herramienta para decidir dónde actuar primero. La pregunta no es solo "¿quién necesita cuidados paliativos?" sino "¿quién tiene mayor probabilidad de no recibirlos?"
+    </div>
+
+    <div class="highlight-box">
+      <h4>Conceptos clave del enfoque de riesgo</h4>
+      <ul>
+        <li><strong>Riesgo:</strong> Probabilidad de que un evento ocurra en una población definida, en un tiempo definido</li>
+        <li><strong>Factor de riesgo en CP:</strong> Vivir en zona rural, régimen subsidiado, enfermedad no oncológica</li>
+        <li><strong>Factor protector:</strong> Red familiar, cercanía a servicios de CP, equipo APS capacitado</li>
+        <li><strong>Vulnerabilidad:</strong> Acumulación de desventajas sociales — no una propiedad individual sino una posición social</li>
+        <li><strong>Enfoque de riesgo:</strong> Asignar recursos diferenciadamente según nivel de necesidad. No tratar a todos igual sino dar más a quien más necesita</li>
+      </ul>
+    </div>
+
+    <!-- Anclaje narrativo: Don Aurelio ilustra la acumulación de desventajas -->
+    <div class="highlight-box" style="border-left:4px solid var(--terracotta); background:var(--pale-terra);">
+      <h4>Don Aurelio, leído con la lista anterior</h4>
+      <p>Vuelvan a la lista de factores y marquen los que reúne un solo hombre. Don Aurelio
+      es wayúu, vive en una ranchería de La Guajira y tiene EPOC GOLD IV.</p>
+      <ul>
+        <li><strong>Zona rural</strong> — a horas del servicio habilitado más cercano.</li>
+        <li><strong>Régimen subsidiado</strong> — sin la puerta de entrada que abre un plan complementario.</li>
+        <li><strong>Enfermedad no oncológica</strong> — la EPOC rara vez activa una remisión a cuidados paliativos.</li>
+        <li><strong>Barrera de lengua</strong> — la consulta ocurre en español; su vida ocurre en wayuunaiki.</li>
+        <li><strong>Sin oferta domiciliaria</strong> — el único modelo que serviría a alguien que ya no puede desplazarse.</li>
+      </ul>
+      <p style="margin-bottom:0"><strong>Ninguno de estos factores es una característica suya.</strong>
+      Todos son posiciones que el sistema le asignó. Por eso la pregunta del enfoque de riesgo
+      no es «¿quién está enfermo?» sino <em>«¿quién tiene mayor probabilidad de no recibir
+      cuidado?»</em> — y Don Aurelio la responde solo.</p>
+    </div>
+
+    <h3 style="font-family:Georgia,serif; color:var(--deep-teal); margin:40px 0 20px;">Estratificación de riesgo paliativo</h3>
+
+    <div class="risk-pyramid">
+      <div class="risk-level critical">
+        <div class="level-title">RIESGO CRÍTICO</div>
+        <div class="level-desc">La paciente con cáncer de colon: obstrucción intestinal, dolor refractario, eutanasia pendiente → Sedación paliativa inmediata</div>
+      </div>
+      <div class="risk-level high">
+        <div class="level-title">RIESGO ALTO</div>
+        <div class="level-desc">La mujer que dijo "me siento sola": fase final, sin red paliativa, decisión de suspender diálisis → Intervención paliativa prioritaria</div>
+      </div>
+      <div class="risk-level medium">
+        <div class="level-title">RIESGO MEDIO</div>
+        <div class="level-desc">El paciente con parkinsonismo cuando aún podía poner música: progresión, cuidadora única, sin explicación de paliativos → Apoyo matricial + soporte al cuidador</div>
+      </div>
+      <div class="risk-level low">
+        <div class="level-title">RIESGO BAJO</div>
+        <div class="level-desc">El paciente Rrom en 2019 al diagnóstico: enfermedad localizada, potencialmente curable → APS con mediación cultural + seguimiento activo</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:Georgia,serif; color:var(--deep-teal); margin:40px 0 20px;">Las tensiones éticas del enfoque de riesgo</h3>
+
+    <div class="narrative">
+      El enfoque de riesgo es poderoso, pero no es neutral. Cuando decidimos que una población está "en riesgo", estamos haciendo un acto político: estamos diciendo que estas personas merecen atención prioritaria. Y el reverso es igualmente político: estamos diciendo que otras pueden esperar.
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--terracotta);">
+      <h3 style="color:var(--terracotta);">¿Quién define el riesgo?</h3>
+      <p>La esposa del paciente con parkinsonismo preguntaba: <em>"¿Por qué nadie nos dijo que ya estaba muriendo?"</em> Esa pregunta revela una definición de riesgo que ninguna escala captura.</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--warm-gold);">
+      <h3 style="color:var(--warm-gold);">El riesgo como profecía autocumplida</h3>
+      <p>Piensen en Pitalito: la paciente con cáncer de vesícula tuvo que retirarse voluntariamente porque no había remisión. Si un territorio no genera datos porque no hay servicios, la ausencia se interpreta como ausencia de necesidad.</p>
+    </div>
+
+    <div class="concept-card" style="border-top-color: var(--sage);">
+      <h3 style="color:var(--sage);">¿Poblaciones vulnerables o vulnerabilizadas?</h3>
+      <p>No es que el paciente Rrom sea "vulnerable": es que fue <strong>vulnerabilizado</strong> por un especialista que decidió no tratarlo, un sistema sin mediación cultural, y una EPS que demoró mes y medio en autorizar la cita.</p>
+    </div>
+
+    <div class="highlight-box sage">
+      <h4>Herramientas de identificación</h4>
+      <ul>
+        <li><strong>NECPAL-CCOMS-ICO:</strong> "Pregunta sorpresa" + indicadores clínicos de progresión. Aplicable en APS</li>
+        <li><strong>SPICT:</strong> Indicadores generales de deterioro + específicos por patología. Para equipos no especializados</li>
+        <li><strong>Gold Standards Framework (GSF):</strong> Marco para identificación proactiva en atención primaria</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <strong>Maestría en Cuidados Paliativos</strong> · Epidemiología del Cuidado Paliativo · Clase 3<br>
+  Las fuerzas invisibles: Determinantes sociales, APS y enfoque de riesgo
+</footer>
+
+<!-- ═══ NAV SCROLL ═══ -->
+<script>
+  // Smooth scroll
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Active section highlight
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const id = entry.target.id;
+        const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Fade-in animations
+  const fadeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.concept-card, .highlight-box, .data-stat, .contrast-row, .activity-box, .model-diagram, .risk-pyramid, .question-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    fadeObserver.observe(el);
+  });
+</script>
+
+</body>
+</html>

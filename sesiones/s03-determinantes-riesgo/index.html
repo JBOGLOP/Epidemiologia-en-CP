@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 3 · Determinantes sociales, APS y enfoque de riesgo — Epidemiología del Cuidado Paliativo</title>
+<meta name="description" content="Sesión 3 del curso Epidemiología del Cuidado Paliativo (37542002), UAN. Determinantes sociales, atención primaria y enfoque de riesgo. 6 de marzo de 2026.">
+<style>
+:root{
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --radius:12px; --radius-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier New',monospace;
+  --serif:Georgia,serif;
+  --acento:var(--salvia); --acento-dark:var(--salvia-dark); --acento-soft:var(--salvia-soft);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--charcoal);background:var(--crema);line-height:1.6}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+a{color:var(--salvia-dark)}
+.envoltura{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+
+.hero{background:linear-gradient(160deg,var(--crema) 0%,var(--salvia-soft) 100%);
+  padding:clamp(2rem,6vw,3.5rem) 0 clamp(1.5rem,4vw,2.5rem);border-bottom:1px solid rgba(45,45,45,.08)}
+.migas{font-size:.8rem;color:var(--gris);margin:0 0 1rem}
+.migas a{color:var(--gris)}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia-dark);
+  font-weight:700;margin:0 0 .5rem}
+h1{font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .6rem}
+.vertebral{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2.2vw,1.3rem);
+  color:var(--salvia-dark);border-left:4px solid var(--salvia);padding:.45em 0 .45em 1em;
+  max-width:54ch;margin:1.3rem 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chip{background:var(--blanco);border:1px solid rgba(45,45,45,.1);border-radius:999px;
+  padding:.3rem .85rem;font-size:.82rem;box-shadow:var(--shadow-soft)}
+
+section{padding:clamp(1.75rem,4vw,2.75rem) 0}
+h2{font-size:clamp(1.2rem,2.8vw,1.6rem);margin:0 0 .8rem}
+p{max-width:66ch}
+
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+.btn{text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px;padding:.55rem 1.2rem;
+  border:1px solid var(--salvia);color:var(--salvia-dark);background:var(--blanco);transition:background .15s ease}
+.btn:hover{background:var(--salvia-soft)}
+.btn--solido{background:var(--salvia-dark);color:var(--blanco);border-color:transparent}
+.btn--solido:hover{background:var(--salvia)}
+
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--blanco);border-radius:var(--radius);padding:1rem 1.15rem;
+  box-shadow:var(--shadow-soft);border-top:3px solid var(--salvia)}
+.card h3{margin:0 0 .3rem;font-size:1rem;color:var(--salvia-dark)}
+.card p{margin:0;font-size:.9rem;color:var(--gris)}
+
+.cascada{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0}
+.eslabon{flex:1 1 7.5rem;background:var(--blanco);border-radius:var(--radius-sm);padding:.6rem .7rem;
+  box-shadow:var(--shadow-soft);font-size:.8rem;border-top:3px solid var(--gris-claro);opacity:.5}
+.eslabon--activo{border-top-color:var(--salvia);opacity:1;font-weight:600}
+.eslabon span{display:block;font-family:var(--mono);font-size:.68rem;color:var(--gris);font-weight:400}
+
+.minutado{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--blanco);
+  border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-soft)}
+.minutado th,.minutado td{padding:.5rem .75rem;text-align:left;border-bottom:1px solid var(--salvia-soft)}
+.minutado th{background:var(--salvia-soft);color:var(--salvia-dark);font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.05em}
+.minutado td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--gris)}
+
+.cita{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--salvia-dark);
+  border-left:4px solid var(--salvia);padding:.5em 0 .5em 1.1em;max-width:58ch;margin:1.2rem 0}
+
+.nota{background:var(--blanco);border-left:4px solid var(--arena);border-radius:var(--radius-sm);
+  padding:.9rem 1.1rem;box-shadow:var(--shadow-soft);font-size:.9rem;color:var(--gris);max-width:66ch}
+.nota strong{color:var(--charcoal)}
+
+footer{background:var(--charcoal);color:var(--crema);margin-top:2rem;padding:1.75rem 0;font-size:.85rem}
+footer a{color:var(--arena-soft)}
+footer p{margin:0 0 .4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="envoltura">
+    <p class="migas"><a href="../../index.html">← Todas las sesiones</a></p>
+    <p class="eyebrow">Unidad 1 · Sesión 3 · 6 de marzo de 2026</p>
+    <h1>Las fuerzas invisibles: determinantes sociales, APS y enfoque de riesgo</h1>
+    <p class="vertebral">
+      ¿Qué determina quién muere acompañado y quién muere solo?
+    </p>
+    <div class="meta">
+      <span class="chip">Primer corte · 35 %</span>
+      <span class="chip">120 minutos</span>
+      <span class="chip">Mural de fragmentos</span>
+      <span class="chip">Prof. Jorge Bogoya López</span>
+    </div>
+    <div class="acciones">
+      <a class="btn btn--solido" href="clase.html">Abrir la clase</a>
+      <a class="btn" href="fragmentos.html">Fragmentos anónimos</a>
+      <a class="btn" href="primer-corte.html">Guía del primer corte</a>
+      <a class="btn" href="docs/guia-docente.docx">Guía docente</a>
+      <a class="btn" href="README.md">Ficha</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="envoltura">
+    <h2>De qué trata</h2>
+    <p>
+      Las dos primeras sesiones establecieron que la necesidad paliativa se produce y que
+      se distribuye de forma desigual. Esta pregunta por qué. Y la respuesta no está en la
+      biología: está en el código postal, el régimen de afiliación, la lengua materna y el
+      género.
+    </p>
+    <p>
+      La sesión recorre tres herramientas: los <strong>determinantes sociales</strong> para
+      entender por qué el mapa tiene la forma que tiene, la <strong>atención primaria</strong>
+      como respuesta estructural y no como consuelo, y el <strong>enfoque de riesgo</strong>
+      para decidir dónde actuar primero sin repartir por igual lo que la desigualdad ha
+      repartido mal.
+    </p>
+  </section>
+
+  <section class="envoltura">
+    <h2>El mural de fragmentos</h2>
+    <p>
+      La sesión abre con las voces de la propia clase. Los <strong>26 fragmentos
+      anónimos</strong> proceden de los casos que los estudiantes entregaron tras la
+      primera sesión, despojados de todo dato identificable y ordenados por tipo de
+      determinante.
+    </p>
+    <p class="cita">
+      «Mi EPS no tiene un programa para los que no queremos vivir.»
+    </p>
+    <p>
+      Se proyectan en silencio y luego se leen en voz alta, despacio. Nadie sabe de quién
+      es cada frase, y eso es exactamente el punto: <strong>al reconocer el patrón, cada
+      quien descubre que lo que vivió como fracaso personal era estructura</strong>. Ahí
+      empieza la epidemiología de los determinantes sociales.
+    </p>
+  </section>
+
+  <section class="envoltura">
+    <h2>Qué ilumina y qué deja en penumbra</h2>
+    <div class="cascada">
+      <div class="eslabon"><span>1</span>Carga de enfermedad</div>
+      <div class="eslabon"><span>2</span>Necesidad estimada</div>
+      <div class="eslabon"><span>3</span>Cobertura</div>
+      <div class="eslabon eslabon--activo"><span>4</span>Brecha de acceso</div>
+      <div class="eslabon"><span>5</span>Calidad del morir</div>
+    </div>
+    <p class="nota">
+      <strong>Ilumina el eslabón 4:</strong> la brecha entre quienes necesitan cuidados
+      paliativos y quienes efectivamente los reciben, y sobre todo <em>qué explica</em> esa
+      brecha.
+      <br><br>
+      <strong>Qué deja en penumbra:</strong> el tamaño. Los determinantes sociales explican
+      el mecanismo pero no lo cuantifican; nombrar la ruralidad como barrera no dice cuánto
+      pesa frente al régimen de afiliación. Medir esa contribución exige las medidas de la
+      Sesión 4 y el control de confusión de la Sesión 5.
+    </p>
+  </section>
+
+  <section class="envoltura">
+    <h2>Qué vas a hacer</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Mural de voces</h3>
+        <p>26 fragmentos anónimos con modo proyección, navegables con las flechas del
+        teclado para el aula presencial.</p>
+      </article>
+      <article class="card">
+        <h3>Determinantes en capas</h3>
+        <p>Del modelo de Dahlgren-Whitehead al gradiente social: por qué la posición
+        social predice la calidad del morir.</p>
+      </article>
+      <article class="card">
+        <h3>Don Aurelio y el riesgo</h3>
+        <p>Un solo hombre que reúne todos los factores de la lista. Ninguno es una
+        característica suya.</p>
+      </article>
+      <article class="card">
+        <h3>Guía del primer corte</h3>
+        <p>Análisis epidemiológico territorial: instrucciones, parámetros de entrega y
+        rúbrica completa.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="envoltura">
+    <h2>Minutado</h2>
+    <table class="minutado">
+      <thead><tr><th>Tiempo</th><th>Bloque</th></tr></thead>
+      <tbody>
+        <tr><td>0–20</td><td>Sus María Luisas hablan · mural de fragmentos</td></tr>
+        <tr><td>20–50</td><td>Determinantes sociales de la salud en cuidados paliativos</td></tr>
+        <tr><td>50–75</td><td>Atención primaria como respuesta estructural</td></tr>
+        <tr><td>75–110</td><td>Enfoque de riesgo · ¿a quién cuidar primero y por qué?</td></tr>
+        <tr><td>110–120</td><td>Cierre y presentación del primer corte</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="envoltura">
+    <h2>Sobre los fragmentos y la privacidad</h2>
+    <p class="nota">
+      Los 26 fragmentos <strong>proceden de trabajos de estudiantes</strong> del curso,
+      recogidos con fines docentes y anonimizados: no contienen nombres, instituciones,
+      fechas ni datos que permitan identificar a nadie, ni al estudiante ni a la persona
+      que acompañó.
+      <br><br>
+      La <strong>guía del primer corte</strong> se publica sin el listado nominal de los
+      grupos de trabajo, que se conserva en los archivos del curso. El resto —propósito,
+      instrucciones, parámetros y rúbrica— está completo.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p><strong>Epidemiología del Cuidado Paliativo</strong> · 37542002 · Sesión 3</p>
+    <p>Maestría en Cuidados Paliativos · <a href="https://www.uan.edu.co">Universidad Antonio Nariño</a></p>
+    <p><a href="../../index.html">Volver al índice del curso</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

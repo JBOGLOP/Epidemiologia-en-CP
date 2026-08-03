@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase 3 — Fragmentos Anónimos: Sus María Luisas Hablan</title>
+<style>
+:root {
+    --deep: #2D2D2D;
+    --teal: #5C6E54;
+    --terra: #B85C3C;
+    --gold: #A07930;
+    --sage: #7A8B6F;
+    --sand: #F5EEDD;
+    --cream: #FAF6EF;
+    --pale-terra: #EFD5C8;
+    --pale-teal: #D9E0D2;
+    --pale-gold: #F4E4BC;
+    --pale-sage: #D9E0D2;
+    --dark: #2D2D2D;
+    --mid: #595959;
+    --light: #A6A6A6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
+    background: var(--sand);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* ═══ HEADER ═══ */
+  header {
+    background: linear-gradient(160deg, var(--deep) 0%, var(--teal) 100%);
+    padding: 80px 40px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: var(--sand);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .header-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: #fff;
+    font-weight: 400;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  header h1 em { color: var(--gold); font-style: italic; }
+
+  .header-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ═══ NAV ═══ */
+  .usage-bar {
+    background: var(--cream);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 16px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+
+  .usage-bar .inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .usage-pill {
+    background: var(--teal);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .usage-text {
+    font-size: 0.82rem;
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  .btn-mode {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-mode button {
+    background: transparent;
+    border: 1px solid #A6A6A6;
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
+    color: var(--mid);
+    transition: all 0.3s;
+  }
+
+  .btn-mode button.active, .btn-mode button:hover {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  /* ═══ MAIN ═══ */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 50px 40px 80px;
+  }
+
+  /* ═══ SECTION INTRO ═══ */
+  .section-intro {
+    margin-bottom: 50px;
+  }
+
+  .section-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--teal);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .section-intro p {
+    font-size: 0.92rem;
+    color: var(--mid);
+    max-width: 700px;
+    line-height: 1.75;
+  }
+
+  .section-intro .docent-note {
+    background: var(--pale-gold);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    margin-top: 20px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.85rem;
+    color: #6B4F0F;
+    line-height: 1.7;
+  }
+
+  .section-intro .docent-note strong { color: var(--gold); }
+
+  /* ═══ CATEGORY SECTIONS ═══ */
+  .category {
+    margin-bottom: 60px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid;
+  }
+
+  .category-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .category-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .category-count {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-left: auto;
+  }
+
+  /* Category colors */
+  .cat-sistema .category-header { border-color: var(--terra); }
+  .cat-sistema .category-icon { background: var(--terra); }
+  .cat-sistema .category-header h3 { color: var(--terra); }
+  .cat-sistema .category-count { background: var(--pale-terra); color: var(--terra); }
+
+  .cat-cultural .category-header { border-color: var(--teal); }
+  .cat-cultural .category-icon { background: var(--teal); }
+  .cat-cultural .category-header h3 { color: var(--teal); }
+  .cat-cultural .category-count { background: var(--pale-teal); color: var(--teal); }
+
+  .cat-genero .category-header { border-color: var(--gold); }
+  .cat-genero .category-icon { background: var(--gold); }
+  .cat-genero .category-header h3 { color: var(--gold); }
+  .cat-genero .category-count { background: var(--pale-gold); color: var(--gold); }
+
+  .cat-profesional .category-header { border-color: var(--sage); }
+  .cat-profesional .category-icon { background: var(--sage); }
+  .cat-profesional .category-header h3 { color: var(--sage); }
+  .cat-profesional .category-count { background: var(--pale-sage); color: var(--sage); }
+
+  .cat-dignidad .category-header { border-color: #8B7B5C; }
+  .cat-dignidad .category-icon { background: #8B7B5C; }
+  .cat-dignidad .category-header h3 { color: #8B7B5C; }
+  .cat-dignidad .category-count { background: #D9E0D2; color: #8B7B5C; }
+
+  /* ═══ FRAGMENT CARDS ═══ */
+  .fragment {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .fragment:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+  }
+
+  .fragment-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .fragment-quote::before { content: '\201C'; color: var(--terra); font-size: 1.5rem; font-weight: 700; margin-right: 2px; }
+  .fragment-quote::after { content: '\201D'; color: var(--terra); font-size: 1.5rem; font-weight: 700; margin-left: 2px; }
+
+  .fragment-context {
+    font-size: 0.78rem;
+    color: var(--light);
+    line-height: 1.5;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .fragment-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .ftag {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .ftag.dss { background: var(--pale-teal); color: var(--teal); }
+  .ftag.aps { background: var(--pale-sage); color: var(--sage); }
+  .ftag.riesgo { background: var(--pale-terra); color: var(--terra); }
+  .ftag.genero { background: var(--pale-gold); color: var(--gold); }
+
+  /* ═══ PROJECTION MODE ═══ */
+  .projection-view { display: none; }
+
+  body.projection-mode .full-view { display: none; }
+  body.projection-mode .projection-view { display: block; }
+  body.projection-mode { background: var(--deep); }
+  body.projection-mode header { display: none; }
+  body.projection-mode .usage-bar { background: rgba(27,45,58,0.95); border-bottom-color: rgba(255,255,255,0.08); }
+  body.projection-mode .usage-pill { background: var(--terra); }
+  body.projection-mode .usage-text { color: rgba(255,255,255,0.5); }
+
+  .proj-slide {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    text-align: center;
+  }
+
+  .proj-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #fff;
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 800px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .proj-quote::before { content: '\201C'; color: var(--gold); font-size: 3rem; display: block; margin-bottom: 20px; font-style: normal; }
+
+  .proj-context {
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-top: 30px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
+    font-weight: 500;
+  }
+
+  .proj-nav {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .proj-nav button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .proj-nav button:hover { background: var(--terra); border-color: var(--terra); }
+
+  .proj-counter {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+    min-width: 60px;
+    text-align: center;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ═══ MURAL SECTION ═══ */
+  .mural-section {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 36px;
+    margin-top: 50px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .mural-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--terra);
+    margin-bottom: 16px;
+  }
+
+  .mural-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .mural-card {
+    background: var(--sand);
+    padding: 16px 18px;
+    border-radius: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--dark);
+    line-height: 1.6;
+    border-left: 3px solid;
+    transition: transform 0.2s;
+  }
+
+  .mural-card:hover { transform: rotate(-0.5deg) scale(1.01); }
+
+  .mural-card:nth-child(6n+1) { border-color: var(--terra); }
+  .mural-card:nth-child(6n+2) { border-color: var(--teal); }
+  .mural-card:nth-child(6n+3) { border-color: var(--gold); }
+  .mural-card:nth-child(6n+4) { border-color: var(--sage); }
+  .mural-card:nth-child(6n+5) { border-color: #8B7B5C; }
+  .mural-card:nth-child(6n+6) { border-color: var(--deep); }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 0.75rem;
+    color: var(--light);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    margin-top: 60px;
+  }
+
+  @media (max-width: 768px) {
+    main { padding: 30px 20px 60px; }
+    .fragment { padding: 18px 20px; }
+    .mural-grid { grid-template-columns: 1fr; }
+    .proj-slide { padding: 60px 30px; }
+  }
+
+/* Rótulos de honestidad de datos (CLAUDE.md, reglas de contenido) */
+.rotulo{display:inline-block;font-size:.68em;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;padding:.15em .55em;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.rotulo--didactico{background:#D9E0D2;color:#5C6E54}
+.rotulo--verificar{background:#F4E4BC;color:#6B4F0F}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-tag">Clase 3 · Parte I: Apertura · Material para el docente</p>
+  <h1>Sus <em>María Luisas</em> hablan</h1>
+  <p class="header-sub">Fragmentos anónimos extraídos de los 6 trabajos estudiantiles para la actividad de apertura. Revelan fuerzas estructurales que se repiten en cada historia.</p>
+</header>
+
+<div class="usage-bar">
+  <div class="inner">
+    <span class="usage-pill">Recurso docente</span>
+    <span class="usage-text">6 trabajos · 24 fragmentos seleccionados · 5 categorías de fuerza estructural</span>
+    <div class="btn-mode">
+      <button class="active" onclick="setMode('full')">Vista completa</button>
+      <button onclick="setMode('projection')">Modo proyección</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ═══ FULL VIEW ═══ -->
+  <div class="full-view">
+
+    <div class="section-intro">
+      <h2>Cómo usar estos fragmentos</h2>
+      <p>Seleccione 8-10 fragmentos de las categorías más relevantes. Proyéctelos en silencio al inicio de la clase, luego léalos en voz alta lentamente. Los estudiantes reconocerán patrones sin saber de quién es cada frase. Eso es epidemiología paliativa: descubrir que lo que parece individual es estructural.</p>
+      <div class="docent-note">
+        <strong>✎ Nota:</strong> Use el <em>Modo proyección</em> (botón arriba) para presentar los fragmentos uno a uno con fondo oscuro, ideal para aula presencial. Las flechas ← → o las teclas del teclado permiten navegar entre fragmentos.
+      </div>
+    </div>
+
+    <!-- ═══ CATEGORÍA 1: SISTEMA DE SALUD ═══ -->
+    <div class="category cat-sistema">
+      <div class="category-header">
+        <div class="category-icon">⚕</div>
+        <h3>Barreras del sistema de salud</h3>
+        <span class="category-count">8 fragmentos</span>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Sabíamos que existía una opción que funcionaba, pero no estaba disponible. El dolor se volvió progresivamente más complejo y refractario.</p>
+        <div class="fragment-context">
+          Paciente con cáncer de colon avanzado. El desabastecimiento de metadona obligó a rotaciones opioides sucesivas que no lograban control del dolor.
+          <div class="fragment-tags">
+            <span class="ftag dss">Acceso a medicamentos</span>
+            <span class="ftag riesgo">Sufrimiento evitable</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">El trámite administrativo fue más lento de lo que su condición clínica permitía.</p>
+        <div class="fragment-context">
+          Paciente que solicitó eutanasia. Durante la espera desarrolló obstrucción intestinal completa y sufrimiento refractario.
+          <div class="fragment-tags">
+            <span class="ftag dss">Burocracia del sistema</span>
+            <span class="ftag riesgo">Ventana temporal perdida</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Mi EPS no tiene un programa para los que no queremos vivir.</p>
+        <div class="fragment-context">
+          Mujer de 29 años con enfermedad renal terminal de origen autoinmune. No existía programa paliativo para enfermedades no oncológicas en su aseguradora.
+          <div class="fragment-tags">
+            <span class="ftag dss">Exclusión no oncológica</span>
+            <span class="ftag aps">Brecha de cobertura</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Hubo un acto de alto riesgo: retiro voluntario y viajar sin algún tipo de tratamiento — tres horas de viaje — hasta ingresar a otro hospital.</p>
+        <div class="fragment-context">
+          Mujer de 76 años con cáncer de vesícula biliar avanzado, régimen subsidiado, residente en zona rural. No se logró la remisión desde segundo nivel.
+          <div class="fragment-tags">
+            <span class="ftag dss">Inequidad territorial</span>
+            <span class="ftag aps">Falla del sistema de referencia</span>
+            <span class="ftag riesgo">Régimen subsidiado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Cada tres a seis meses le cambiaban de reumatólogo y muchas veces no había medicamentos. El último trasplante se perdió porque no tuvo inmunosupresores.</p>
+        <div class="fragment-context">
+          Mujer joven con lupus eritematoso sistémico. Discontinuidad asistencial y desabastecimiento farmacológico durante 10 años de enfermedad.
+          <div class="fragment-tags">
+            <span class="ftag dss">Fragmentación del sistema</span>
+            <span class="ftag dss">Desabastecimiento</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">A la consulta de cuidados paliativos llega un mes y medio después, por dificultades en trámites de autorización y desconocimiento de la familia en los pasos para sacar la cita.</p>
+        <div class="fragment-context">
+          Paciente del pueblo Rrom (gitano), analfabeto, régimen subsidiado. Ya cursaba con metástasis óseas y dolor severo no controlado.
+          <div class="fragment-tags">
+            <span class="ftag dss">Barreras administrativas</span>
+            <span class="ftag riesgo">Población vulnerabilizada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">El grupo de médicos tratantes no entendía bien cómo se realizaba el trámite de voluntades anticipadas. Desafortunadamente yo no conocía a ninguno de ellos para orientarles.</p>
+        <div class="fragment-context">
+          Paciente con glioblastoma que solicitó voluntad anticipada. Perdió capacidad cognitiva antes de formalizar el trámite.
+          <div class="fragment-tags">
+            <span class="ftag dss">Desconocimiento normativo</span>
+            <span class="ftag riesgo">Ventana temporal perdida</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">El especialista decidió no darle ningún tratamiento por la limitación cultural. No les dieron información adicional, consecuencias futuras, ni explicación de las intervenciones.</p>
+        <div class="fragment-context">
+          Paciente del pueblo Rrom con cáncer de próstata, diagnóstico temprano en 2019. Sin tratamiento durante 6 años, progresó a metástasis óseas.
+          <div class="fragment-tags">
+            <span class="ftag dss">Discriminación cultural</span>
+            <span class="ftag riesgo">Oportunidad perdida</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CATEGORÍA 2: DETERMINANTES CULTURALES ═══ -->
+    <div class="category cat-cultural">
+      <div class="category-header">
+        <div class="category-icon">🌍</div>
+        <h3>Determinantes culturales y territoriales</h3>
+        <span class="category-count">5 fragmentos</span>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Su esposa y su madre — ambas analfabetas — hablan entre ellos su idioma romaní.</p>
+        <div class="fragment-context">
+          Familia Rrom acompañando a paciente oncológico. Barrera idiomática y de alfabetización que el sistema no contempló en ningún momento de la atención.
+          <div class="fragment-tags">
+            <span class="ftag dss">Barrera cultural e idiomática</span>
+            <span class="ftag aps">Diversidad no contemplada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Nadie les explicó qué era cuidado paliativo. Solo entendían como si ya fuera el final de su vida. Nadie los visitó, nadie les explicó.</p>
+        <div class="fragment-context">
+          Familia de paciente con parkinsonismo avanzado. El neurólogo dijo "no hay nada que hacer" y derivó a cuidados paliativos sin ninguna explicación.
+          <div class="fragment-tags">
+            <span class="ftag dss">Comunicación deficiente</span>
+            <span class="ftag aps">Abandono asistencial</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Dejó su levodopa y recurrió a rituales espirituales y brebajes para curar su enfermedad.</p>
+        <div class="fragment-context">
+          Paciente con parkinsonismo. Cuando la medicina no ofreció respuestas comprensibles ni esperanza, la espiritualidad llenó el vacío.
+          <div class="fragment-tags">
+            <span class="ftag dss">Determinante cultural</span>
+            <span class="ftag riesgo">Abandono terapéutico</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Nació en una vereda a una hora de Villa de Leyva. Ella no volvió en los últimos 10 años.</p>
+        <div class="fragment-context">
+          Mujer de 29 años que pasó su última década entre hospitales y diálisis. El territorio de origen se convirtió en un lugar al que nunca pudo regresar.
+          <div class="fragment-tags">
+            <span class="ftag dss">Desarraigo territorial</span>
+            <span class="ftag genero">Pérdida de identidad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Solo el 10% de las instituciones en el país cuenta con formato de voluntades anticipadas. La eutanasia solo está presente en el 0.3% de los fallecimientos.</p>
+        <div class="fragment-context">
+          Reflexión del estudiante a partir de datos del Atlas de Cuidados Paliativos 2025. La brecha entre la norma legal y la implementación real.
+          <div class="fragment-tags">
+            <span class="ftag dss">Brecha normativa</span>
+            <span class="ftag aps">Política vs. realidad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CATEGORÍA 3: GÉNERO Y CUIDADO ═══ -->
+    <div class="category cat-genero">
+      <div class="category-header">
+        <div class="category-icon">♀</div>
+        <h3>Género, carga del cuidador y roles familiares</h3>
+        <span class="category-count">4 fragmentos</span>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Mis hermanos no están de acuerdo ya que "era mi responsabilidad cuidar la casa". Mi madre, por su edad y su demencia, no puede tomar decisiones que me apoyen.</p>
+        <div class="fragment-context">
+          Mujer de 29 años que decidió suspender diálisis. Sus hermanos varones no aceptaban su decisión porque necesitaban que ella siguiera cuidando a la madre.
+          <div class="fragment-tags">
+            <span class="ftag genero">Roles de género</span>
+            <span class="ftag dss">Autonomía condicionada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Su amada esposa aún se cuestiona: ¿dónde estaba el apoyo de cuidados paliativos? Nunca asistió una psicóloga, una trabajadora social, un médico.</p>
+        <div class="fragment-context">
+          Cuidadora principal de paciente con parkinsonismo. Cargó sola con el cuidado completo durante años sin ningún soporte del sistema.
+          <div class="fragment-tags">
+            <span class="ftag genero">Cuidadora invisible</span>
+            <span class="ftag aps">Soporte ausente</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">En la sociedad latina, el cuidado recae casi exclusivamente en las mujeres — hijas o esposas.</p>
+        <div class="fragment-context">
+          Reflexión del estudiante sobre cómo la estructura cultural de género determina quién cuida y quién sufre en silencio.
+          <div class="fragment-tags">
+            <span class="ftag genero">Determinante de género</span>
+            <span class="ftag dss">Trabajo invisible</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Las cosas básicas como bañarse, ir al baño, vestirse, comer, eran tareas supremamente difíciles.</p>
+        <div class="fragment-context">
+          Descripción del deterioro funcional progresivo en parkinsonismo. Cada una de esas "tareas básicas" recaía sobre los hombros de una sola persona.
+          <div class="fragment-tags">
+            <span class="ftag genero">Carga del cuidador</span>
+            <span class="ftag aps">Necesidad de atención domiciliaria</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CATEGORÍA 4: DETERMINANTES DEL PROFESIONAL ═══ -->
+    <div class="category cat-profesional">
+      <div class="category-header">
+        <div class="category-icon">🩺</div>
+        <h3>Determinantes del profesional de salud</h3>
+        <span class="category-count">4 fragmentos</span>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Generalmente esperamos que el paciente dé el primer paso para entrar a discutir el tema del final de vida. Siempre lo tengo presente, pero por las barreras culturales, sociales, religiosas no siempre se puede mencionar.</p>
+        <div class="fragment-context">
+          Confesión de un profesional de salud. Reconoce que la barrera está también dentro del profesional, no solo fuera.
+          <div class="fragment-tags">
+            <span class="ftag dss">Barrera del profesional</span>
+            <span class="ftag riesgo">Oportunidad perdida</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Don Hébert, no hay nada que hacer, de ahora en adelante seguirá siendo manejado por cuidados paliativos.</p>
+        <div class="fragment-context">
+          Palabras del neurólogo al comunicar la derivación. Una sentencia disfrazada de indicación médica. Nadie explicó después qué significaba "cuidados paliativos".
+          <div class="fragment-tags">
+            <span class="ftag dss">Comunicación iatrogénica</span>
+            <span class="ftag aps">Transición fallida</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Vine a conocer los hermanos de mi paciente el día que ella murió.</p>
+        <div class="fragment-context">
+          El profesional reconoce que durante toda la atención nunca exploró la red familiar de la paciente. El entorno se reveló demasiado tarde.
+          <div class="fragment-tags">
+            <span class="ftag dss">Red familiar invisible</span>
+            <span class="ftag aps">Conocimiento tardío</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">No le formularon ningún tratamiento analgésico ni intervenciones adicionales. Fue derivado a cuidados paliativos como si fuera un punto final y no un comienzo.</p>
+        <div class="fragment-context">
+          Paciente del pueblo Rrom con metástasis óseas y dolor severo. La derivación fue un acto de abandono, no de cuidado.
+          <div class="fragment-tags">
+            <span class="ftag dss">Derivación como abandono</span>
+            <span class="ftag riesgo">Dolor no tratado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CATEGORÍA 5: DIGNIDAD Y ÚLTIMO DESEO ═══ -->
+    <div class="category cat-dignidad">
+      <div class="category-header">
+        <div class="category-icon">✦</div>
+        <h3>Dignidad, autonomía y último deseo</h3>
+        <span class="category-count">5 fragmentos</span>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Estaba sentada en la sala, jugando con sus nietos, riendo con ellos. Sabía que en pocas horas iniciaríamos la sedación, y aun así eligió vivir plenamente ese momento.</p>
+        <div class="fragment-context">
+          Mujer de 73 años con cáncer de colon, antes del inicio de la sedación paliativa. La dignidad como acto de presencia hasta el final.
+          <div class="fragment-tags">
+            <span class="ftag genero">Dignidad activa</span>
+            <span class="ftag dss">Morir en casa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Lo que terminó por apagar su llama fue un día cualquiera en que la única funcionalidad que le quedaba — su mano para dar clic en el mouse y poner música — la perdió.</p>
+        <div class="fragment-context">
+          Paciente con parkinsonismo avanzado. Su última conexión con la vida era la música. Cuando perdió la capacidad de ponerla, se sumió en una depresión terminal.
+          <div class="fragment-tags">
+            <span class="ftag dss">Pérdida de identidad</span>
+            <span class="ftag aps">Lo que importa al paciente</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Me siento abandonada y lo peor, me siento sola.</p>
+        <div class="fragment-context">
+          Mujer de 29 años con enfermedad renal terminal, tres días antes de morir. Había decidido suspender diálisis. Ningún equipo paliativo la acompañó.
+          <div class="fragment-tags">
+            <span class="ftag dss">Soledad al final de la vida</span>
+            <span class="ftag aps">Ausencia de acompañamiento</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">Si murió en casa, pero no es solo morir en casa. Es morir en casa en un entorno adecuado, con su familia, con apoyo y con dignidad.</p>
+        <div class="fragment-context">
+          Reflexión de la esposa del paciente con parkinsonismo. El lugar de muerte no garantiza la calidad de la muerte.
+          <div class="fragment-tags">
+            <span class="ftag aps">Morir en casa ≠ morir bien</span>
+            <span class="ftag dss">Calidad vs. lugar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment">
+        <p class="fragment-quote">El sufrimiento de los pacientes no siempre proviene de la enfermedad, sino también de las fallas estructurales del sistema de salud.</p>
+        <div class="fragment-context">
+          Reflexión del profesional tras acompañar a una paciente cuyo dolor fue agravado por desabastecimiento de opioides.
+          <div class="fragment-tags">
+            <span class="ftag dss">Sufrimiento estructural</span>
+            <span class="ftag riesgo">Sufrimiento evitable</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MURAL SECTION ═══ -->
+    <div class="mural-section">
+      <h2>🗂 Selección sugerida para el mural (8 fragmentos clave)</h2>
+      <p style="font-size:0.88rem; color:var(--mid); margin-bottom:16px;">Estos 8 fragmentos cubren las 5 categorías y funcionan especialmente bien para la lectura en voz alta por su fuerza narrativa y diversidad temática.</p>
+
+      <div class="mural-grid">
+        <div class="mural-card">"Sabíamos que existía una opción que funcionaba, pero no estaba disponible."</div>
+        <div class="mural-card">"Mi EPS no tiene un programa para los que no queremos vivir."</div>
+        <div class="mural-card">"Tuvo que retirarse voluntariamente y viajar tres horas sin tratamiento."</div>
+        <div class="mural-card">"Nadie les explicó qué era cuidado paliativo. Nadie los visitó."</div>
+        <div class="mural-card">"Mis hermanos no están de acuerdo: era mi responsabilidad cuidar la casa."</div>
+        <div class="mural-card">"Generalmente esperamos que el paciente dé el primer paso para hablar del final de vida."</div>
+        <div class="mural-card">"Vine a conocer los hermanos de mi paciente el día que ella murió."</div>
+        <div class="mural-card">"La única funcionalidad que le quedaba — dar clic para poner música — la perdió."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PROJECTION VIEW ═══ -->
+  <div class="projection-view" id="projectionView"></div>
+</main>
+
+<footer>
+  <strong>Maestría en Cuidados Paliativos</strong> · Epidemiología del Cuidado Paliativo · Clase 3 — Material docente<br>
+  Fragmentos anónimos extraídos de 6 trabajos "Tu María Luisa" · Todos los datos identificatorios han sido removidos
+</footer>
+
+<script>
+  // Projection mode data
+  const slides = [
+    { quote: "Sabíamos que existía una opción que funcionaba, pero no estaba disponible. El dolor se volvió progresivamente más complejo y refractario.", ctx: "Desabastecimiento de opioides" },
+    { quote: "El trámite administrativo fue más lento de lo que su condición clínica permitía.", ctx: "Solicitud de eutanasia" },
+    { quote: "Mi EPS no tiene un programa para los que no queremos vivir.", ctx: "Enfermedad renal terminal · No oncológica" },
+    { quote: "Tuvo que retirarse voluntariamente y viajar tres horas sin tratamiento hasta llegar a otro hospital.", ctx: "Zona rural · Régimen subsidiado" },
+    { quote: "Nadie les explicó qué era cuidado paliativo. Solo entendían como si ya fuera el final de su vida. Nadie los visitó, nadie les explicó.", ctx: "Comunicación del diagnóstico" },
+    { quote: "Mis hermanos no están de acuerdo ya que era mi responsabilidad cuidar la casa.", ctx: "Decisión de suspender diálisis · Roles de género" },
+    { quote: "El especialista decidió no darle ningún tratamiento por la limitación cultural.", ctx: "Pueblo Rrom · 6 años sin tratamiento" },
+    { quote: "Generalmente esperamos que el paciente dé el primer paso para hablar del final de vida.", ctx: "Barrera del profesional de salud" },
+    { quote: "Vine a conocer los hermanos de mi paciente el día que ella murió.", ctx: "Red familiar invisible" },
+    { quote: "Lo que terminó por apagar su llama fue un día cualquiera en que la única funcionalidad que le quedaba — su mano para dar clic y poner música — la perdió.", ctx: "Pérdida de identidad · Parkinsonismo" },
+    { quote: "Me siento abandonada y lo peor, me siento sola.", ctx: "Tres días antes de morir · Sin equipo paliativo" },
+    { quote: "Si murió en casa, pero no es solo morir en casa. Es morir en casa con apoyo y con dignidad.", ctx: "Reflexión de la cuidadora" },
+    { quote: "El sufrimiento de los pacientes no siempre proviene de la enfermedad, sino de las fallas estructurales del sistema de salud.", ctx: "Reflexión del profesional" },
+    { quote: "Ella no volvió en los últimos 10 años...", ctx: "Villa de Leyva · El territorio perdido" },
+  ];
+
+  let currentSlide = 0;
+
+  function setMode(mode) {
+    document.querySelectorAll('.btn-mode button').forEach(b => b.classList.remove('active'));
+    if (mode === 'projection') {
+      document.body.classList.add('projection-mode');
+      document.querySelectorAll('.btn-mode button')[1].classList.add('active');
+      renderSlide();
+    } else {
+      document.body.classList.remove('projection-mode');
+      document.querySelectorAll('.btn-mode button')[0].classList.add('active');
+    }
+  }
+
+  function renderSlide() {
+    const view = document.getElementById('projectionView');
+    const s = slides[currentSlide];
+    view.innerHTML = `
+      <div class="proj-slide">
+        <div>
+          <p class="proj-quote" style="animation:fadeUp 0.8s ease forwards;">${s.quote}</p>
+          <p class="proj-context">${s.ctx}</p>
+        </div>
+      </div>
+      <div class="proj-nav">
+        <button onclick="prevSlide()">◂</button>
+        <span class="proj-counter">${currentSlide + 1} / ${slides.length}</span>
+        <button onclick="nextSlide()">▸</button>
+      </div>
+    `;
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    renderSlide();
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    renderSlide();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!document.body.classList.contains('projection-mode')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key === 'Escape') setMode('full');
+  });
+</script>
+
+</body>
+</html>

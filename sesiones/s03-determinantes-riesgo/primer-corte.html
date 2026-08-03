@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis Epidemiológico Territorial — Primer Corte | Epidemiología del Cuidado Paliativo</title>
+<style>
+:root {
+  --color-bg: #FAF6EF;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F5EEDD;
+  --color-ink: #2D2D2D;
+  --color-ink-light: #595959;
+  --color-ink-muted: #A6A6A6;
+  --color-accent: #5C6E54;
+  --color-accent-light: #D9E0D2;
+  --color-accent-dark: #5C6E54;
+  --color-warm: #B85C3C;
+  --color-warm-light: #EFD5C8;
+  --color-warm-bg: #EFD5C8;
+  --color-gold: #A07930;
+  --color-gold-light: #F4E4BC;
+  --color-border: #F5EEDD;
+  --color-border-light: #F5EEDD;
+  --color-sobresaliente: #5C6E54;
+  --color-bueno: #7A8B6F;
+  --color-aceptable: #A07930;
+  --color-insuficiente: #9C4830;
+  --font-display: Georgia, serif;
+  --font-body: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
+  --font-mono: 'Courier New', monospace;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-soft: 0 2px 20px rgba(44,36,32,0.06);
+  --shadow-card: 0 4px 24px rgba(44,36,32,0.08);
+  --shadow-hover: 0 8px 32px rgba(44,36,32,0.12);
+  --max-width: 900px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ───── HERO ───── */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #2D2D2D 0%, #5C6E54 40%, #7A8B6F 70%, #5C6E54 100%);
+  color: white;
+  padding: 0;
+  overflow: hidden;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(196,112,75,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--color-bg) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 40px 100px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+  animation: fadeSlideDown 0.6s ease-out;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--color-warm);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(196,112,75,0.6);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  animation: fadeSlideDown 0.7s ease-out 0.1s both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: rgba(255,248,240,0.9);
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 32px;
+  animation: fadeSlideDown 0.7s ease-out 0.2s both;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  animation: fadeSlideDown 0.7s ease-out 0.3s both;
+}
+
+.hero-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+}
+
+.hero-meta-item .label {
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hero-meta-item .value { display: block; }
+
+/* ───── NAV ───── */
+.nav-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow 0.3s ease;
+}
+
+.nav-sticky.scrolled { box-shadow: 0 2px 16px rgba(44,36,32,0.08); }
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent-light);
+}
+
+.nav-link.active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+  font-weight: 600;
+}
+
+.nav-link .nav-icon { font-size: 1rem; }
+
+/* ───── MAIN ───── */
+.main-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+/* ───── SECTIONS ───── */
+.section {
+  margin-bottom: 64px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 1px;
+}
+
+.section h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.section p {
+  color: var(--color-ink-light);
+  margin-bottom: 16px;
+  font-size: 1.02rem;
+}
+
+/* ───── QUOTE BLOCK ───── */
+.quote-block {
+  position: relative;
+  background: linear-gradient(135deg, var(--color-accent-light) 0%, #D9E0D2 100%);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 28px 32px;
+  margin: 28px 0;
+}
+
+.quote-block p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-accent-dark);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.quote-block .quote-icon {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 2.5rem;
+  color: rgba(27,107,90,0.1);
+  font-family: var(--font-display);
+}
+
+/* ───── GROUP TABLE ───── */
+.groups-container {
+  display: grid;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.group-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.group-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--color-accent-light);
+  border-bottom: 1px solid var(--color-border-light);
+  cursor: pointer;
+}
+
+.group-number {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 50%;
+}
+
+.group-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-accent-dark);
+}
+
+.group-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  background: rgba(27,107,90,0.08);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.group-members {
+  padding: 0;
+}
+
+.member-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  padding: 12px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: 0.92rem;
+  transition: background 0.2s ease;
+}
+
+.member-row:last-child { border-bottom: none; }
+.member-row:hover { background: var(--color-surface-warm); }
+
+.member-name { font-weight: 500; color: var(--color-ink); }
+
+.member-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  background: var(--color-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.member-email {
+  font-size: 0.82rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.member-email:hover { text-decoration: underline; }
+
+/* ───── IMPORTANT NOTE ───── */
+.note-box {
+  background: var(--color-warm-light);
+  border: 1px solid rgba(196,112,75,0.2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 24px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.note-box .note-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.note-box p {
+  font-size: 0.94rem;
+  color: var(--color-ink-light);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.note-box strong { color: var(--color-warm); }
+
+/* ───── INSTRUCTION CARDS ───── */
+.instruction-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin: 28px 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.instruction-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.instruction-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, var(--color-surface-warm) 0%, var(--color-surface) 100%);
+  border-bottom: 1px solid var(--color-border-light);
+  cursor: pointer;
+  user-select: none;
+}
+
+.instruction-letter {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.instruction-title-block { flex: 1; }
+
+.instruction-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.instruction-theme {
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  margin-top: 2px;
+}
+
+.instruction-toggle {
+  font-size: 1.2rem;
+  color: var(--color-ink-muted);
+  transition: transform 0.3s ease;
+}
+
+.instruction-card.open .instruction-toggle { transform: rotate(180deg); }
+
+.instruction-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.instruction-card.open .instruction-body {
+  max-height: 2000px;
+}
+
+.instruction-content {
+  padding: 24px;
+}
+
+.instruction-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.instruction-content ul li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  font-size: 0.96rem;
+  color: var(--color-ink-light);
+  line-height: 1.65;
+}
+
+.instruction-content ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+}
+
+.instruction-content ul ul li::before {
+  border-color: var(--color-warm);
+  width: 6px;
+  height: 6px;
+  top: 15px;
+  background: var(--color-warm);
+}
+
+.instruction-content ul ul {
+  margin-left: 8px;
+}
+
+.instruction-content strong { color: var(--color-ink); }
+
+.highlight-box {
+  background: var(--color-gold-light);
+  border: 1px solid rgba(184,134,11,0.2);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--color-ink-light);
+}
+
+.highlight-box strong { color: var(--color-gold); }
+
+/* ───── PARAMETERS TABLE ───── */
+.params-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 24px 0;
+  font-size: 0.93rem;
+}
+
+.params-table thead th {
+  background: var(--color-accent);
+  color: white;
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.params-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: top;
+}
+
+.params-table tbody tr:last-child td { border-bottom: none; }
+
+.params-table tbody tr:nth-child(even) { background: var(--color-surface-warm); }
+.params-table tbody tr:hover { background: var(--color-accent-light); }
+
+.params-table .param-name {
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+.params-table .param-value { color: var(--color-ink-light); }
+
+/* ───── RUBRIC ───── */
+.rubric-overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.rubric-pie {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.rubric-pie:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.rubric-pie.active {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
+}
+
+.rubric-pie-circle {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  position: relative;
+}
+
+.rubric-pie-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.rubric-pie-circle circle {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.rubric-pie-circle .bg { stroke: var(--color-border-light); }
+
+.rubric-pie-circle .progress {
+  stroke: var(--color-accent);
+  stroke-dasharray: 188.5;
+  stroke-dashoffset: 141.37;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.rubric-pie-percent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-accent);
+}
+
+.rubric-pie-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-light);
+  line-height: 1.4;
+}
+
+.rubric-detail {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 24px 0;
+  display: none;
+}
+
+.rubric-detail.visible { display: block; animation: fadeIn 0.3s ease; }
+
+.rubric-detail-header {
+  padding: 20px 24px;
+  background: var(--color-accent-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.rubric-detail-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+}
+
+.rubric-levels {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.rubric-level {
+  display: grid;
+  grid-template-columns: 160px 1fr 80px;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background 0.2s ease;
+}
+
+.rubric-level:last-child { border-bottom: none; }
+.rubric-level:hover { background: var(--color-surface-warm); }
+
+.rubric-level-badge {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  border-right: 1px solid var(--color-border-light);
+}
+
+.rubric-level-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.rubric-level-range {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.rubric-level-desc {
+  padding: 16px 18px;
+  font-size: 0.9rem;
+  color: var(--color-ink-light);
+  line-height: 1.6;
+}
+
+.rubric-level-pts {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  border-left: 1px solid var(--color-border-light);
+}
+
+.level-sobresaliente .rubric-level-name { color: var(--color-sobresaliente); }
+.level-sobresaliente .rubric-level-pts { color: var(--color-sobresaliente); }
+.level-bueno .rubric-level-name { color: var(--color-bueno); }
+.level-bueno .rubric-level-pts { color: var(--color-bueno); }
+.level-aceptable .rubric-level-name { color: var(--color-aceptable); }
+.level-aceptable .rubric-level-pts { color: var(--color-aceptable); }
+.level-insuficiente .rubric-level-name { color: var(--color-insuficiente); }
+.level-insuficiente .rubric-level-pts { color: var(--color-insuficiente); }
+
+/* ───── RECOMMENDATIONS ───── */
+.rec-grid {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.rec-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+}
+
+.rec-item:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-soft);
+  transform: translateX(4px);
+}
+
+.rec-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  background: var(--color-accent-light);
+  border-radius: var(--radius-sm);
+}
+
+.rec-text strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.rec-text p {
+  font-size: 0.9rem;
+  color: var(--color-ink-light);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ───── FOOTER ───── */
+.footer-quote {
+  text-align: center;
+  padding: 48px 40px;
+  background: linear-gradient(135deg, #2D2D2D 0%, #5C6E54 100%);
+  color: white;
+  margin-top: 40px;
+}
+
+.footer-quote blockquote {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  max-width: 650px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.92);
+}
+
+.footer-quote blockquote::before { content: '\201C'; }
+.footer-quote blockquote::after { content: '\201D'; }
+
+.footer-institution {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.8;
+}
+
+.footer-institution strong {
+  display: block;
+  color: rgba(255,255,255,0.75);
+  font-weight: 600;
+}
+
+/* ───── NORMATIVE BADGE ───── */
+.normative-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-warm);
+  background: var(--color-warm-light);
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ───── ANIMATIONS ───── */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ───── RESPONSIVE ───── */
+@media (max-width: 768px) {
+  .hero-content { padding: 60px 24px 80px; }
+  .hero-meta { flex-direction: column; gap: 12px; }
+  .main-content { padding: 24px 20px 60px; }
+  .rubric-overview { grid-template-columns: repeat(2, 1fr); }
+  .rubric-level { grid-template-columns: 1fr; }
+  .rubric-level-badge { border-right: none; border-bottom: 1px solid var(--color-border-light); }
+  .rubric-level-pts { border-left: none; border-top: 1px solid var(--color-border-light); justify-content: flex-start; padding: 10px 18px; }
+  .member-row { grid-template-columns: 1fr; gap: 4px; }
+  .member-code, .member-email { justify-self: start; }
+  .params-table { font-size: 0.85rem; }
+  .params-table thead th, .params-table tbody td { padding: 10px 12px; }
+}
+
+@media (max-width: 480px) {
+  .rubric-overview { grid-template-columns: 1fr 1fr; }
+  .nav-link { padding: 12px 10px; font-size: 0.76rem; }
+}
+
+/* ───── PRINT ───── */
+@media print {
+  .nav-sticky { display: none; }
+  .hero { min-height: auto; padding: 40px; }
+  .instruction-body { max-height: none !important; }
+  .rubric-detail { display: block !important; }
+  body { font-size: 11pt; }
+}
+
+/* Rótulos de honestidad de datos (CLAUDE.md, reglas de contenido) */
+.rotulo{display:inline-block;font-size:.68em;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;padding:.15em .55em;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.rotulo--didactico{background:#D9E0D2;color:#5C6E54}
+.rotulo--verificar{background:#F4E4BC;color:#6B4F0F}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Actividad Integradora — Primer Corte</div>
+    <h1>Análisis Epidemiológico Territorial<br>con Enfoque de <em>Cuidados Paliativos</em></h1>
+    <p class="hero-subtitle">Epidemiología con rostro humano: donde cada dato cuenta una historia</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div><span class="label">Asignatura</span><span class="value">Epidemiología del Cuidado Paliativo</span></div>
+      </div>
+      <div class="hero-meta-item">
+        <div><span class="label">Programa</span><span class="value">Maestría en Cuidados Paliativos</span></div>
+      </div>
+      <div class="hero-meta-item">
+        <div><span class="label">Docente</span><span class="value">Dr. Jorge W. Bogoya López</span></div>
+      </div>
+      <div class="hero-meta-item">
+        <div><span class="label">Valor</span><span class="value">100% del primer corte</span></div>
+      </div>
+      <div class="hero-meta-item">
+        <div><span class="label">Modalidad</span><span class="value">Grupal (3–4 integrantes)</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="nav-sticky" id="navbar">
+  <div class="nav-inner">
+    <a href="#grupos" class="nav-link"><span class="nav-icon">👥</span> Grupos</a>
+    <a href="#proposito" class="nav-link"><span class="nav-icon">🎯</span> Propósito</a>
+    <a href="#objetivo" class="nav-link"><span class="nav-icon">📌</span> Objetivo</a>
+    <a href="#instrucciones" class="nav-link"><span class="nav-icon">📋</span> Instrucciones</a>
+    <a href="#parametros" class="nav-link"><span class="nav-icon">📐</span> Parámetros</a>
+    <a href="#rubrica" class="nav-link"><span class="nav-icon">📊</span> Rúbrica</a>
+    <a href="#recomendaciones" class="nav-link"><span class="nav-icon">💡</span> Recomendaciones</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="main-content">
+
+  <!-- GRUPOS -->
+  <section class="section" id="grupos">
+    <h2>Conformación de Grupos de Trabajo</h2>
+    <p><em>El listado nominal de los grupos se retiró de la versión publicada de este
+    documento, porque contiene nombres de estudiantes y el repositorio es público. La
+    conformación de los cuatro grupos se conserva en los archivos del curso y se comunicó
+    a los estudiantes por los canales institucionales.</em></p>
+    <p>Lo que sigue —propósito, objetivo, instrucciones, parámetros de entrega y rúbrica—
+    es la guía completa de la actividad del primer corte.</p>
+  </section>
+
+  <!-- PROPÓSITO -->
+  <section class="section" id="proposito">
+    <div class="section-label">Sección 2</div>
+    <h2>Presentación y Propósito</h2>
+    <p>A lo largo de las tres primeras sesiones de este curso, hemos recorrido un camino que va desde los modelos causales en epidemiología hasta los determinantes sociales que configuran la experiencia de las personas que necesitan —y con frecuencia no reciben— cuidados paliativos.</p>
+    <p>Hemos aprendido que los datos epidemiológicos no son neutros: revelan realidades, pero también silencian otras. Hemos conocido a <strong>María Luisa</strong> y a <strong>Don Aurelio</strong>, y a través de sus historias hemos comprendido que detrás de cada indicador hay una biografía, un territorio y un sistema que responde o que falla.</p>
+    <p>Ahora es el momento de que ustedes, como epidemiólogos en formación con rostro humano, demuestren su capacidad de integrar estos saberes en un análisis riguroso, contextualizado y éticamente comprometido. <strong>El trabajo grupal no es una simple división de tareas:</strong> es un ejercicio de construcción colectiva de conocimiento donde cada integrante aporta su mirada territorial, su experiencia clínica y su capacidad analítica al servicio de un producto común.</p>
+  </section>
+
+  <!-- OBJETIVO -->
+  <section class="section" id="objetivo">
+    <div class="section-label">Sección 3</div>
+    <h2>Objetivo de la Actividad</h2>
+    <p>Elaborar un <strong>Análisis Epidemiológico Territorial</strong> que aplique de manera integrada los cinco temas de la Unidad 1 a una situación real de necesidad de cuidados paliativos en una región o grupo poblacional específico de Colombia (o de su país de origen, si aplica), articulando el razonamiento causal, el panorama epidemiológico, los determinantes sociales, el enfoque de riesgo y el rol de la Atención Primaria en Salud.</p>
+
+    <div class="quote-block">
+      <span class="quote-icon">?</span>
+      <p>¿Qué revela —y qué silencia— el panorama epidemiológico de su territorio sobre las personas que necesitan cuidados paliativos, y cómo podrían los sistemas de salud responder de manera más justa y temprana?</p>
+    </div>
+  </section>
+
+  <!-- INSTRUCCIONES -->
+  <section class="section" id="instrucciones">
+    <div class="section-label">Sección 4</div>
+    <h2>Instrucciones de Desarrollo</h2>
+    <p>Cada grupo seleccionará <strong>una región específica</strong> (departamento, municipio o distrito) y <strong>una enfermedad de alta prevalencia en cuidados paliativos</strong> (oncológica o no oncológica) presente en dicho territorio. A partir de esta selección, desarrollará un documento analítico con las siguientes secciones obligatorias:</p>
+
+    <!-- Sección A -->
+    <div class="instruction-card open">
+      <div class="instruction-header" onclick="toggleCard(this)">
+        <div class="instruction-letter">A</div>
+        <div class="instruction-title-block">
+          <div class="instruction-title">Contextualización Territorial y Epidemiológica</div>
+          <div class="instruction-theme">Temas 2 y 3 — Panorama epidemiológico y factores de aparición/reemergencia</div>
+        </div>
+        <div class="instruction-toggle">▼</div>
+      </div>
+      <div class="instruction-body">
+        <div class="instruction-content">
+          <ul>
+            <li>Caracterice brevemente la región seleccionada: ubicación geográfica, perfil demográfico, indicadores socioeconómicos básicos y estructura del sistema de salud local.</li>
+            <li>Presente el panorama epidemiológico de la enfermedad elegida en el territorio: incidencia, prevalencia, mortalidad y tendencias temporales, utilizando <strong>datos verificables y actualizados</strong> de fuentes oficiales (DANE, SISPRO, ASIS departamentales o municipales, INS, OMS, OPS, entre otras).</li>
+            <li>Identifique la brecha entre la carga de enfermedad y la disponibilidad real de servicios de cuidados paliativos en el territorio.</li>
+          </ul>
+          <div class="highlight-box">
+            <strong>💡 Nota:</strong> Se valorará especialmente la selección de enfermedades no oncológicas (insuficiencia cardíaca, EPOC, enfermedad renal crónica, demencias, entre otras), dado que estas representan una proporción creciente de la necesidad paliativa y suelen ser invisibilizadas por los sistemas de información.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección B -->
+    <div class="instruction-card">
+      <div class="instruction-header" onclick="toggleCard(this)">
+        <div class="instruction-letter">B</div>
+        <div class="instruction-title-block">
+          <div class="instruction-title">Modelo Causal Aplicado</div>
+          <div class="instruction-theme">Tema 1 — Modelos epidemiológicos actuales (componentes causales)</div>
+        </div>
+        <div class="instruction-toggle">▼</div>
+      </div>
+      <div class="instruction-body">
+        <div class="instruction-content">
+          <ul>
+            <li>Seleccione y aplique un <strong>modelo epidemiológico causal</strong> (modelo de componentes causales de Rothman, o el modelo epidemiológico que considere más pertinente para su caso) a la enfermedad elegida en el contexto territorial.</li>
+            <li>Construya un diagrama o esquema causal que identifique:
+              <ul>
+                <li>Las <strong>causas suficientes y componentes</strong> que explican la aparición y progresión de la enfermedad.</li>
+                <li>Los factores de <strong>aparición y reemergencia</strong> (Tema 3) que agravan la carga de enfermedad en el territorio: transiciones demográficas, factores ambientales, limitaciones del sistema de salud, migración, conflicto armado, entre otros.</li>
+              </ul>
+            </li>
+            <li>Argumente cómo la comprensión causal orienta la identificación temprana de personas con necesidad de cuidados paliativos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección C -->
+    <div class="instruction-card">
+      <div class="instruction-header" onclick="toggleCard(this)">
+        <div class="instruction-letter">C</div>
+        <div class="instruction-title-block">
+          <div class="instruction-title">Determinantes Sociales y su Impacto en la Necesidad Paliativa</div>
+          <div class="instruction-theme">Tema 4 — Determinantes sociales y APS</div>
+        </div>
+        <div class="instruction-toggle">▼</div>
+      </div>
+      <div class="instruction-body">
+        <div class="instruction-content">
+          <ul>
+            <li>Realice un <strong>mapeo de determinantes sociales de la salud</strong> (según el marco de la OMS/Comisión de Determinantes Sociales) que agravan la situación de las personas con la enfermedad seleccionada en su territorio.</li>
+            <li>Organice su análisis en al menos tres niveles:
+              <ul>
+                <li><strong>Determinantes estructurales:</strong> políticas de salud, inequidades de ingreso, cobertura del aseguramiento, normatividad en cuidados paliativos.</li>
+                <li><strong>Determinantes intermedios:</strong> condiciones de vivienda, acceso geográfico a servicios, disponibilidad de opioides, redes de apoyo familiar.</li>
+                <li><strong>Determinantes proximales:</strong> prácticas de cuidado, barreras culturales, estigma asociado a la enfermedad o al final de la vida.</li>
+              </ul>
+            </li>
+            <li>Analice cómo estos determinantes configuran lo que hemos denominado la <strong>"cascada de necesidad paliativa no atendida"</strong>: desde la falla en la identificación temprana hasta la calidad de muerte.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección D -->
+    <div class="instruction-card">
+      <div class="instruction-header" onclick="toggleCard(this)">
+        <div class="instruction-letter">D</div>
+        <div class="instruction-title-block">
+          <div class="instruction-title">Enfoque de Riesgo y el Rol de la APS</div>
+          <div class="instruction-theme">Temas 4 y 5 — APS y enfoque de riesgo</div>
+        </div>
+        <div class="instruction-toggle">▼</div>
+      </div>
+      <div class="instruction-body">
+        <div class="instruction-content">
+          <ul>
+            <li>Aplique el <strong>enfoque de riesgo</strong> al grupo poblacional analizado: identifique los factores de riesgo (biológicos, sociales, ambientales, del sistema de salud) que incrementan la probabilidad de necesidad paliativa no atendida.</li>
+            <li>Clasifique a la población en <strong>estratos de riesgo</strong> y argumente cuáles subgrupos presentan mayor vulnerabilidad (por ejemplo: adultos mayores rurales, personas en condición de discapacidad, población migrante, personas sin red de cuidadores).</li>
+            <li>Proponga al menos <strong>tres intervenciones concretas desde la Atención Primaria en Salud</strong> que podrían modificar la trayectoria de enfermedad y sufrimiento de estas personas, articulando:
+              <ul>
+                <li>Identificación temprana (herramientas como NECPAL-CCOMS-ICO, SPICT o Gold Standards Framework).</li>
+                <li>Integración del cuidado paliativo en la red de APS.</li>
+                <li>Acción intersectorial sobre los determinantes sociales identificados.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección E -->
+    <div class="instruction-card">
+      <div class="instruction-header" onclick="toggleCard(this)">
+        <div class="instruction-letter">E</div>
+        <div class="instruction-title-block">
+          <div class="instruction-title">Reflexión Integradora: La Persona Detrás del Dato</div>
+          <div class="instruction-theme">Integración de todos los temas — Tu María Luisa</div>
+        </div>
+        <div class="instruction-toggle">▼</div>
+      </div>
+      <div class="instruction-body">
+        <div class="instruction-content">
+          <ul>
+            <li>Cierre su análisis con una reflexión de no más de una página que articule los hallazgos de las secciones anteriores y responda explícitamente a la <strong>pregunta orientadora</strong> de esta actividad.</li>
+            <li>Incorpore la perspectiva de <strong>"tu María Luisa"</strong>: haga referencia (de forma anonimizada) a una persona real o a un caso representativo de su territorio que ilustre cómo la cadena causal, los determinantes sociales y las fallas del sistema confluyen en una experiencia concreta de sufrimiento evitable.</li>
+            <li>Reflexione sobre lo que los datos epidemiológicos de su territorio <strong>no capturan</strong>: ¿qué poblaciones permanecen invisibles? ¿Qué formas de sufrimiento no se registran? ¿Qué preguntas quedan abiertas?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARÁMETROS -->
+  <section class="section" id="parametros">
+    <div class="section-label">Sección 5</div>
+    <h2>Parámetros de Entrega <span class="normative-tag">Normativo</span></h2>
+
+    <table class="params-table">
+      <thead>
+        <tr><th>Parámetro</th><th>Especificación</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="param-name">Extensión</td>
+          <td class="param-value">Mínimo 3, máximo 5 páginas de contenido (sin contar portada, referencias ni anexos)</td>
+        </tr>
+        <tr>
+          <td class="param-name">Formato</td>
+          <td class="param-value">Documento en Word (.docx) o PDF. Letra Times New Roman o Arial, tamaño 12 pt. Interlineado doble. Márgenes de 2.54 cm (1 pulgada)</td>
+        </tr>
+        <tr>
+          <td class="param-name">Normas de citación</td>
+          <td class="param-value">APA 7.ª edición. Todas las citas en texto (autor, año) y la lista de referencias al final deben cumplir estrictamente el formato APA 7</td>
+        </tr>
+        <tr>
+          <td class="param-name">Referencias mínimas</td>
+          <td class="param-value">Al menos <strong>10 fuentes</strong>, de las cuales mínimo 6 deben ser artículos de revistas indexadas o documentos técnicos de organismos internacionales (OMS, OPS, Lancet Commission, WHPCA, INCB). Se admiten fuentes gubernamentales (DANE, SISPRO, ASIS) como complemento</td>
+        </tr>
+        <tr>
+          <td class="param-name">Diagramas</td>
+          <td class="param-value">Se requiere al menos un diagrama causal (Sección B) y se recomienda un esquema de determinantes sociales (Sección C). Pueden elaborarse en BioRender, Lucidchart, Canva o similares</td>
+        </tr>
+        <tr>
+          <td class="param-name">Portada</td>
+          <td class="param-value">Incluir: título del trabajo, nombres y códigos de todos los integrantes del grupo, nombre de la asignatura, nombre del docente, universidad, fecha</td>
+        </tr>
+        <tr>
+          <td class="param-name">Participación grupal</td>
+          <td class="param-value">Cada grupo debe incluir al final del documento (antes de las referencias) una breve tabla que indique la <strong>contribución específica</strong> de cada integrante a las distintas secciones del trabajo</td>
+        </tr>
+        <tr>
+          <td class="param-name">Originalidad</td>
+          <td class="param-value">El documento será verificado con herramientas antiplagio. Se espera producción intelectual propia con adecuada citación de fuentes. El uso de herramientas de inteligencia artificial es permitido como apoyo para búsqueda y organización de información, pero <strong>no como sustituto del análisis crítico ni de la argumentación propia</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- RÚBRICA -->
+  <section class="section" id="rubrica">
+    <div class="section-label">Sección 6</div>
+    <h2>Rúbrica de Evaluación — Primer Corte <span class="normative-tag">100%</span></h2>
+    <p>Haga clic en cada criterio para ver los descriptores de desempeño por nivel.</p>
+
+    <div class="rubric-overview">
+      <div class="rubric-pie active" onclick="showRubric(0, this)">
+        <div class="rubric-pie-circle">
+          <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="progress" cx="32" cy="32" r="28" style="stroke-dashoffset: 131.95;"/></svg>
+          <div class="rubric-pie-percent">25%</div>
+        </div>
+        <div class="rubric-pie-label">Modelos Causales y Enfoque de Riesgo</div>
+      </div>
+      <div class="rubric-pie" onclick="showRubric(1, this)">
+        <div class="rubric-pie-circle">
+          <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="progress" cx="32" cy="32" r="28" style="stroke-dashoffset: 131.95;"/></svg>
+          <div class="rubric-pie-percent">25%</div>
+        </div>
+        <div class="rubric-pie-label">Determinantes Sociales y APS</div>
+      </div>
+      <div class="rubric-pie" onclick="showRubric(2, this)">
+        <div class="rubric-pie-circle">
+          <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="progress" cx="32" cy="32" r="28" style="stroke-dashoffset: 131.95;"/></svg>
+          <div class="rubric-pie-percent">25%</div>
+        </div>
+        <div class="rubric-pie-label">Panorama Epidemiológico y Datos Reales</div>
+      </div>
+      <div class="rubric-pie" onclick="showRubric(3, this)">
+        <div class="rubric-pie-circle">
+          <svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="progress" cx="32" cy="32" r="28" style="stroke-dashoffset: 131.95;"/></svg>
+          <div class="rubric-pie-percent">25%</div>
+        </div>
+        <div class="rubric-pie-label">Calidad Argumentativa y Reflexión</div>
+      </div>
+    </div>
+
+    <!-- Rubric Detail 0 -->
+    <div class="rubric-detail visible" id="rubric-0">
+      <div class="rubric-detail-header">
+        <h3>Criterio 1. Aplicación de Modelos Causales y Enfoque de Riesgo (25%)</h3>
+      </div>
+      <div class="rubric-levels">
+        <div class="rubric-level level-sobresaliente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Sobresaliente</div><div class="rubric-level-range">4.6 – 5.0</div></div>
+          <div class="rubric-level-desc">Aplica con rigor un modelo causal pertinente a la enfermedad y territorio seleccionados. El diagrama causal es claro, completo e integra factores de aparición/reemergencia. El enfoque de riesgo identifica con precisión subgrupos vulnerabilizados y los estratifica con argumentación epidemiológica sólida. Vincula explícitamente la causalidad con la identificación temprana de necesidad paliativa.</div>
+          <div class="rubric-level-pts">23–25</div>
+        </div>
+        <div class="rubric-level level-bueno">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Bueno</div><div class="rubric-level-range">4.0 – 4.5</div></div>
+          <div class="rubric-level-desc">Aplica un modelo causal de manera adecuada, con un diagrama coherente aunque incompleto en algunos componentes. El enfoque de riesgo identifica factores relevantes pero la estratificación carece de profundidad o de sustento en datos del territorio. La conexión con cuidados paliativos es presente pero poco desarrollada.</div>
+          <div class="rubric-level-pts">20–22</div>
+        </div>
+        <div class="rubric-level level-aceptable">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Aceptable</div><div class="rubric-level-range">3.0 – 3.9</div></div>
+          <div class="rubric-level-desc">Presenta un modelo causal de forma descriptiva, sin diagrama o con un esquema superficial. Menciona factores de riesgo sin aplicar el enfoque de riesgo de manera sistemática. La relación con la necesidad paliativa es tangencial o genérica.</div>
+          <div class="rubric-level-pts">15–19</div>
+        </div>
+        <div class="rubric-level level-insuficiente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Insuficiente</div><div class="rubric-level-range">&lt; 3.0</div></div>
+          <div class="rubric-level-desc">No aplica un modelo causal reconocible, o lo hace de manera errónea. Omite el enfoque de riesgo o lo confunde con otros conceptos. No establece conexión con los cuidados paliativos.</div>
+          <div class="rubric-level-pts">0–14</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rubric Detail 1 -->
+    <div class="rubric-detail" id="rubric-1">
+      <div class="rubric-detail-header">
+        <h3>Criterio 2. Análisis de Determinantes Sociales y Propuesta desde la APS (25%)</h3>
+      </div>
+      <div class="rubric-levels">
+        <div class="rubric-level level-sobresaliente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Sobresaliente</div><div class="rubric-level-range">4.6 – 5.0</div></div>
+          <div class="rubric-level-desc">Mapea determinantes sociales en los tres niveles requeridos (estructurales, intermedios, proximales) con evidencia específica del territorio. Articula con claridad cómo los determinantes configuran la cascada de necesidad paliativa no atendida. Propone al menos tres intervenciones desde la APS que son viables, contextualizadas y respaldadas por evidencia o marcos normativos. Integra herramientas de identificación temprana.</div>
+          <div class="rubric-level-pts">23–25</div>
+        </div>
+        <div class="rubric-level level-bueno">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Bueno</div><div class="rubric-level-range">4.0 – 4.5</div></div>
+          <div class="rubric-level-desc">Mapea determinantes sociales con adecuada diferenciación de niveles, aunque con datos limitados del territorio. Las intervenciones desde APS son pertinentes pero genéricas o sin respaldo en evidencia local. Menciona herramientas de identificación sin profundizar en su aplicación.</div>
+          <div class="rubric-level-pts">20–22</div>
+        </div>
+        <div class="rubric-level level-aceptable">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Aceptable</div><div class="rubric-level-range">3.0 – 3.9</div></div>
+          <div class="rubric-level-desc">Identifica determinantes sociales sin organizarlos por niveles o con confusión entre categorías. Las intervenciones propuestas son vagas, descontextualizadas o no se articulan con la APS. No menciona herramientas de identificación temprana.</div>
+          <div class="rubric-level-pts">15–19</div>
+        </div>
+        <div class="rubric-level level-insuficiente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Insuficiente</div><div class="rubric-level-range">&lt; 3.0</div></div>
+          <div class="rubric-level-desc">Omite el análisis de determinantes sociales o los reduce a una lista sin análisis. No propone intervenciones desde la APS o las propuestas carecen de pertinencia epidemiológica.</div>
+          <div class="rubric-level-pts">0–14</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rubric Detail 2 -->
+    <div class="rubric-detail" id="rubric-2">
+      <div class="rubric-detail-header">
+        <h3>Criterio 3. Integración del Panorama Epidemiológico y Uso de Datos Reales (25%)</h3>
+      </div>
+      <div class="rubric-levels">
+        <div class="rubric-level level-sobresaliente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Sobresaliente</div><div class="rubric-level-range">4.6 – 5.0</div></div>
+          <div class="rubric-level-desc">Presenta datos epidemiológicos verificables, actualizados y pertinentes al territorio (incidencia, prevalencia, mortalidad, tendencias). Identifica con claridad la brecha entre carga de enfermedad y oferta de cuidados paliativos. Demuestra pensamiento crítico al señalar lo que los datos revelan y lo que silencian. Utiliza fuentes de alta calidad y las integra de forma coherente en la argumentación.</div>
+          <div class="rubric-level-pts">23–25</div>
+        </div>
+        <div class="rubric-level level-bueno">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Bueno</div><div class="rubric-level-range">4.0 – 4.5</div></div>
+          <div class="rubric-level-desc">Presenta datos epidemiológicos relevantes, aunque con algunas fuentes desactualizadas o no específicas del territorio. Identifica la brecha de manera parcial. Demuestra capacidad de análisis, pero con menor profundidad en la lectura crítica de los datos.</div>
+          <div class="rubric-level-pts">20–22</div>
+        </div>
+        <div class="rubric-level level-aceptable">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Aceptable</div><div class="rubric-level-range">3.0 – 3.9</div></div>
+          <div class="rubric-level-desc">Utiliza datos epidemiológicos generales (nacionales o globales) sin especificidad territorial. La brecha de acceso se menciona sin sustento cuantitativo. Las fuentes son limitadas en cantidad o calidad.</div>
+          <div class="rubric-level-pts">15–19</div>
+        </div>
+        <div class="rubric-level level-insuficiente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Insuficiente</div><div class="rubric-level-range">&lt; 3.0</div></div>
+          <div class="rubric-level-desc">No presenta datos epidemiológicos, o los datos son incorrectos, inventados o sin citación. No identifica la brecha de acceso a cuidados paliativos. Las fuentes son insuficientes o no verificables.</div>
+          <div class="rubric-level-pts">0–14</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rubric Detail 3 -->
+    <div class="rubric-detail" id="rubric-3">
+      <div class="rubric-detail-header">
+        <h3>Criterio 4. Calidad Argumentativa, Redacción Científica y Reflexión Integradora (25%)</h3>
+      </div>
+      <div class="rubric-levels">
+        <div class="rubric-level level-sobresaliente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Sobresaliente</div><div class="rubric-level-range">4.6 – 5.0</div></div>
+          <div class="rubric-level-desc">El documento presenta una argumentación coherente, progresiva y de nivel posgrado. La redacción es clara, precisa y emplea vocabulario epidemiológico con propiedad. La reflexión integradora responde a la pregunta orientadora con profundidad, incorpora la perspectiva de una persona real ("tu María Luisa") y problematiza las invisibilidades del sistema de información. La citación es impecable y consistente.</div>
+          <div class="rubric-level-pts">23–25</div>
+        </div>
+        <div class="rubric-level level-bueno">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Bueno</div><div class="rubric-level-range">4.0 – 4.5</div></div>
+          <div class="rubric-level-desc">La argumentación es coherente, aunque con algunas desconexiones entre secciones. La redacción es correcta con imprecisiones menores. La reflexión integradora responde parcialmente a la pregunta orientadora. La citación presenta errores menores de formato.</div>
+          <div class="rubric-level-pts">20–22</div>
+        </div>
+        <div class="rubric-level level-aceptable">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Aceptable</div><div class="rubric-level-range">3.0 – 3.9</div></div>
+          <div class="rubric-level-desc">La argumentación es fragmentada o predominantemente descriptiva. La redacción presenta errores frecuentes que dificultan la comprensión. La reflexión integradora es superficial o no incorpora la perspectiva humanizante. La citación presenta inconsistencias significativas.</div>
+          <div class="rubric-level-pts">15–19</div>
+        </div>
+        <div class="rubric-level level-insuficiente">
+          <div class="rubric-level-badge"><div class="rubric-level-name">Insuficiente</div><div class="rubric-level-range">&lt; 3.0</div></div>
+          <div class="rubric-level-desc">El documento carece de hilo argumentativo. La redacción es deficiente. No hay reflexión integradora o esta es irrelevante. La citación es inexistente o incorrecta. Evidencia de plagio o de uso no ético de herramientas de IA.</div>
+          <div class="rubric-level-pts">0–14</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMENDACIONES -->
+  <section class="section" id="recomendaciones">
+    <div class="section-label">Sección 7</div>
+    <h2>Recomendaciones Finales</h2>
+    <div class="rec-grid">
+      <div class="rec-item">
+        <div class="rec-icon">🤝</div>
+        <div class="rec-text">
+          <strong>Trabajen como equipo, no como sumatorio de partes.</strong>
+          <p>La riqueza del trabajo grupal reside en la discusión, el contraste de perspectivas y la construcción conjunta del argumento. Eviten la fragmentación mecánica donde cada integrante escribe una sección sin diálogo con las demás. El documento debe leerse como un todo coherente.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-icon">📍</div>
+        <div class="rec-text">
+          <strong>Privilegien la especificidad territorial.</strong>
+          <p>Un análisis profundo de un municipio o distrito con datos reales es más valioso que una descripción panorámica de todo un departamento sin sustento empírico.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-icon">🔍</div>
+        <div class="rec-text">
+          <strong>No se limiten al cáncer.</strong>
+          <p>La carga de enfermedad no oncológica que requiere cuidados paliativos es enorme y está subregistrada. Explorar esta frontera es una oportunidad para hacer visible lo que los sistemas de información callan.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-icon">❤️</div>
+        <div class="rec-text">
+          <strong>Piensen en personas, no solo en cifras.</strong>
+          <p>Cada prevalencia es una historia. Cada brecha de acceso es una forma de sufrimiento evitable. Su análisis debe reflejar esta convicción.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-icon">📚</div>
+        <div class="rec-text">
+          <strong>Citen con rigor.</strong>
+          <p>Toda afirmación cuantitativa debe estar respaldada por una fuente verificable. Las fuentes gubernamentales colombianas (DANE, SISPRO, ASIS) y los informes de la OMS, OPS, Lancet Commission y WHPCA son sus aliados más confiables.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-icon">🤖</div>
+        <div class="rec-text">
+          <strong>Usen las herramientas de IA con criterio.</strong>
+          <p>La inteligencia artificial puede ayudarles a buscar, organizar y sintetizar información, pero el análisis crítico, la interpretación contextualizada y la sensibilidad humana son competencias que solo ustedes pueden aportar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer-quote">
+  <blockquote>Epidemiología con rostro humano no es solo contar a los que mueren, sino hacer visible a los que mueren sin ser contados.</blockquote>
+  <div class="footer-institution">
+    <strong>Facultad de Enfermería — Universidad Antonio Nariño</strong>
+    Maestría en Cuidados Paliativos<br>
+    Epidemiología del Cuidado Paliativo — 2026-I
+  </div>
+</footer>
+
+<script>
+// Toggle instruction cards
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// Rubric tabs
+function showRubric(index, el) {
+  document.querySelectorAll('.rubric-detail').forEach(d => d.classList.remove('visible'));
+  document.querySelectorAll('.rubric-pie').forEach(p => p.classList.remove('active'));
+  document.getElementById('rubric-' + index).classList.add('visible');
+  el.classList.add('active');
+}
+
+// Sticky nav scroll effect + active tracking
+const nav = document.getElementById('navbar');
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  // Shadow on scroll
+  nav.classList.toggle('scrolled', window.scrollY > 100);
+  
+  // Active link
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 120;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+});
+
+// Open first instruction card by default (already set in HTML)
+// Animate rubric circles on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.progress').forEach(circle => {
+        circle.style.strokeDashoffset = '131.95'; // 25% of 175.93
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+const rubricSection = document.getElementById('rubrica');
+if (rubricSection) observer.observe(rubricSection);
+</script>
+
+</body>
+</html>
