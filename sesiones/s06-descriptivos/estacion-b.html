@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Estación 2 — Tu reporte de caso · Sesión 6</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --terracota:#B5532A;
@@ -29,7 +26,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-  font-family:'Source Sans 3',-apple-system,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',-apple-system,sans-serif;
   background:var(--arena-light);
   color:var(--gris-texto);
   font-size:16px;line-height:1.6;
@@ -47,7 +44,7 @@ body{
 }
 .station-header::after{
   content:"E2";position:absolute;right:36px;top:50%;
-  transform:translateY(-50%);font-family:'Crimson Pro',serif;
+  transform:translateY(-50%);font-family:Georgia,serif;
   font-size:120px;font-weight:700;opacity:0.12;line-height:1;
 }
 .station-header .kicker{
@@ -55,7 +52,7 @@ body{
   opacity:.9;margin-bottom:8px;font-weight:600;
 }
 .station-header h1{
-  font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;
+  font-family:Georgia,serif;font-size:36px;font-weight:700;
   line-height:1.15;margin-bottom:10px;
 }
 .station-header .meta{
@@ -79,7 +76,7 @@ body{
 .progress-label{
   display:flex;justify-content:space-between;font-size:12px;
   color:var(--gris-medio);margin-top:6px;
-  font-family:'JetBrains Mono',monospace;
+  font-family:'Courier New',monospace;
 }
 
 /* Steps */
@@ -94,11 +91,11 @@ body{
   display:inline-flex;align-items:center;justify-content:center;
   width:34px;height:34px;border-radius:50%;
   background:var(--salvia-dark);color:var(--blanco);
-  font-family:'Crimson Pro',serif;font-weight:700;font-size:18px;
+  font-family:Georgia,serif;font-weight:700;font-size:18px;
   margin-right:14px;vertical-align:middle;
 }
 .step-title{
-  font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;
+  font-family:Georgia,serif;font-size:26px;font-weight:600;
   color:var(--terracota-dark);display:inline-block;vertical-align:middle;
   line-height:1.2;
 }
@@ -122,7 +119,7 @@ body{
   background:var(--ambar-light);
 }
 .callout h4{
-  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-family:Georgia,serif;color:var(--salvia-dark);
   font-size:17px;margin-bottom:6px;
 }
 .callout.political h4{color:var(--terracota)}
@@ -144,7 +141,7 @@ body{
 .counter-tile.nd{border-color:var(--ambar)}
 .counter-tile.empty{border-color:var(--gris-claro)}
 .counter-tile .num{
-  font-family:'Crimson Pro',serif;font-size:38px;font-weight:700;
+  font-family:Georgia,serif;font-size:38px;font-weight:700;
   line-height:1;color:var(--gris-texto);
 }
 .counter-tile.filled .num{color:var(--verde-ok)}
@@ -180,7 +177,7 @@ body{
 .care-domain.highlight .domain-num{background:var(--terracota)}
 .care-domain .domain-title-block{flex:1}
 .care-domain .domain-title{
-  font-family:'Crimson Pro',serif;font-size:17px;font-weight:600;
+  font-family:Georgia,serif;font-size:17px;font-weight:600;
   color:var(--terracota-dark);line-height:1.3;
 }
 .care-domain.highlight .domain-title{color:var(--terracota)}
@@ -196,7 +193,7 @@ body{
 .care-domain textarea{
   width:100%;min-height:68px;padding:10px 12px;
   border:1.5px solid var(--arena);border-radius:6px;
-  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;
   resize:vertical;background:var(--blanco);
   color:var(--gris-texto);margin-top:4px;
 }
@@ -209,7 +206,7 @@ body{
 .nd-button{
   background:var(--arena-ultra);border:1.5px solid var(--ambar);
   padding:6px 14px;border-radius:16px;cursor:pointer;
-  font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;font-weight:600;
   color:var(--terracota-dark);transition:all .15s;
 }
 .nd-button:hover{background:var(--ambar);color:var(--blanco)}
@@ -219,7 +216,7 @@ body{
   padding:8px 12px;font-size:13px;
   border:1.5px dashed var(--ambar);background:rgba(212,146,43,.05);
   border-radius:6px;color:var(--gris-texto);
-  font-family:'Source Sans 3',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
 .care-domain.nd .nd-reason{display:block}
 
@@ -229,14 +226,14 @@ body{
   border-radius:10px;padding:20px 24px;margin:16px 0;
 }
 .example-paper h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-family:Georgia,serif;color:var(--terracota);
   font-size:16px;margin-bottom:10px;
 }
 .example-paper .abstract{
   background:var(--blanco);padding:16px 18px;border-radius:6px;
   font-size:13.5px;line-height:1.6;color:var(--gris-texto);
   border-left:3px solid var(--salvia);margin-bottom:14px;
-  font-family:'Crimson Pro',serif;
+  font-family:Georgia,serif;
 }
 .example-paper .citation{
   font-size:11px;color:var(--gris-medio);font-style:italic;
@@ -278,7 +275,7 @@ body{
 }
 .gap-map.show{display:block}
 .gap-map h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-family:Georgia,serif;color:var(--terracota);
   font-size:18px;margin-bottom:14px;text-align:center;
 }
 .gap-map-legend{
@@ -296,7 +293,7 @@ body{
 .gap-cell{
   aspect-ratio:1;border-radius:4px;
   display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;font-family:'Courier New',monospace;
   transition:transform .15s;cursor:help;
 }
 .gap-cell.filled{background:var(--verde-ok);color:var(--blanco)}
@@ -316,14 +313,14 @@ body{
   border-radius:10px;padding:20px 24px;margin:14px 0;
 }
 .bitacora h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-family:Georgia,serif;color:var(--terracota-dark);
   font-size:17px;margin-bottom:6px;
 }
 .bitacora p{font-size:13.5px;color:var(--gris-medio);margin-bottom:10px}
 .bitacora textarea{
   width:100%;min-height:90px;padding:12px 14px;
   border:1.5px solid var(--arena);border-radius:6px;
-  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;
   resize:vertical;background:var(--blanco);
   color:var(--gris-texto);
 }
@@ -335,7 +332,7 @@ body{
   box-shadow:0 2px 10px rgba(0,0,0,.05);margin:18px 0;
 }
 .rubric h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-family:Georgia,serif;color:var(--terracota);
   font-size:20px;margin-bottom:14px;
 }
 .rubric table{width:100%;border-collapse:collapse;font-size:13px}
@@ -355,7 +352,7 @@ body{
 .action-btn{
   background:var(--salvia-dark);color:var(--blanco);
   border:none;padding:12px 28px;border-radius:24px;
-  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;
   font-weight:600;letter-spacing:.5px;cursor:pointer;
   transition:background .2s;margin-top:10px;
 }

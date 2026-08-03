@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ruta pedagógica Tema 1 — Epidemiología descriptiva en CP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --terracota:#B5532A;
@@ -30,7 +27,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
 body{
-  font-family:'Source Sans 3',-apple-system,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',-apple-system,sans-serif;
   background:var(--arena-light);
   color:var(--gris-texto);
   font-size:18px;line-height:1.55;
@@ -46,11 +43,11 @@ body{
 }
 .slide.active{opacity:1;pointer-events:auto;z-index:2}
 
-h1{font-family:'Crimson Pro',serif;font-weight:600;color:var(--terracota);line-height:1.15;margin-bottom:14px}
-h2{font-family:'Crimson Pro',serif;font-weight:600;color:var(--terracota-dark);line-height:1.2;margin-bottom:20px}
-h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:600;color:var(--terracota);line-height:1.15;margin-bottom:14px}
+h2{font-family:Georgia,serif;font-weight:600;color:var(--terracota-dark);line-height:1.2;margin-bottom:20px}
+h3{font-family:Georgia,serif;font-weight:600;color:var(--salvia-dark);margin-bottom:12px}
 .slide-kicker{
-  font-family:'Source Sans 3',sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;
   color:var(--terracota);margin-bottom:8px;
 }
@@ -77,7 +74,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 .nav-btn:hover{background:var(--terracota-dark)}
 .nav-btn:disabled{background:var(--gris-claro);cursor:not-allowed}
 .slide-counter{
-  font-family:'JetBrains Mono',monospace;font-size:13px;
+  font-family:'Courier New',monospace;font-size:13px;
   color:var(--gris-medio);min-width:56px;text-align:center;
 }
 
@@ -88,7 +85,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 }
 .slide-badge{
   position:absolute;top:24px;right:32px;
-  font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-family:'Courier New',monospace;font-size:11px;
   color:var(--gris-medio);letter-spacing:1px;
 }
 
@@ -110,7 +107,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 }
 .portada h1{font-size:52px;text-align:center;max-width:1000px;margin-bottom:20px}
 .portada .subtitle{
-  font-family:'Crimson Pro',serif;font-style:italic;font-size:22px;
+  font-family:Georgia,serif;font-style:italic;font-size:22px;
   color:var(--terracota-dark);text-align:center;max-width:860px;line-height:1.45;
   margin-bottom:30px;
 }
@@ -139,14 +136,14 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 .route-node.session8{border-top-color:var(--salvia)}
 .route-node.wip{border-top-color:var(--terracota-dark)}
 .route-node .sesh-num{
-  font-family:'Crimson Pro',serif;font-size:26px;font-weight:700;
+  font-family:Georgia,serif;font-size:26px;font-weight:700;
   color:var(--terracota);line-height:1;margin-bottom:4px;
 }
 .route-node.session7 .sesh-num{color:var(--ambar)}
 .route-node.session8 .sesh-num{color:var(--salvia-dark)}
 .route-node.wip .sesh-num{color:var(--terracota-dark)}
 .route-node .sesh-date{
-  font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-family:'Courier New',monospace;font-size:11px;
   color:var(--gris-medio);margin-bottom:10px;
 }
 .route-node .sesh-title{
@@ -178,7 +175,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
   font-weight:700;font-size:13px;line-height:26px;margin-bottom:8px;
 }
 .method-card h4{
-  font-family:'Crimson Pro',serif;font-size:17px;color:var(--terracota-dark);
+  font-family:Georgia,serif;font-size:17px;color:var(--terracota-dark);
   margin-bottom:6px;
 }
 .method-card p{font-size:13px;color:var(--gris-medio);line-height:1.5;margin-bottom:6px}
@@ -207,7 +204,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 }
 .necpal-comp-card.surprise{border-top-color:var(--terracota);background:rgba(181,83,42,.03)}
 .necpal-comp-card .num{
-  font-family:'Crimson Pro',serif;font-size:26px;font-weight:700;
+  font-family:Georgia,serif;font-size:26px;font-weight:700;
   color:var(--salvia);line-height:1;
 }
 .necpal-comp-card.surprise .num{color:var(--terracota)}
@@ -227,12 +224,12 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
   border-left:3px solid var(--ambar);
 }
 .source-card .name{
-  font-family:'Crimson Pro',serif;font-size:16px;font-weight:700;
+  font-family:Georgia,serif;font-size:16px;font-weight:700;
   color:var(--terracota);margin-bottom:4px;
 }
 .source-card .desc{font-size:12px;color:var(--gris-texto);line-height:1.45;margin-bottom:6px}
 .source-card .url{
-  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  font-family:'Courier New',monospace;font-size:10.5px;
   color:var(--salvia-dark);
 }
 
@@ -245,7 +242,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 .callout.amber{border-left-color:var(--ambar);background:var(--ambar-light)}
 .callout.terracota{border-left-color:var(--terracota);background:rgba(181,83,42,.08)}
 .callout h4{
-  font-family:'Crimson Pro',serif;font-weight:600;font-size:17px;
+  font-family:Georgia,serif;font-weight:600;font-size:17px;
   color:var(--salvia-dark);margin-bottom:8px;
 }
 .callout.amber h4{color:var(--terracota-dark)}
@@ -269,11 +266,11 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 .kolb-stage:nth-child(3){border-top-color:var(--salvia)}
 .kolb-stage:nth-child(4){border-top-color:var(--terracota-dark)}
 .kolb-stage .step-num{
-  font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-family:'Courier New',monospace;font-size:11px;
   color:var(--gris-medio);margin-bottom:4px;
 }
 .kolb-stage h4{
-  font-family:'Crimson Pro',serif;font-size:15px;color:var(--terracota-dark);
+  font-family:Georgia,serif;font-size:15px;color:var(--terracota-dark);
   margin-bottom:8px;
 }
 .kolb-stage p{font-size:12px;color:var(--gris-texto);line-height:1.5}
@@ -294,7 +291,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
 
 /* Closing quote */
 .closing-quote{
-  font-family:'Crimson Pro',serif;font-style:italic;font-size:22px;
+  font-family:Georgia,serif;font-style:italic;font-size:22px;
   color:var(--terracota-dark);text-align:center;
   padding:36px 50px;
   border-top:3px solid var(--salvia);border-bottom:3px solid var(--salvia);
@@ -320,7 +317,7 @@ h3{font-family:'Crimson Pro',serif;font-weight:600;color:var(--salvia-dark);marg
     <span class="session-badge">Sesión 8 — ecológico</span>
     <span class="session-badge">Seminario WIP 1</span>
   </div>
-  <p style="font-size:13px;color:var(--gris-medio);margin-top:30px;font-family:'JetBrains Mono',monospace">Prof. Jorge Wilhelm Bogoya López · Abril 2026</p>
+  <p style="font-size:13px;color:var(--gris-medio);margin-top:30px;font-family:'Courier New',monospace">Prof. Jorge Wilhelm Bogoya López · Abril 2026</p>
 </section>
 
 <!-- ============ SLIDE 2: EL PRINCIPIO ============ -->

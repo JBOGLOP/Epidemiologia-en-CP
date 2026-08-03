@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Estación 3 v2 — Transversal con NECPAL · Sesión 6</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --terracota:#B5532A;
@@ -29,7 +26,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-  font-family:'Source Sans 3',-apple-system,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',-apple-system,sans-serif;
   background:var(--arena-light);
   color:var(--gris-texto);
   font-size:16px;line-height:1.6;
@@ -46,7 +43,7 @@ body{
 }
 .station-header::after{
   content:"E3";position:absolute;right:36px;top:50%;
-  transform:translateY(-50%);font-family:'Crimson Pro',serif;
+  transform:translateY(-50%);font-family:Georgia,serif;
   font-size:120px;font-weight:700;opacity:0.14;line-height:1;
 }
 .station-header .kicker{
@@ -54,7 +51,7 @@ body{
   opacity:.9;margin-bottom:8px;font-weight:600;
 }
 .station-header h1{
-  font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;
+  font-family:Georgia,serif;font-size:36px;font-weight:700;
   line-height:1.15;margin-bottom:10px;
 }
 .station-header .version-tag{
@@ -76,7 +73,7 @@ body{
 .progress-label{
   display:flex;justify-content:space-between;font-size:12px;
   color:var(--gris-medio);margin-top:6px;
-  font-family:'JetBrains Mono',monospace;
+  font-family:'Courier New',monospace;
 }
 
 .steps{background:var(--blanco);padding:32px 40px 40px;border-radius:0 0 12px 12px}
@@ -90,11 +87,11 @@ body{
   display:inline-flex;align-items:center;justify-content:center;
   width:34px;height:34px;border-radius:50%;
   background:var(--ambar);color:var(--blanco);
-  font-family:'Crimson Pro',serif;font-weight:700;font-size:18px;
+  font-family:Georgia,serif;font-weight:700;font-size:18px;
   margin-right:14px;vertical-align:middle;
 }
 .step-title{
-  font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;
+  font-family:Georgia,serif;font-size:26px;font-weight:600;
   color:var(--terracota-dark);display:inline-block;vertical-align:middle;
   line-height:1.2;
 }
@@ -112,7 +109,7 @@ body{
 .callout.alert{border-left-color:var(--rojo-alerta);background:rgba(160,62,43,.06)}
 .callout.terracota{border-left-color:var(--terracota);background:rgba(181,83,42,.06)}
 .callout h4{
-  font-family:'Crimson Pro',serif;color:var(--salvia-dark);
+  font-family:Georgia,serif;color:var(--salvia-dark);
   font-size:17px;margin-bottom:6px;
 }
 .callout.amber h4{color:var(--terracota-dark)}
@@ -128,7 +125,7 @@ body{
   border-radius:12px;padding:22px 26px;margin:14px 0;
 }
 .necpal-overview h3{
-  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-family:Georgia,serif;color:var(--terracota);
   font-size:20px;margin-bottom:10px;
 }
 .necpal-overview .origin{
@@ -148,7 +145,7 @@ body{
 }
 .necpal-comp.surprise .label{color:var(--terracota)}
 .necpal-comp .title{
-  font-family:'Crimson Pro',serif;font-size:15px;font-weight:600;
+  font-family:Georgia,serif;font-size:15px;font-weight:600;
   color:var(--terracota-dark);margin-bottom:4px;
 }
 .necpal-comp .desc{font-size:13px;color:var(--gris-texto);line-height:1.5}
@@ -160,11 +157,11 @@ body{
   box-shadow:0 3px 14px rgba(181,83,42,.08);
 }
 .surprise-simulator h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-family:Georgia,serif;color:var(--terracota);
   font-size:18px;margin-bottom:10px;
 }
 .surprise-question{
-  font-family:'Crimson Pro',serif;font-style:italic;font-size:18px;
+  font-family:Georgia,serif;font-style:italic;font-size:18px;
   color:var(--terracota-dark);padding:14px 18px;
   background:var(--arena-ultra);border-radius:8px;
   border-left:4px solid var(--salvia);margin:12px 0;
@@ -184,7 +181,7 @@ body{
 .response-buttons button{
   padding:8px 16px;border:1.5px solid var(--arena);
   background:var(--blanco);border-radius:20px;cursor:pointer;
-  font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:600;
   color:var(--gris-texto);transition:all .2s;
 }
 .response-buttons button:hover:not(:disabled){
@@ -213,7 +210,7 @@ body{
   box-shadow:0 2px 10px rgba(0,0,0,.04);
 }
 .kappa-container h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota);
+  font-family:Georgia,serif;color:var(--terracota);
   font-size:19px;margin-bottom:14px;
 }
 .kappa-grid-wrapper{display:grid;grid-template-columns:1fr 260px;gap:20px}
@@ -222,7 +219,7 @@ body{
 }
 .kappa-grid .cell{
   padding:10px 12px;text-align:center;border-radius:4px;
-  font-family:'JetBrains Mono',monospace;font-size:14px;
+  font-family:'Courier New',monospace;font-size:14px;
   display:flex;align-items:center;justify-content:center;
 }
 .kappa-grid .label-cell{
@@ -236,7 +233,7 @@ body{
 .kappa-grid .data-cell{background:var(--arena-ultra);border:1.5px solid var(--arena)}
 .kappa-grid .data-cell input{
   width:100%;border:none;background:transparent;
-  font-family:'JetBrains Mono',monospace;font-size:16px;
+  font-family:'Courier New',monospace;font-size:16px;
   font-weight:700;color:var(--terracota-dark);text-align:center;padding:4px;
 }
 .kappa-grid .data-cell input:focus{outline:none}
@@ -251,7 +248,7 @@ body{
   color:var(--gris-medio);font-weight:600;
 }
 .kappa-card .value{
-  font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;
+  font-family:Georgia,serif;font-size:22px;font-weight:700;
   color:var(--terracota-dark);line-height:1.1;
 }
 .kappa-interpretation{
@@ -271,7 +268,7 @@ body{
   display:flex;justify-content:space-between;align-items:center;
   margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--arena);
 }
-.calc-header h4{font-family:'Crimson Pro',serif;color:var(--terracota);font-size:19px}
+.calc-header h4{font-family:Georgia,serif;color:var(--terracota);font-size:19px}
 
 .input-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;
@@ -283,7 +280,7 @@ body{
 }
 .input-field input{
   width:100%;padding:10px 14px;border:1.5px solid var(--arena);border-radius:6px;
-  font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;
+  font-family:'Courier New',monospace;font-size:16px;font-weight:600;
   color:var(--gris-texto);background:var(--arena-ultra);
 }
 .input-field input:focus{outline:none;border-color:var(--ambar);background:var(--blanco)}
@@ -299,7 +296,7 @@ body{
   color:var(--terracota-dark);font-weight:700;margin-bottom:6px;
 }
 .calc-result .value{
-  font-family:'Crimson Pro',serif;font-size:26px;font-weight:700;
+  font-family:Georgia,serif;font-size:26px;font-weight:700;
   color:var(--terracota-dark);line-height:1.2;
 }
 .calc-result .interpretation{
@@ -312,7 +309,7 @@ body{
   background:var(--arena-ultra);border-left:4px solid var(--salvia);
   padding:16px 20px;border-radius:8px;margin-bottom:16px;
 }
-.axis-intro h4{font-family:'Crimson Pro',serif;color:var(--salvia-dark);font-size:17px;margin-bottom:6px}
+.axis-intro h4{font-family:Georgia,serif;color:var(--salvia-dark);font-size:17px;margin-bottom:6px}
 .axis-intro p{font-size:13.5px}
 
 .axis-items{display:flex;flex-direction:column;gap:10px}
@@ -328,14 +325,14 @@ body{
   flex-shrink:0;width:24px;height:24px;border-radius:50%;
   background:var(--salvia-dark);color:var(--blanco);
   display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:11px;font-family:'Source Sans 3',sans-serif;
+  font-weight:700;font-size:11px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
 .axis-question{flex:1;font-size:13.5px;color:var(--gris-texto);line-height:1.5}
 .axis-options{display:flex;gap:8px;margin-top:6px}
 .axis-options button{
   padding:6px 14px;border:1.5px solid var(--arena);
   background:var(--arena-ultra);border-radius:16px;cursor:pointer;
-  font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;font-weight:600;
   color:var(--gris-texto);transition:all .15s;
 }
 .axis-options button:hover{background:var(--arena);border-color:var(--salvia)}
@@ -350,7 +347,7 @@ body{
   display:flex;flex-direction:column;align-items:center;gap:2px;
 }
 .axis-summary .stat-num{
-  font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;
+  font-family:Georgia,serif;font-size:22px;font-weight:700;
 }
 .axis-summary .stat-num.yes{color:var(--verde-ok)}
 .axis-summary .stat-num.no{color:var(--rojo-alerta)}
@@ -366,7 +363,7 @@ body{
   border-radius:10px;padding:18px 22px;margin:14px 0;
 }
 .article-box h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-family:Georgia,serif;color:var(--terracota-dark);
   font-size:16px;margin-bottom:8px;
 }
 .article-box .citation{
@@ -374,7 +371,7 @@ body{
 }
 .article-box .abstract{
   background:var(--blanco);padding:14px 16px;border-radius:6px;
-  border-left:3px solid var(--salvia);font-family:'Crimson Pro',serif;
+  border-left:3px solid var(--salvia);font-family:Georgia,serif;
   font-size:14px;line-height:1.65;color:var(--gris-texto);
 }
 
@@ -384,14 +381,14 @@ body{
   border-radius:10px;padding:20px 24px;margin:14px 0;
 }
 .bitacora h4{
-  font-family:'Crimson Pro',serif;color:var(--terracota-dark);
+  font-family:Georgia,serif;color:var(--terracota-dark);
   font-size:17px;margin-bottom:6px;
 }
 .bitacora p{font-size:13.5px;color:var(--gris-medio);margin-bottom:10px}
 .bitacora textarea{
   width:100%;min-height:90px;padding:12px 14px;
   border:1.5px solid var(--arena);border-radius:6px;
-  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;
   resize:vertical;background:var(--blanco);color:var(--gris-texto);
 }
 .bitacora textarea:focus{outline:none;border-color:var(--terracota)}
@@ -401,7 +398,7 @@ body{
   background:var(--blanco);border-radius:10px;padding:22px 26px;
   box-shadow:0 2px 10px rgba(0,0,0,.05);margin:18px 0;
 }
-.rubric h4{font-family:'Crimson Pro',serif;color:var(--terracota);font-size:20px;margin-bottom:14px}
+.rubric h4{font-family:Georgia,serif;color:var(--terracota);font-size:20px;margin-bottom:14px}
 .rubric table{width:100%;border-collapse:collapse;font-size:13px}
 .rubric th{
   background:var(--ambar);color:var(--blanco);
@@ -415,7 +412,7 @@ body{
 .action-btn{
   background:var(--ambar);color:var(--blanco);border:none;
   padding:12px 28px;border-radius:24px;
-  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;
   font-weight:600;letter-spacing:.5px;cursor:pointer;
   transition:background .2s;margin-top:10px;
 }
@@ -534,7 +531,7 @@ body{
         <div class="patient-cards" id="patientCards"></div>
 
         <div id="surpriseScore" style="display:none;margin-top:18px;padding:14px 18px;background:var(--arena-ultra);border-radius:8px;text-align:center">
-          <span style="font-family:'Crimson Pro',serif;font-size:20px;font-weight:700;color:var(--terracota-dark)">Pacientes con tamizaje NECPAL activado: <span id="activatedCount">0</span> de 5</span>
+          <span style="font-family:Georgia,serif;font-size:20px;font-weight:700;color:var(--terracota-dark)">Pacientes con tamizaje NECPAL activado: <span id="activatedCount">0</span> de 5</span>
         </div>
       </div>
 

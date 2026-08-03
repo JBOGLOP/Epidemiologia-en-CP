@@ -23,6 +23,23 @@ Cada archivo HTML es **un solo archivo autocontenido** que debe abrir con doble 
 - Se permiten exactamente dos cosas que degradan sin conexión, y ambas deben degradar en silencio:
   1. **MathJax 3.2.2** desde cdnjs — `https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js`
   2. **Telemetría** hacia Google Apps Script.
+
+### Gráficos: SVG en línea, y una excepción acotada
+
+La regla es **SVG en línea, sin librerías de charting**. Se aplica siempre que el gráfico
+sea estático (ver la Sesión 4, cuyos cinco gráficos son SVG generados a mano).
+
+**Excepción:** los tableros con filtros, reordenación y cambio de orientación —Sesiones 2,
+6 y 7— usan **Chart.js 4.4.1 (MIT) incrustada en línea dentro del HTML**, nunca enlazada
+desde un CDN. Reescribirlos en SVG habría supuesto rehacer una librería de gráficos sobre
+material que ya funcionaba en clase.
+
+Incrustar no viola la regla de portabilidad: la cumple. El archivo pesa ~200 KB más y a
+cambio abre descargado y sin conexión, que es lo que la regla protege. Lo que está
+prohibido es el **enlace** a un CDN, no la librería.
+
+Para actualizar la versión: descargar el nuevo `chart.umd.min.js` y volver a incrustarlo
+en los archivos marcados con el comentario `Chart.js 4.4.1 · MIT`.
 - Sin npm, sin bundler, sin transpilación, sin frameworks. **Vanilla JS y CSS moderno.**
 - Prohibidos `localStorage` y `localStorage`-like para datos de trabajo: usar `sessionStorage` con prefijo `uan_sesNN_`.
 
@@ -188,7 +205,10 @@ Estas no son de estilo: son la identidad del curso.
 
 ## Qué NO hacer
 
-- No introducir dependencias nuevas de CDN (MathJax es la única).
+- No introducir dependencias nuevas de CDN (MathJax es la única). Si hace falta una
+  librería, se **incrusta en línea**; nunca se enlaza. Ver la excepción de Chart.js arriba.
+- No enlazar Google Fonts. Las fuentes son las del sistema, y no por estética: una fuente
+  remota no carga en un aula sin wifi.
 - No usar Tailwind, React, Vue, Bootstrap ni ningún framework.
 - No mover archivos publicados sin dejar stub de redirección.
 - No cambiar los hex del sistema de diseño.

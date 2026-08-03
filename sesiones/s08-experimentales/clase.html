@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sesión 8 · Epidemiología Experimental en Cuidados Paliativos</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --terracota: #B85C3A;
@@ -29,7 +28,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
   background: var(--arena-light);
   color: var(--gris-texto);
   line-height: 1.6;
@@ -52,7 +51,7 @@ body {
 }
 
 .nav-bar .nav-title {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: 15px;
   color: var(--arena);
   font-weight: 500;
@@ -89,7 +88,7 @@ body {
 .nav-btn:disabled { opacity: 0.3; cursor: default; }
 
 .slide-counter {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 13px;
   color: var(--arena);
   min-width: 52px;
@@ -144,7 +143,7 @@ body {
 
 /* ─── SLIDE TYPOGRAPHY ─── */
 .slide-number {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 11px;
   color: var(--terracota);
   text-transform: uppercase;
@@ -154,7 +153,7 @@ body {
 }
 
 .slide h1 {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 700;
   color: var(--terracota-dark);
@@ -163,7 +162,7 @@ body {
 }
 
 .slide h2 {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: clamp(22px, 3vw, 30px);
   font-weight: 500;
   color: var(--terracota);
@@ -172,7 +171,7 @@ body {
 }
 
 .slide h3 {
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: var(--salvia-dark);
@@ -196,7 +195,7 @@ body {
   color: var(--arena);
   padding: 24px 28px;
   border-radius: var(--radius);
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: 18px;
   font-style: italic;
   font-weight: 400;
@@ -237,7 +236,7 @@ body {
 .dato-verificar::before {
   content: '⚠ DATO POR VERIFICAR';
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 10px;
   font-weight: 500;
   color: var(--ambar);
@@ -256,7 +255,7 @@ body {
 .hallazgo-vacio::before {
   content: '🔍 HALLAZGO: AUSENCIA COMO EVIDENCIA';
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 10px;
   font-weight: 500;
   color: var(--rojo-alerta);
@@ -281,7 +280,7 @@ body {
 .persona-card.don-aurelio { border-color: var(--salvia); }
 
 .persona-card .nombre {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-weight: 700;
   font-size: 16px;
   margin-bottom: 4px;
@@ -324,7 +323,7 @@ body {
 .card:hover { box-shadow: var(--sombra-hover); transform: translateY(-2px); }
 
 .card-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -338,7 +337,7 @@ body {
 .card-label.azul { color: var(--azul-dato); }
 
 .card-title {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: 17px;
   font-weight: 600;
   margin-bottom: 8px;
@@ -348,7 +347,7 @@ body {
 .card-body { font-size: 13px; color: var(--gris-suave); line-height: 1.6; }
 
 .card-stat {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: 28px;
   font-weight: 700;
   color: var(--terracota);
@@ -448,7 +447,7 @@ body {
   font-size: 14px;
   cursor: pointer;
   transition: var(--trans);
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
 }
 
 .quiz-option:hover { border-color: var(--salvia); background: rgba(107,143,113,0.04); }
@@ -485,7 +484,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 12px;
   font-weight: 600;
   margin-top: 2px;
@@ -529,7 +528,7 @@ body {
 .timeline-item:nth-child(3)::before { border-color: var(--ambar); }
 
 .timeline-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 11px;
   color: var(--gris-suave);
   margin-bottom: 4px;
@@ -546,7 +545,7 @@ body {
 }
 
 .cover-slide .uni-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -568,7 +567,7 @@ body {
 }
 
 .cover-slide .meta-info {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 12px;
   color: var(--gris-suave);
 }
@@ -620,7 +619,7 @@ body {
   border-radius: 8px;
   margin: 6px 0;
   line-height: 1.5;
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
 }
 
 .tag-inline {
@@ -629,7 +628,7 @@ body {
   border-radius: 4px;
   font-size: 11px;
   font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
 }
 
 .tag-jama { background: rgba(46,107,158,0.12); color: var(--azul-dato); }
@@ -660,7 +659,7 @@ body {
     <div class="nav-info">Maestría en Cuidados Paliativos · UAN · 29 mayo 2026</div>
   </div>
   <div class="nav-controls">
-    <a href="dashboard.html" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;background:rgba(39,174,96,0.2);color:#8BFFB0;font-size:11px;font-weight:600;text-decoration:none;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;transition:all 0.3s ease;margin-right:8px;" onmouseover="this.style.background='rgba(39,174,96,0.35)'" onmouseout="this.style.background='rgba(39,174,96,0.2)'"><span style="width:6px;height:6px;border-radius:50%;background:#8BFFB0;animation:pulse 2s infinite;display:inline-block"></span> Dashboard</a>
+    <a href="dashboard.html" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;background:rgba(39,174,96,0.2);color:#8BFFB0;font-size:11px;font-weight:600;text-decoration:none;font-family:'Courier New',monospace;letter-spacing:0.04em;transition:all 0.3s ease;margin-right:8px;" onmouseover="this.style.background='rgba(39,174,96,0.35)'" onmouseout="this.style.background='rgba(39,174,96,0.2)'"><span style="width:6px;height:6px;border-radius:50%;background:#8BFFB0;animation:pulse 2s infinite;display:inline-block"></span> Dashboard</a>
     <button class="nav-btn" id="prevBtn" onclick="prevSlide()" aria-label="Anterior">‹</button>
     <span class="slide-counter" id="slideCounter">1 / 12</span>
     <button class="nav-btn" id="nextBtn" onclick="nextSlide()" aria-label="Siguiente">›</button>
@@ -804,13 +803,13 @@ body {
 
       <!-- NIVEL 1 HEADER -->
       <tr style="background:rgba(184,92,58,0.08);">
-        <td colspan="5" style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:var(--tc); text-transform:uppercase; letter-spacing:0.1em;">
+        <td colspan="5" style="padding:5px 10px; font-family:'Courier New',monospace; font-size:10px; font-weight:600; color:var(--tc); text-transform:uppercase; letter-spacing:0.1em;">
           Nivel 1 — Con aleatorización (ECA)
         </td>
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--tc);font-weight:700;text-align:center;">1</td>
+        <td style="font-family:'Courier New',monospace;color:var(--tc);font-weight:700;text-align:center;">1</td>
         <td><strong>Paralelo individual</strong><br><span style="font-size:11px;color:var(--gris-suave);">convencional</span></td>
         <td>Dos grupos independientes asignados por azar. Piedra angular del ECA. Máxima validez interna.</td>
         <td>✅ Control de confusión. ⚠ Riesgo de contaminación si la intervención es a nivel de equipo.</td>
@@ -818,7 +817,7 @@ body {
       </tr>
 
       <tr style="background:rgba(46,107,158,0.03);">
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.2</td>
+        <td style="font-family:'Courier New',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.2</td>
         <td><strong>Cruzado</strong><br><span style="font-size:11px;color:var(--gris-suave);">cross-over</span></td>
         <td>Cada participante recibe ambas intervenciones en períodos distintos. Período de lavado entre ellas. El sujeto es su propio control.</td>
         <td>✅ Menos participantes necesarios. ⚠ Solo en condiciones estables y reversibles.</td>
@@ -826,7 +825,7 @@ body {
       </tr>
 
       <tr style="background:rgba(46,107,158,0.06);">
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.2b</td>
+        <td style="font-family:'Courier New',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.2b</td>
         <td><strong>Fast-track</strong><br><span style="font-size:11px;color:var(--azul);">variante del cruzado</span></td>
         <td>Todos reciben la intervención; la aleatorización decide el <em>orden</em>. El grupo control espera un período definido antes de recibirla.</td>
         <td>✅ Resuelve la objeción ética de "negar" cuidado. ⚠ El período de espera puede ser demasiado largo en pacientes terminales.</td>
@@ -834,7 +833,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--tc);font-weight:700;text-align:center;">3</td>
+        <td style="font-family:'Courier New',monospace;color:var(--tc);font-weight:700;text-align:center;">3</td>
         <td><strong>De equivalencia</strong></td>
         <td>Demuestra que una nueva intervención produce resultados <em>similares</em> a la convencional, con ventaja adicional (menor costo, mayor disponibilidad).</td>
         <td>✅ Útil para validar alternativas más accesibles. ⚠ No sirve si el tratamiento comparador tampoco funciona.</td>
@@ -842,7 +841,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--sv-dk);font-weight:700;text-align:center;">4</td>
+        <td style="font-family:'Courier New',monospace;color:var(--sv-dk);font-weight:700;text-align:center;">4</td>
         <td><strong>De no inferioridad</strong></td>
         <td>La nueva intervención no es <em>peor</em> que el estándar por más de un umbral predefinido. No busca superioridad, sino suficiencia.</td>
         <td>✅ Permite evaluar alternativas más accesibles. ⚠ Umbral subjetivo; riesgo de error tipo I aumentado.</td>
@@ -850,7 +849,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--am);font-weight:700;text-align:center;">5</td>
+        <td style="font-family:'Courier New',monospace;color:var(--am);font-weight:700;text-align:center;">5</td>
         <td><strong>Factorial</strong></td>
         <td>Evalúa dos o más intervenciones simultáneamente en la misma población. Genera 4+ grupos (A solo, B solo, A+B, ninguno).</td>
         <td>✅ Eficiente: evalúa múltiples preguntas a la vez. ⚠ Asume independencia entre intervenciones.</td>
@@ -858,7 +857,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--tc);font-weight:700;text-align:center;">6</td>
+        <td style="font-family:'Courier New',monospace;color:var(--tc);font-weight:700;text-align:center;">6</td>
         <td><strong>Cluster-randomized</strong><br><span style="font-size:11px;color:var(--gris-suave);">asignación por grupos</span></td>
         <td>La unidad de aleatorización es un grupo (municipio, hospital, equipo), no el individuo. Evita contaminación entre brazos.</td>
         <td>✅ Evita que el control reciba la intervención. ⚠ Requiere más participantes; análisis complejo.</td>
@@ -866,7 +865,7 @@ body {
       </tr>
 
       <tr style="background:rgba(46,107,158,0.06);">
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.6b</td>
+        <td style="font-family:'Courier New',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.6b</td>
         <td><strong>Stepped-wedge</strong><br><span style="font-size:11px;color:var(--azul);">variante del cluster</span></td>
         <td>Todos los clusters comienzan como control y cruzan a la intervención en momentos aleatorizados escalonadamente.</td>
         <td>✅ Todos los grupos reciben la intervención; viable para implementación de políticas. ⚠ Análisis longitudinal complejo.</td>
@@ -874,7 +873,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--am);font-weight:700;text-align:center;">7</td>
+        <td style="font-family:'Courier New',monospace;color:var(--am);font-weight:700;text-align:center;">7</td>
         <td><strong>Con análisis secuencial</strong></td>
         <td>La prueba estadística se repite mientras llegan datos. El estudio se detiene por <em>eficacia</em> (funciona claramente) o por <em>futilidad/daño</em> (no funciona o perjudica). Método O'Brien-Fleming controla el error tipo I.</td>
         <td>✅ Detecta el efecto con el mínimo de participantes. ⚠ Error tipo I si no se planifican las miradas intermedias desde el inicio.</td>
@@ -882,7 +881,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--sv-dk);font-weight:700;text-align:center;">8</td>
+        <td style="font-family:'Courier New',monospace;color:var(--sv-dk);font-weight:700;text-align:center;">8</td>
         <td><strong>De descontinuación</strong></td>
         <td>Pacientes que ya respondieron bien a la intervención se aleatorizan a continuar o recibir placebo. Evalúa si la respuesta era del tratamiento o espontánea.</td>
         <td>✅ Útil para evaluar terapias de larga duración. ⚠ Solo selecciona buenos respondedores; baja generalización.</td>
@@ -890,7 +889,7 @@ body {
       </tr>
 
       <tr style="background:rgba(46,107,158,0.06);">
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.Z</td>
+        <td style="font-family:'Courier New',monospace;color:var(--azul);font-size:11px;text-align:center;">↳ v.Z</td>
         <td><strong>Diseño Zelen</strong><br><span style="font-size:11px;color:var(--azul);">variante pre-consentimiento</span></td>
         <td>Se aleatoriza <em>antes</em> del consentimiento. Solo el brazo de intervención da consentimiento informado. Reduce el "efecto de decepción" en controles.</td>
         <td>✅ Reduce angustia en quienes no recibirán la intervención. ⚠ Controversia ética activa: parte de los participantes no sabe que está en un estudio.</td>
@@ -898,7 +897,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--tc);font-weight:700;text-align:center;">9</td>
+        <td style="font-family:'Courier New',monospace;color:var(--tc);font-weight:700;text-align:center;">9</td>
         <td><strong>Megaexperimentos clínicos</strong></td>
         <td>ECAs con decenas de miles de participantes, criterios muy amplios, intervenciones simples y desenlaces fáciles de medir. Buscan efectos pequeños pero relevantes.</td>
         <td>✅ Alta validez externa; detecta beneficios modestos. ⚠ Caro; requiere infraestructura multinacional.</td>
@@ -906,7 +905,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:var(--sv-dk);font-weight:700;text-align:center;">10</td>
+        <td style="font-family:'Courier New',monospace;color:var(--sv-dk);font-weight:700;text-align:center;">10</td>
         <td><strong>Individual (N = 1)</strong></td>
         <td>Un solo sujeto recibe las intervenciones en períodos alternos aleatorizados. Determina la terapia óptima para ese individuo específico.</td>
         <td>✅ Personaliza el tratamiento. ⚠ No generalizable; solo en condiciones estables y reversibles.</td>
@@ -915,13 +914,13 @@ body {
 
       <!-- NIVEL 2 HEADER -->
       <tr style="background:rgba(212,160,60,0.1);">
-        <td colspan="5" style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; color:#8B6914; text-transform:uppercase; letter-spacing:0.1em;">
+        <td colspan="5" style="padding:5px 10px; font-family:'Courier New',monospace; font-size:10px; font-weight:600; color:#8B6914; text-transform:uppercase; letter-spacing:0.1em;">
           Nivel 2 — Sin aleatorización (cuasi-experimental / pseudoexperimento)
         </td>
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:#8B6914;font-size:11px;text-align:center;">QE-1</td>
+        <td style="font-family:'Courier New',monospace;color:#8B6914;font-size:11px;text-align:center;">QE-1</td>
         <td><strong>Pre-post</strong><br><span style="font-size:11px;color:var(--gris-suave);">antes-después</span></td>
         <td>Mide cambio en el mismo grupo antes y después de la intervención. Sin grupo control. Sin aleatorización.</td>
         <td>⚠ Alta susceptibilidad a confusión, regresión al promedio y efecto Hawthorne. ⚠ Justificar explícitamente por qué no fue posible aleatorizar.</td>
@@ -929,7 +928,7 @@ body {
       </tr>
 
       <tr>
-        <td style="font-family:'JetBrains Mono',monospace;color:#8B6914;font-size:11px;text-align:center;">QE-2</td>
+        <td style="font-family:'Courier New',monospace;color:#8B6914;font-size:11px;text-align:center;">QE-2</td>
         <td><strong>Grupo control no equivalente</strong></td>
         <td>Existe un grupo de comparación pero sin asignación aleatoria. Más robusto que el pre-post solo.</td>
         <td>⚠ Los grupos pueden diferir sistemáticamente al inicio (sesgo de selección no controlado). ⚠ Justificar explícitamente.</td>
@@ -1235,7 +1234,7 @@ body {
       </div>
 
       <!-- CTA: Acceso a la actividad digital -->
-      <a href="estudiante.html" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:16px 24px;background:linear-gradient(135deg,var(--terracota),var(--terracota-dark));color:var(--arena);border-radius:var(--radius);font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(184,92,58,0.35);transition:var(--trans);letter-spacing:0.02em;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(184,92,58,0.45)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(184,92,58,0.35)'">
+      <a href="estudiante.html" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:16px 24px;background:linear-gradient(135deg,var(--terracota),var(--terracota-dark));color:var(--arena);border-radius:var(--radius);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(184,92,58,0.35);transition:var(--trans);letter-spacing:0.02em;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(184,92,58,0.45)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(184,92,58,0.35)'">
         <span style="font-size:22px;">📝</span>
         <span>Abrir Ficha PICO+S Digital</span>
         <span style="font-size:12px;opacity:0.7;font-weight:400;">↗ Abre en nueva pestaña</span>
@@ -1283,7 +1282,7 @@ body {
     </div>
   </div>
 
-  <p style="text-align:center; margin-top:20px; font-family:'Fraunces',serif; font-size:16px; color:var(--salvia-dark); font-style:italic;">
+  <p style="text-align:center; margin-top:20px; font-family:Georgia,serif; font-size:16px; color:var(--salvia-dark); font-style:italic;">
     "Epidemiología con rostro humano": la evidencia solo sirve si las personas a quienes debería beneficiar pueden verla, sentirla y vivirla.
   </p>
 </div>

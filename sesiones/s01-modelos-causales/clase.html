@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================================
+     Sesión 1 · 6 de febrero de 2026 · Unidad 1 · primer corte
+     Introducción a la asignatura · Modelos epidemiológicos y componentes causales
+     ----------------------------------------------------------------------------
+     Construida en julio de 2026 a partir de INTROD_MODELOSEPI_CP.pptx (49
+     diapositivas), que es el material realmente dictado.
+
+     Dos decisiones editoriales del docente, registradas en el README:
+       · María Luisa se armoniza al canon del curso (Tolima, cáncer de cérvix).
+         En el PPTX original era de Boyacá con cáncer de ovario; el personaje se
+         reformuló durante el semestre y las sesiones 6 a 8 usan la versión
+         canónica. La estructura del relato se conserva intacta.
+       · Carlos se conserva como recurso propio de esta sesión, no como anclaje
+         del curso.
+
+     El modelo causal es la RED MULTICAUSAL que se dictó, no el pastel de causas
+     componentes de Rothman que proponía el plan de trabajo.
+
+     Componentes en línea desde _shared/ (ver _shared/README.md).
+     ========================================================================= -->
+<title>Sesión 1 · Modelos epidemiológicos y componentes causales — Epidemiología del Cuidado Paliativo</title>
+
+<style>
+/* === tokens.css ========================================================== */
+:root{
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --shadow-medium:0 6px 20px rgba(45,45,45,.12);
+  --radius:12px; --radius-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier New',monospace;
+  --serif:Georgia,serif;
+  /* Unidad 1 · sesiones 1 a 3 → salvia */
+  --acento:var(--salvia); --acento-dark:var(--salvia-dark); --acento-soft:var(--salvia-soft);
+}
+
+/* === base.css ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--sans);color:var(--charcoal);background:var(--crema);line-height:1.55}
+body.es-deck{overflow:hidden}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.8rem,4.2vw,3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3vw,2.1rem);color:var(--acento-dark)}
+h3{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--gris)}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--acento-dark)}
+code,kbd{font-family:var(--mono);font-size:.9em}
+kbd{background:var(--charcoal);color:var(--blanco);border-radius:4px;padding:.1em .45em}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+
+.deck{position:fixed;inset:0 0 68px 0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;
+  padding:clamp(1.5rem,5vw,4rem) clamp(1.5rem,7vw,6rem);opacity:0;pointer-events:none;
+  transition:opacity .35s ease;overflow-y:auto}
+.slide.active{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.slide--portada{background:linear-gradient(160deg,var(--crema) 0%,var(--acento-soft) 100%)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acento-dark);
+  font-weight:700;margin-bottom:.4rem}
+
+.pregunta-vertebral{font-family:var(--serif);font-size:clamp(1.1rem,2.4vw,1.6rem);font-style:italic;
+  color:var(--acento-dark);border-left:4px solid var(--acento);padding:.4em 0 .4em 1em;max-width:60ch}
+.anclaje{background:var(--blanco);border-radius:var(--radius);padding:1rem 1.2rem;
+  box-shadow:var(--shadow-soft);border-left:4px solid var(--acento);max-width:72ch}
+.anclaje__nombre{font-weight:700;color:var(--acento-dark)}
+.rotulo{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.15em .55em;border-radius:4px;vertical-align:middle}
+.rotulo--didactico{background:var(--salvia-soft);color:var(--salvia-dark)}
+.rotulo--verificar{background:var(--ambar-soft);color:var(--ambar-deep)}
+.cascada{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.cascada__eslabon{flex:1 1 8rem;background:var(--blanco);border-radius:var(--radius-sm);padding:.7rem .8rem;
+  box-shadow:var(--shadow-soft);font-size:.85rem;border-top:3px solid var(--gris-claro);opacity:.55}
+.cascada__eslabon--activo{border-top-color:var(--acento);opacity:1;font-weight:600}
+.cascada__num{display:block;font-family:var(--mono);font-size:.72rem;color:var(--gris)}
+
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1rem}
+.card{background:var(--blanco);border-radius:var(--radius);padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow-soft);border-top:3px solid var(--acento)}
+.card h3{margin-top:0;color:var(--acento-dark)}
+.chip{background:var(--blanco);border:1px solid var(--acento-soft);border-radius:999px;
+  padding:.32rem .9rem;font-size:.85rem;box-shadow:var(--shadow-soft)}
+.meta-sesion{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+
+.paso{background:var(--blanco);border-radius:var(--radius-sm);box-shadow:var(--shadow-soft);
+  margin-bottom:.6rem;overflow:hidden}
+.paso__cabeza{width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;
+  font-weight:600;padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;
+  color:var(--charcoal)}
+.paso__cabeza:hover{background:var(--acento-soft)}
+.paso__cuerpo{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.paso__cuerpo > div{padding:0 1rem 1rem}
+.paso.abierto .paso__cuerpo{max-height:1600px}
+@media (prefers-reduced-motion:reduce){.paso__cuerpo{transition:none}}
+
+.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--acento);background:var(--blanco);
+  color:var(--acento-dark);border-radius:999px;padding:.4rem 1rem;transition:background .15s ease}
+.btn:hover{background:var(--acento-soft)}
+.btn--solido{background:var(--acento);color:var(--blanco)}
+.btn-fila{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+
+.quiz{background:var(--blanco);border-radius:var(--radius);padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow-soft);max-width:72ch}
+.quiz__opcion{display:block;margin:.35rem 0;cursor:pointer}
+.quiz__fb{display:none;margin-top:.7rem;padding:.7rem .9rem;border-radius:var(--radius-sm);font-size:.92rem}
+.quiz__fb.visible{display:block}
+.quiz__fb--ok{background:var(--salvia-soft);border-left:4px solid var(--salvia)}
+.quiz__fb--no{background:var(--terracota-soft);border-left:4px solid var(--terracota)}
+
+/* Contraste Carlos / María Luisa */
+.contraste{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:.5rem}
+.persona{background:var(--blanco);border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:var(--shadow-soft)}
+.persona--ml{border-top:3px solid var(--terracota)}
+.persona--c{border-top:3px solid var(--salvia)}
+.persona h3{margin:0 0 .5rem}
+.persona ul{margin:0;padding-left:1.1rem;font-size:.92rem;color:var(--gris)}
+.persona li{margin-bottom:.25rem}
+
+/* Capas del modelo multicausal */
+.capas{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:.6rem}
+.capa{border-radius:var(--radius-sm);padding:.85rem 1rem;box-shadow:var(--shadow-soft);font-size:.9rem}
+.capa h4{margin:0 0 .4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.capa ul{margin:0;padding-left:1.05rem;color:var(--gris)}
+.capa--bio{background:var(--terracota-soft)} .capa--bio h4{color:var(--terracota-dark)}
+.capa--cul{background:var(--ambar-soft)}    .capa--cul h4{color:var(--ambar-deep)}
+.capa--sis{background:var(--arena-soft)}    .capa--sis h4{color:var(--arena-deep)}
+.capa--est{background:var(--salvia-soft)}   .capa--est h4{color:var(--salvia-dark)}
+
+.nav{position:fixed;left:0;right:0;bottom:0;height:68px;display:flex;align-items:center;gap:1rem;
+  padding:0 1rem;color:var(--blanco);background:rgba(45,45,45,.88);backdrop-filter:blur(8px);z-index:50}
+.nav__titulo{flex:1;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav__progreso{position:absolute;top:0;left:0;height:3px;background:var(--acento);transition:width .3s ease}
+.nav__btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:transparent;color:var(--blanco);font-size:1.1rem;cursor:pointer;line-height:1}
+.nav__btn:hover{background:rgba(255,255,255,.15)}
+.nav__btn[disabled]{opacity:.3;cursor:default}
+.nav__cuenta{font-family:var(--mono);font-size:.85rem;min-width:3.5rem;text-align:center}
+.nav__pista{font-family:var(--mono);font-size:.72rem;opacity:.65}
+.nav__estado{width:9px;height:9px;border-radius:50%;background:var(--gris-claro)}
+.nav__estado--ok{background:var(--salvia)} .nav__estado--error{background:var(--terracota)}
+@media (max-width:720px){.nav__pista{display:none}}
+
+@media print{
+  .nav{display:none}
+  .deck{position:static;inset:auto}
+  .slide{position:static;opacity:1;pointer-events:auto;page-break-after:always;height:auto}
+  body,body.es-deck{overflow:visible;background:var(--blanco)}
+}
+</style>
+</head>
+
+<body class="es-deck">
+<main class="deck" id="deck">
+
+  <!-- 1 ----------------------------------------------------------------- -->
+  <section class="slide slide--portada active" data-title="Portada">
+    <p class="eyebrow">Unidad 1 · Sesión 1 · 6 de febrero de 2026</p>
+    <h1>Modelos epidemiológicos y componentes causales</h1>
+    <p class="pregunta-vertebral">
+      ¿Qué modelo causal está implícito cuando decimos que alguien «necesita»
+      cuidados paliativos?
+    </p>
+    <div class="meta-sesion">
+      <span class="chip">Maestría en Cuidados Paliativos · UAN</span>
+      <span class="chip">Epidemiología del Cuidado Paliativo · 37542002</span>
+      <span class="chip">120 minutos · aula invertida</span>
+      <span class="chip">Prof. Jorge Bogoya López</span>
+    </div>
+  </section>
+
+  <!-- 2 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="María Luisa">
+    <p class="eyebrow">Caso disparador</p>
+    <h2>No es «el caso 47»</h2>
+    <div class="anclaje">
+      <p><span class="anclaje__nombre">María Luisa</span>, 64 años. Abuela de cinco nietos,
+      maestra de escuela rural jubilada, amante de las orquídeas y de los cantos de pájaros
+      al amanecer.</p>
+      <p>Vivía en un municipio del Tolima, a cuatro horas de la capital del departamento.
+      Cuando empezó el dolor esperó tres meses antes de consultar: <em>«¿para qué molestar
+      al médico con mis achaques?»</em>. Cuando por fin fue, tenía un cáncer de cérvix
+      avanzado. Le dijeron que <em>«no había nada más que hacer»</em>.</p>
+      <p>Aceptó quimioterapia paliativa, más por sus hijas que por ella. Cada ciclo eran
+      cuatro horas de viaje, días vomitando, el pelo que tanto cuidaba. Tras tres ciclos
+      dijo basta. No por cobardía: quería morir en su casa, entre sus orquídeas.</p>
+      <p>Murió seis semanas después. Sus últimos días los pasó con dolor, porque en su
+      municipio no había morfina. Su hija <strong>Elena</strong> la vio sufrir sintiéndose
+      impotente. <em>«Mamá merecía mejor manejo»</em>, dijo llorando.</p>
+    </div>
+    <p style="margin-top:1rem"><strong>En las estadísticas oficiales María Luisa es un
+    número.</strong> Su muerte ni siquiera quedó registrada en RIPS como una muerte con
+    necesidad paliativa no satisfecha.</p>
+  </section>
+
+  <!-- 3 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="Las preguntas que surgen">
+    <p class="eyebrow">Discusión</p>
+    <h2>¿Qué preguntas epidemiológicas surgen al conocerla como persona?</h2>
+    <div class="grid">
+      <div class="card"><h3>Inequidades geográficas</h3>
+        <p>¿Cómo varía el estadio al diagnóstico según la distancia al centro oncológico?
+        ¿Qué proporción de personas del medio rural muere sin haber accedido nunca a
+        cuidados paliativos?</p></div>
+      <div class="card"><h3>Barreras culturales y de género</h3>
+        <p>¿Cuántas mujeres normalizan el dolor y retrasan la consulta por roles de género
+        internalizados? ¿Cómo se mide el impacto de eso en la supervivencia?</p></div>
+      <div class="card"><h3>Violencia estructural</h3>
+        <p>¿Qué significa realmente «no hay nada más que hacer»? ¿Con qué frecuencia se
+        comunica un pronóstico sin ofrecer a la vez un plan de cuidados paliativos?</p></div>
+      <div class="card"><h3>Derecho a una muerte digna</h3>
+        <p>¿En cuántos municipios del país no hay morfina disponible? Es una pregunta
+        epidemiológica: prevalencia de dolor no controlado por zona.</p></div>
+      <div class="card"><h3>Cuidadoras invisibles</h3>
+        <p>Elena también es parte de esta epidemiología. ¿Qué prevalencia tiene el duelo
+        complicado entre quienes sienten que «no hicieron suficiente»?</p></div>
+      <div class="card"><h3>Preferencias frente a posibilidades</h3>
+        <p>¿Qué porcentaje de personas logra morir en el lugar que prefiere? ¿Cómo se
+        distribuye según nivel socioeconómico y ubicación?</p></div>
+    </div>
+    <p class="pregunta-vertebral" style="margin-top:1rem">
+      La más incómoda: si María Luisa hubiera sido una profesional urbana con recursos,
+      ¿habría sido distinta su historia? ¿Cuánto de lo que le pasó era su enfermedad y
+      cuánto el resultado predecible de un sistema inequitativo?
+    </p>
+  </section>
+
+  <!-- 4 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="Qué es la epidemiología">
+    <p class="eyebrow">Marco</p>
+    <h2>Epidemiología: distribución, determinantes y acción</h2>
+    <p>Estudio de la <strong>distribución</strong> y los <strong>determinantes</strong> de
+    los eventos relacionados con la salud en poblaciones específicas, y aplicación de ese
+    conocimiento al control de los problemas de salud (Bonita et al., 2006).</p>
+    <div class="grid">
+      <div class="card"><h3>Medir la frecuencia</h3><p>¿Cuántas personas requieren cuidados paliativos?</p></div>
+      <div class="card"><h3>Analizar la distribución</h3><p>¿Quiénes, dónde y cuándo?</p></div>
+      <div class="card"><h3>Identificar determinantes</h3><p>¿Por qué unas poblaciones cargan más necesidad que otras?</p></div>
+      <div class="card"><h3>Evaluar intervenciones</h3><p>¿Nuestros programas de cuidados paliativos funcionan?</p></div>
+    </div>
+    <p style="margin-top:1rem">
+      En Colombia se estima que <strong>242.000 personas</strong> necesitan cuidados
+      paliativos cada año <span class="rotulo rotulo--verificar">dato por verificar</span>.
+      Esa cifra importa porque visibiliza la magnitud. Pero si solo decimos 242.000,
+      <strong>no vemos a María Luisa entre ellos</strong>.
+    </p>
+  </section>
+
+  <!-- 5 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="Cascada">
+    <p class="eyebrow">Modelo conceptual del curso</p>
+    <h2>La cascada de necesidad paliativa no satisfecha</h2>
+    <div class="cascada">
+      <div class="cascada__eslabon cascada__eslabon--activo"><span class="cascada__num">1</span>Carga de enfermedad</div>
+      <div class="cascada__eslabon"><span class="cascada__num">2</span>Necesidad estimada</div>
+      <div class="cascada__eslabon"><span class="cascada__num">3</span>Cobertura del sistema</div>
+      <div class="cascada__eslabon"><span class="cascada__num">4</span>Brecha de acceso</div>
+      <div class="cascada__eslabon"><span class="cascada__num">5</span>Calidad del morir</div>
+    </div>
+    <p><strong>Esta sesión ilumina el eslabón 1.</strong> Antes de contar cuántas personas
+    necesitan cuidados paliativos hay que decidir <em>qué causa</em> esa necesidad, y eso
+    es una decisión de modelo, no de dato.</p>
+    <p><strong>Qué deja en penumbra:</strong> un modelo causal no mide nada. No dice cuántas
+    María Luisas hay ni qué proporción accede. Eso llega en las sesiones 2 y 4. Aquí solo
+    decidimos dónde mirar.</p>
+  </section>
+
+  <!-- 6 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="Triada y sus límites">
+    <p class="eyebrow">Modelo 0</p>
+    <h2>La tríada epidemiológica y por qué no basta</h2>
+    <p>Agente · huésped · ambiente. Explicó bien las enfermedades transmisibles, y sigue
+    siendo útil para pensar la interacción.</p>
+    <div class="card" style="max-width:64ch">
+      <h3>Sus límites</h3>
+      <ul>
+        <li>Simplifica procesos complejos.</li>
+        <li>No captura la multicausalidad.</li>
+        <li>Resulta insuficiente para las enfermedades crónicas.</li>
+      </ul>
+    </div>
+    <p style="margin-top:1rem">En Colombia (2023) las enfermedades crónicas no transmisibles
+    representan cerca del <strong>76 % de las muertes</strong>, y solo alrededor del
+    <strong>10 %</strong> de quienes podrían beneficiarse accede a cuidados paliativos
+    especializados <span class="rotulo rotulo--verificar">dato por verificar</span>.
+    Buscar «el agente» de eso no lleva a ninguna parte.</p>
+  </section>
+
+  <!-- 7 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="Red multicausal">
+    <p class="eyebrow">Modelo 1 · el central de la sesión</p>
+    <h2>La red de la vida: ¿por qué murió María Luisa con dolor?</h2>
+    <p>Podríamos decir «porque tenía cáncer de cérvix». Es verdad, y es la capa más
+    superficial de la verdad. Miremos más profundo.</p>
+    <div class="capas">
+      <div class="capa capa--bio"><h4>Biológicos</h4><ul>
+        <li>Cáncer de cérvix en estadio avanzado</li>
+        <li>Invasión de plexo nervioso</li>
+        <li>Respuesta individual al dolor</li></ul></div>
+      <div class="capa capa--cul"><h4>Comportamentales y culturales</h4><ul>
+        <li>Esperar tres meses antes de consultar</li>
+        <li>«No molestar al médico»</li>
+        <li>«Son achaques de la edad»</li>
+        <li>Cuidar a otros antes que a sí misma</li></ul></div>
+      <div class="capa capa--sis"><h4>Del sistema de salud</h4><ul>
+        <li>Sin detección temprana en zona rural</li>
+        <li>Diagnóstico tardío</li>
+        <li>Sin programa de cuidados paliativos</li>
+        <li>Morfina no disponible en el municipio</li>
+        <li>«No hay nada más que hacer», sin ofrecer paliación</li></ul></div>
+      <div class="capa capa--est"><h4>Sociales y estructurales</h4><ul>
+        <li>Ruralidad y distancia geográfica</li>
+        <li>Pobreza y nivel educativo</li>
+        <li>Inequidad en la distribución de servicios</li>
+        <li>Políticas que priorizan lo urbano</li>
+        <li>Barreras regulatorias al acceso a opioides</li>
+        <li>Naturalización del dolor femenino</li></ul></div>
+    </div>
+    <p style="margin-top:1rem"><strong>Ninguno de estos factores, por sí solo, explica su
+    muerte con dolor. Y ninguno era inevitable.</strong> La red multicausal permite ver la
+    dignidad perdida no como tragedia individual, sino como producto de un sistema que
+    podemos cambiar.</p>
+  </section>
+
+  <!-- 8 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="Determinantes: Carlos">
+    <p class="eyebrow">Modelo 2 · determinantes sociales</p>
+    <h2>Cuando la zona determina cómo mueres</h2>
+    <div class="contraste">
+      <div class="persona persona--ml">
+        <h3 style="color:var(--terracota-dark)">María Luisa · 64 años</h3>
+        <ul>
+          <li>Maestra rural jubilada</li>
+          <li>Municipio a 4 horas de la capital</li>
+          <li>Cáncer de cérvix avanzado</li>
+          <li>Diagnóstico tardío</li>
+          <li>Sin morfina en su municipio</li>
+          <li><strong>Murió con dolor</strong></li>
+        </ul>
+      </div>
+      <div class="persona persona--c">
+        <h3 style="color:var(--salvia-dark)">Carlos · 68 años</h3>
+        <ul>
+          <li>Empresario jubilado, barrio norte de la capital</li>
+          <li>Cáncer de próstata avanzado</li>
+          <li>Diagnóstico temprano en chequeo</li>
+          <li>Seguro privado, equipo de cuidados paliativos</li>
+          <li>Medicamentos cubiertos, familia con recursos</li>
+          <li><strong>Murió en casa, sin dolor</strong></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pregunta-vertebral" style="margin-top:1rem">
+      ¿Carlos era mejor persona que María Luisa? ¿Su vida valía más?
+      Entonces, ¿por qué él murió en paz y ella sufrió?
+    </p>
+    <p><strong>Personas vulnerabilizadas, no vulnerables:</strong> la diferencia entre
+    Carlos y María Luisa no está en ellos. Está en lo que el sistema puso y quitó alrededor
+    de cada uno.</p>
+  </section>
+
+  <!-- 9 ----------------------------------------------------------------- -->
+  <section class="slide" data-title="Modelo ecosocial">
+    <p class="eyebrow">Modelo 3 · ecosocial</p>
+    <h2>Cuando la historia personal se cruza con la historia social</h2>
+    <p>Los modelos anteriores dicen <strong>dónde</strong> mirar. Falta algo más:
+    <strong>cuándo</strong>. La biografía se incorpora al cuerpo.</p>
+    <div class="paso">
+      <button class="paso__cabeza" data-paso>La línea de tiempo de María Luisa <span aria-hidden="true">＋</span></button>
+      <div class="paso__cuerpo"><div>
+        <ul>
+          <li><strong>Años 60-70 ·</strong> crece cuando a las mujeres se les enseñaba a aguantar el dolor.</li>
+          <li><strong>Años 80-90 ·</strong> trabaja en educación rural, sin seguridad social adecuada.</li>
+          <li><strong>2020 ·</strong> enferma justo cuando la pandemia colapsa los servicios.</li>
+          <li><strong>2021 ·</strong> muere, tras la pandemia, en zona alejada y sin acceso a cuidados paliativos.</li>
+        </ul>
+        <p style="margin-top:.8rem">Si hubiera nacido en otra época, o en otro lugar, su
+        historia sería distinta. El momento histórico no es telón de fondo: es causa.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 10 ---------------------------------------------------------------- -->
+  <section class="slide" data-title="Bradford Hill">
+    <p class="eyebrow">Del modelo a la inferencia</p>
+    <h2>¿Cuándo una asociación es causal?</h2>
+    <p>Identificar una asociación no basta. Los criterios de Bradford Hill (1965) son
+    orientaciones para juzgar, no una lista para marcar casillas.</p>
+    <div class="grid">
+      <div class="card"><h3>Consistencia</h3><p>Distintos estudios, poblaciones y métodos encuentran la misma asociación.</p></div>
+      <div class="card"><h3>Plausibilidad biológica</h3><p>Existe un mecanismo creíble que la explique.</p></div>
+      <div class="card"><h3>Coherencia</h3><p>Encaja con lo que se sabe de la historia natural de la enfermedad.</p></div>
+      <div class="card"><h3>Reversibilidad</h3><p>Retirar la causa reduce el riesgo.</p></div>
+    </div>
+    <p style="margin-top:1rem"><em>Ninguno de estos criterios, salvo la secuencia temporal,
+    es necesario ni suficiente.</em> Son un modo disciplinado de argumentar, no una prueba.</p>
+  </section>
+
+  <!-- 11 ---------------------------------------------------------------- -->
+  <section class="slide" data-title="Autoevaluación">
+    <p class="eyebrow">Autoevaluación</p>
+    <h2>Verifica tu comprensión</h2>
+
+    <div class="quiz" data-quiz data-quiz-id="q1" data-correcta="c">
+      <p><strong>1.</strong> Si afirmamos que María Luisa murió con dolor «porque tenía
+      cáncer de cérvix», ¿qué problema tiene esa explicación?</p>
+      <label class="quiz__opcion"><input type="radio" name="q1" value="a"> Es falsa: el cáncer no tuvo nada que ver.</label>
+      <label class="quiz__opcion"><input type="radio" name="q1" value="b"> Ninguno: es la causa biológica y por tanto la verdadera.</label>
+      <label class="quiz__opcion"><input type="radio" name="q1" value="c"> Es cierta pero insuficiente, y al detenerse ahí vuelve inevitable lo que era evitable.</label>
+      <label class="quiz__opcion"><input type="radio" name="q1" value="d"> Confunde asociación con causalidad.</label>
+      <div class="btn-fila"><button class="btn btn--solido" data-verificar>Verificar</button></div>
+      <div class="quiz__fb quiz__fb--ok" data-fb-ok>
+        <strong>Correcto.</strong> El cáncer explica que estuviera enferma; no explica que
+        muriera <em>con dolor</em>. Eso lo explican la ausencia de morfina en su municipio,
+        el diagnóstico tardío y las barreras regulatorias. Quedarse en la capa biológica
+        convierte una muerte evitable en un desenlace natural, y con ello desaparece la
+        responsabilidad del sistema.
+      </div>
+      <div class="quiz__fb quiz__fb--no" data-fb-para="a">
+        <strong>Aún no.</strong> El cáncer sí es una causa componente real. El problema no
+        es que sea falsa, sino que sea <em>parcial</em>: no explica el dolor no controlado.
+      </div>
+      <div class="quiz__fb quiz__fb--no" data-fb-para="b">
+        <strong>Aún no.</strong> Que una causa sea biológica no la vuelve más verdadera que
+        las demás. Es la más próxima, y por eso la más visible; pero la morfina ausente
+        pesa igual en el desenlace.
+      </div>
+      <div class="quiz__fb quiz__fb--no" data-fb-para="d">
+        <strong>Aún no.</strong> Aquí no hay confusión entre asociación y causalidad: el
+        vínculo causal existe. El error es de <em>alcance</em>, no de inferencia.
+      </div>
+    </div>
+
+    <div class="quiz" data-quiz data-quiz-id="q2" data-correcta="b" style="margin-top:.8rem">
+      <p><strong>2.</strong> Carlos y María Luisa mueren de cánceres avanzados distintos.
+      Él sin dolor, ella con dolor. ¿Qué modelo explica mejor esa diferencia?</p>
+      <label class="quiz__opcion"><input type="radio" name="q2" value="a"> La tríada epidemiológica: agente, huésped y ambiente.</label>
+      <label class="quiz__opcion"><input type="radio" name="q2" value="b"> Los determinantes sociales: la posición social distribuyó el acceso.</label>
+      <label class="quiz__opcion"><input type="radio" name="q2" value="c"> Las diferencias biológicas entre los dos tumores.</label>
+      <div class="btn-fila"><button class="btn btn--solido" data-verificar>Verificar</button></div>
+      <div class="quiz__fb quiz__fb--ok" data-fb-ok>
+        <strong>Correcto.</strong> Ninguno de los dos eligió su lugar de residencia, su
+        régimen de afiliación ni la disponibilidad de opioides en su municipio. La
+        diferencia no está en las personas: está en lo que el sistema puso alrededor de
+        cada una. Por eso hablamos de personas <em>vulnerabilizadas</em>.
+      </div>
+      <div class="quiz__fb quiz__fb--no" data-fb-para="a">
+        <strong>Aún no.</strong> La tríada fue diseñada para enfermedades transmisibles.
+        Aquí no hay agente que transmitir, y «ambiente» se queda corto para nombrar el
+        régimen de aseguramiento o las barreras regulatorias a los opioides.
+      </div>
+      <div class="quiz__fb quiz__fb--no" data-fb-para="c">
+        <strong>Aún no.</strong> Es tentador, pero fíjate en qué se diferencian de verdad:
+        no en el tumor, sino en que uno tuvo diagnóstico temprano, equipo de cuidados
+        paliativos y medicamentos cubiertos. Atribuirlo a la biología naturaliza la
+        inequidad.
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 ---------------------------------------------------------------- -->
+  <section class="slide" data-title="Cierre">
+    <p class="eyebrow">Cierre</p>
+    <h2>Una epidemiología con rostro humano</h2>
+    <p>La epidemiología tradicional enseñó a distanciarse, a ser «objetivos». Necesitamos
+    una que combine:</p>
+    <div class="grid">
+      <div class="card"><h3>Rigor</h3><p>El del método científico, sin rebajas.</p></div>
+      <div class="card"><h3>Compasión</h3><p>La de quien acompaña el sufrimiento.</p></div>
+      <div class="card"><h3>Valentía</h3><p>Para investigar lo que otros prefieren no ver.</p></div>
+      <div class="card"><h3>Compromiso</h3><p>Para transformar sistemas injustos.</p></div>
+    </div>
+    <p class="pregunta-vertebral" style="margin-top:1.2rem">
+      «Si solo decimos 242.000, no vemos a María Luisa entre ellos.
+      Si solo contamos su historia, no sabemos cuántas hay.»
+    </p>
+    <div class="card" style="max-width:70ch;margin-top:.8rem">
+      <h3>Asignación post-sesión · «Tu María Luisa»</h3>
+      <p>Elige a una persona que hayas acompañado y que te haya marcado. Descríbela como
+      persona, no como caso, y construye su red multicausal en las cuatro capas. Formula
+      además dos preguntas de investigación que surjan de su historia.
+      <strong>300-400 palabras, APA 7.</strong> Este caso te acompañará todo el semestre.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav" aria-label="Navegación de diapositivas">
+  <div class="nav__progreso" id="progreso" style="width:0"></div>
+  <span class="nav__estado" id="estado" title="Estado de la conexión con el tablero"></span>
+  <span class="nav__titulo" id="nav-titulo">Portada</span>
+  <button class="nav__btn" id="btn-prev" aria-label="Diapositiva anterior">‹</button>
+  <span class="nav__cuenta" id="cuenta">1 / 1</span>
+  <button class="nav__btn" id="btn-next" aria-label="Diapositiva siguiente">›</button>
+  <span class="nav__pista"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>F</kbd> pantalla completa</span>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" async></script>
+
+<script>
+/* CONFIG ------------------------------------------------------------------ */
+const CONFIG = {
+  sesion:'01', fecha:'06-FEB-2026', version:'1.0.0',
+  endpoint:'',                       // sin telemetría: esta sesión no tuvo tablero
+  token:'UAN_SES1_2026_6FEB',
+};
+
+/* deck.js ----------------------------------------------------------------- */
+const Deck = (function () {
+  const slides = [...document.querySelectorAll('.slide')];
+  if (!slides.length) return { mostrar(){}, actual:()=>0, total:()=>0, alCambiar(){} };
+  const $ = id => document.getElementById(id);
+  const oyentes = []; let actual = 0;
+  function mostrar(i){
+    actual = Math.max(0, Math.min(i, slides.length - 1));
+    slides.forEach((s,k) => s.classList.toggle('active', k===actual));
+    if ($('nav-titulo')) $('nav-titulo').textContent = slides[actual].dataset.title || '';
+    if ($('cuenta'))     $('cuenta').textContent = (actual+1)+' / '+slides.length;
+    if ($('progreso'))   $('progreso').style.width = ((actual+1)/slides.length*100)+'%';
+    if ($('btn-prev'))   $('btn-prev').disabled = actual===0;
+    if ($('btn-next'))   $('btn-next').disabled = actual===slides.length-1;
+    try { history.replaceState(null,'','#d'+(actual+1)); } catch(e){}
+    slides[actual].scrollTop = 0;
+    oyentes.forEach(f => f(actual, slides[actual]));
+  }
+  if ($('btn-prev')) $('btn-prev').onclick = () => mostrar(actual-1);
+  if ($('btn-next')) $('btn-next').onclick = () => mostrar(actual+1);
+  document.addEventListener('keydown', e => {
+    const escribiendo = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
+                     || document.activeElement.isContentEditable;
+    if (escribiendo && e.key !== 'Escape') return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': e.preventDefault(); mostrar(actual+1); break;
+      case 'ArrowLeft':  case 'PageUp':            e.preventDefault(); mostrar(actual-1); break;
+      case 'Home': e.preventDefault(); mostrar(0); break;
+      case 'End':  e.preventDefault(); mostrar(slides.length-1); break;
+      case 'f': case 'F':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen().catch(()=>{});
+        break;
+      default: if (/^[1-9]$/.test(e.key)) mostrar(Number(e.key)-1);
+    }
+  });
+  const h = /^#d(\d+)$/.exec(location.hash);
+  mostrar(h ? Number(h[1])-1 : 0);
+  return { mostrar, actual:()=>actual, total:()=>slides.length, alCambiar:f=>oyentes.push(f) };
+})();
+
+document.querySelectorAll('[data-paso]').forEach(b => {
+  b.setAttribute('aria-expanded','false');
+  b.addEventListener('click', () => {
+    const paso = b.closest('.paso');
+    const abierto = paso.classList.toggle('abierto');
+    b.setAttribute('aria-expanded', String(abierto));
+    const icono = b.querySelector('span');
+    if (icono) icono.textContent = abierto ? '−' : '＋';
+  });
+});
+
+/* quiz.js ----------------------------------------------------------------- */
+document.querySelectorAll('[data-quiz]').forEach((q, indice) => {
+  const boton = q.querySelector('[data-verificar]'); if (!boton) return;
+  const id = q.dataset.quizId || ('q'+(indice+1));
+  const correcta = q.dataset.correcta;
+  const fbOk = q.querySelector('[data-fb-ok]');
+  const fbNo = q.querySelector('[data-fb-no]');
+  let intentos = 0;
+  const ocultarTodo = () => q.querySelectorAll('.quiz__fb').forEach(fb => fb.classList.remove('visible'));
+  q.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', ocultarTodo));
+  boton.addEventListener('click', () => {
+    const sel = q.querySelector('input[type=radio]:checked');
+    if (!sel) { if (fbNo) { fbNo.textContent='Elige una opción antes de verificar.'; fbNo.classList.add('visible'); } return; }
+    intentos++; ocultarTodo();
+    const ok = sel.value === correcta;
+    const especifica = q.querySelector('[data-fb-para="'+sel.value+'"]');
+    const destino = ok ? (especifica||fbOk) : (especifica||fbNo);
+    if (destino) destino.classList.add('visible');
+    document.dispatchEvent(new CustomEvent('quiz:respuesta', { detail:{ id, respuesta:sel.value, correcta:ok, intentos } }));
+  });
+});
+</script>
+</body>
+</html>
