@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 2 · Panorama epidemiológico — Epidemiología del Cuidado Paliativo</title>
+<meta name="description" content="Sesión 2 del curso Epidemiología del Cuidado Paliativo (37542002), UAN. Panorama epidemiológico global y colombiano. 20 de febrero de 2026.">
+<style>
+:root{
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+  --shadow-soft:0 2px 8px rgba(45,45,45,.08);
+  --radius:12px; --radius-sm:8px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier New',monospace;
+  --serif:Georgia,serif;
+  --acento:var(--salvia); --acento-dark:var(--salvia-dark); --acento-soft:var(--salvia-soft);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--charcoal);background:var(--crema);line-height:1.6}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+a{color:var(--salvia-dark)}
+.envoltura{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+
+.hero{background:linear-gradient(160deg,var(--crema) 0%,var(--salvia-soft) 100%);
+  padding:clamp(2rem,6vw,3.5rem) 0 clamp(1.5rem,4vw,2.5rem);border-bottom:1px solid rgba(45,45,45,.08)}
+.migas{font-size:.8rem;color:var(--gris);margin:0 0 1rem}
+.migas a{color:var(--gris)}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia-dark);
+  font-weight:700;margin:0 0 .5rem}
+h1{font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .6rem}
+.vertebral{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2.2vw,1.3rem);
+  color:var(--salvia-dark);border-left:4px solid var(--salvia);padding:.45em 0 .45em 1em;
+  max-width:54ch;margin:1.3rem 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chip{background:var(--blanco);border:1px solid rgba(45,45,45,.1);border-radius:999px;
+  padding:.3rem .85rem;font-size:.82rem;box-shadow:var(--shadow-soft)}
+
+section{padding:clamp(1.75rem,4vw,2.75rem) 0}
+h2{font-size:clamp(1.2rem,2.8vw,1.6rem);margin:0 0 .8rem}
+p{max-width:66ch}
+
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+.btn{text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px;padding:.55rem 1.2rem;
+  border:1px solid var(--salvia);color:var(--salvia-dark);background:var(--blanco);transition:background .15s ease}
+.btn:hover{background:var(--salvia-soft)}
+.btn--solido{background:var(--salvia-dark);color:var(--blanco);border-color:transparent}
+.btn--solido:hover{background:var(--salvia)}
+
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--blanco);border-radius:var(--radius);padding:1rem 1.15rem;
+  box-shadow:var(--shadow-soft);border-top:3px solid var(--salvia)}
+.card h3{margin:0 0 .3rem;font-size:1rem;color:var(--salvia-dark)}
+.card p{margin:0;font-size:.9rem;color:var(--gris)}
+
+.cascada{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0}
+.eslabon{flex:1 1 7.5rem;background:var(--blanco);border-radius:var(--radius-sm);padding:.6rem .7rem;
+  box-shadow:var(--shadow-soft);font-size:.8rem;border-top:3px solid var(--gris-claro);opacity:.5}
+.eslabon--activo{border-top-color:var(--salvia);opacity:1;font-weight:600}
+.eslabon span{display:block;font-family:var(--mono);font-size:.68rem;color:var(--gris);font-weight:400}
+
+.minutado{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--blanco);
+  border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-soft)}
+.minutado th,.minutado td{padding:.5rem .75rem;text-align:left;border-bottom:1px solid var(--salvia-soft)}
+.minutado th{background:var(--salvia-soft);color:var(--salvia-dark);font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.05em}
+.minutado td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--gris)}
+
+.nota{background:var(--blanco);border-left:4px solid var(--arena);border-radius:var(--radius-sm);
+  padding:.9rem 1.1rem;box-shadow:var(--shadow-soft);font-size:.9rem;color:var(--gris);max-width:66ch}
+.nota strong{color:var(--charcoal)}
+.rotulo{display:inline-block;font-size:.68em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.15em .55em;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.rotulo--verificar{background:var(--ambar-soft);color:var(--ambar-deep)}
+
+footer{background:var(--charcoal);color:var(--crema);margin-top:2rem;padding:1.75rem 0;font-size:.85rem}
+footer a{color:var(--arena-soft)}
+footer p{margin:0 0 .4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="envoltura">
+    <p class="migas"><a href="../../index.html">← Todas las sesiones</a></p>
+    <p class="eyebrow">Unidad 1 · Sesión 2 · 20 de febrero de 2026</p>
+    <h1>Panorama epidemiológico de los cuidados paliativos</h1>
+    <p class="vertebral">
+      ¿Qué dice —y qué calla— el panorama epidemiológico sobre las personas que
+      necesitan cuidados paliativos?
+    </p>
+    <div class="meta">
+      <span class="chip">Primer corte · 35 %</span>
+      <span class="chip">120 minutos</span>
+      <span class="chip">Trabajo en subgrupos</span>
+      <span class="chip">Prof. Jorge Bogoya López</span>
+    </div>
+    <div class="acciones">
+      <a class="btn btn--solido" href="clase.html">Abrir la clase</a>
+      <a class="btn" href="estudiante.html">Actividad participativa</a>
+      <a class="btn" href="dashboard-enfermedades.html">Tablero · enfermedades</a>
+      <a class="btn" href="dashboard-servicios.html">Tablero · servicios</a>
+      <a class="btn" href="docs/guia-docente.docx">Guía docente</a>
+      <a class="btn" href="README.md">Ficha</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="envoltura">
+    <h2>De qué trata</h2>
+    <p>
+      Esta es la sesión que formula la pregunta vertebral del curso <strong>en su versión
+      literal</strong>. Recorre el panorama de lo global a lo local: los 73,5 millones de
+      personas con sufrimiento grave relacionado con la salud en el mundo, la transición
+      epidemiológica que lo produce, y el mapa colombiano departamento por departamento.
+    </p>
+    <p>
+      Pero el propósito no es acumular cifras: es aprender a leerlas con desconfianza
+      productiva. <strong>Un indicador alto no es acceso.</strong> La Guajira exhibe la
+      ratio de servicios más alta del país y Don Aurelio no ha visto uno nunca. Esa
+      distancia —entre lo que el dato mide y lo que la persona vive— es el objeto real de
+      la sesión.
+    </p>
+  </section>
+
+  <section class="envoltura">
+    <h2>Qué ilumina y qué deja en penumbra</h2>
+    <div class="cascada">
+      <div class="eslabon eslabon--activo"><span>1</span>Carga de enfermedad</div>
+      <div class="eslabon eslabon--activo"><span>2</span>Necesidad estimada</div>
+      <div class="eslabon"><span>3</span>Cobertura</div>
+      <div class="eslabon"><span>4</span>Brecha de acceso</div>
+      <div class="eslabon"><span>5</span>Calidad del morir</div>
+    </div>
+    <p class="nota">
+      <strong>Ilumina los eslabones 1 y 2:</strong> cuánta enfermedad hay y cuánta
+      necesidad paliativa se estima a partir de ella.
+      <br><br>
+      <strong>Qué deja en penumbra:</strong> todo lo que ocurre después. El panorama dice
+      cuántas personas <em>deberían</em> recibir cuidados paliativos, no cuántas los
+      reciben ni con qué calidad. Y sobre todo, no ve a quien nunca entró en el registro:
+      María Luisa no está en ninguna de estas cifras.
+    </p>
+  </section>
+
+  <section class="envoltura">
+    <h2>Qué vas a hacer</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Tablero de enfermedades</h3>
+        <p>Explora las condiciones que generan sufrimiento grave en Colombia, filtrando
+        por departamento, enfermedad y población adulta o pediátrica.</p>
+      </article>
+      <article class="card">
+        <h3>Tablero de servicios</h3>
+        <p>La oferta de cuidados paliativos por departamento. Compara ratios y descubre
+        dónde el indicador engaña.</p>
+      </article>
+      <article class="card">
+        <h3>El caso de Nariño</h3>
+        <p>Trabajo en subgrupos sobre un escenario real: 7.601 muertes anuales, 13
+        servicios, cero domiciliarios, cero programas de formación.</p>
+      </article>
+      <article class="card">
+        <h3>GBD Compare</h3>
+        <p>Con conexión, la herramienta del IHME para ver la transición epidemiológica
+        colombiana desde 1990.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="envoltura">
+    <h2>Minutado</h2>
+    <table class="minutado">
+      <thead><tr><th>Tiempo</th><th>Bloque</th></tr></thead>
+      <tbody>
+        <tr><td>0–15</td><td>Apertura · Don Aurelio y la pregunta detonante</td></tr>
+        <tr><td>15–45</td><td>Parte II · el panorama, de lo global a lo local</td></tr>
+        <tr><td>45–75</td><td>Parte III · factores y determinantes: por qué el mapa tiene esta forma</td></tr>
+        <tr><td>75–105</td><td>Parte IV · el caso que los indicadores no capturan (Nariño)</td></tr>
+        <tr><td>105–120</td><td>Plenaria y cierre · dónde está Don Aurelio en la tabla</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="envoltura">
+    <h2>Sobre los datos de esta sesión</h2>
+    <p class="nota">
+      Las cifras proceden mayoritariamente del <strong>Informe Técnico 2024 del
+      Observatorio Colombiano de Cuidados Paliativos</strong>, de la Comisión Lancet
+      (Knaul et al., 2018) y del ASIS de Nariño. Están atribuidas en el propio material.
+      <br><br>
+      <strong>Una contradicción abierta</strong> <span class="rotulo rotulo--verificar">dato por verificar</span>:
+      el informe del OCCP sitúa a La Guajira con la ratio de servicios más alta del país
+      (4,64 por 100.000 habitantes), mientras que la descripción de Don Aurelio en el resto
+      del curso parte de que en su departamento no hay servicios disponibles. Ambas cosas
+      no pueden ser ciertas a la vez. Está señalado en el material y pendiente de
+      contrastar contra la fuente primaria.
+      <br><br>
+      La sesión aprovecha esa tensión en lugar de ocultarla: si la ratio es la más alta y
+      el acceso es nulo, el problema no está en el número sino en lo que el número no mide.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p><strong>Epidemiología del Cuidado Paliativo</strong> · 37542002 · Sesión 2</p>
+    <p>Maestría en Cuidados Paliativos · <a href="https://www.uan.edu.co">Universidad Antonio Nariño</a></p>
+    <p><a href="../../index.html">Volver al índice del curso</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

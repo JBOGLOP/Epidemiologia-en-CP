@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase 2 — Panorama Epidemiológico en Cuidados Paliativos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* === tokens.css · sistema de diseño del curso. NO MODIFICAR LOS HEX ===== */
+  --terracota:#B85C3C; --terracota-dark:#9C4830; --terracota-soft:#EFD5C8;
+  --salvia:#7A8B6F;    --salvia-dark:#5C6E54;    --salvia-soft:#D9E0D2;
+  --arena:#C4A876;     --arena-dark:#8B7B5C;     --arena-deep:#6B5B40; --arena-soft:#F5EEDD;
+  --ambar:#D4A547;     --ambar-dark:#A07930;     --ambar-deep:#6B4F0F; --ambar-soft:#F4E4BC;
+  --charcoal:#2D2D2D;  --gris:#595959;           --gris-claro:#A6A6A6;
+  --blanco:#FFFFFF;    --crema:#FAF6EF;
+
+  /* --- Alias heredados de la versión original de esta sesión --------------
+     La sesión venía con una paleta azul propia, ajena al sistema del curso.
+     Se conservan los NOMBRES de variable para no reescribir ~1.100 líneas de
+     reglas, pero apuntan a los tokens. La Unidad 1 es salvia.
+     Donde había texto blanco encima se usan los tonos oscuros, para no
+     perder contraste.                                                       */
+  --terracotta:       var(--salvia-dark);
+  --terracotta-light: var(--salvia);
+  --terracotta-glow:  var(--salvia-soft);
+  --sage:             var(--arena-dark);
+  --sage-light:       var(--arena);
+  --sage-pale:        var(--arena-soft);
+  --cream:            var(--crema);
+  --cream-dark:       var(--arena-soft);
+  --sand:             var(--gris-claro);
+  --deep-brown:       var(--charcoal);
+  --warm-gray:        var(--gris);
+  --soft-white:       var(--blanco);
+  --amber:            var(--ambar-dark);
+  --amber-glow:       var(--ambar-soft);
+  --teal-accent:      var(--salvia-dark);
+  --rose-dust:        var(--arena-dark);
+}
+
+/* Rótulos de honestidad de datos (CLAUDE.md, reglas de contenido) */
+.rotulo{
+  display:inline-block; font-size:.68em; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; padding:.15em .55em; border-radius:4px;
+  vertical-align:middle; white-space:nowrap;
+}
+.rotulo--didactico{ background:var(--salvia-soft); color:var(--salvia-dark); }
+.rotulo--verificar{ background:var(--ambar-soft);  color:var(--ambar-deep); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans Pro', sans-serif;
+  background: var(--cream);
+  color: var(--deep-brown);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAVIGATION */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(253,248,240,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--sand);
+  padding: 12px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.3s ease;
+}
+.nav-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; color: var(--terracotta);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-links a {
+  font-size: 11px; text-decoration: none; color: var(--warm-gray);
+  padding: 4px 12px; border-radius: 20px; transition: all 0.3s;
+  letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600;
+}
+.nav-links a:hover { background: var(--terracotta); color: white; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  padding: 100px 40px 60px;
+  position: relative;
+  background: linear-gradient(170deg, var(--cream) 0%, var(--cream-dark) 40%, var(--terracotta-glow) 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(68,120,162,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 30%, rgba(106,166,166,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--terracotta); font-weight: 700;
+  border: 1.5px solid var(--terracotta-light);
+  padding: 8px 24px; border-radius: 30px;
+  margin-bottom: 40px;
+  animation: fadeDown 1s ease;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 900; color: var(--deep-brown);
+  line-height: 1.1; margin-bottom: 24px;
+  max-width: 900px;
+  animation: fadeUp 1s ease 0.2s both;
+}
+.hero h1 em {
+  color: var(--terracotta);
+  font-style: italic; font-weight: 400;
+}
+.hero-subtitle {
+  font-size: 20px; color: var(--warm-gray);
+  max-width: 640px; line-height: 1.6;
+  font-weight: 300;
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero-meta {
+  margin-top: 50px;
+  display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 1s ease 0.6s both;
+}
+.hero-meta-item {
+  text-align: center;
+}
+.hero-meta-item .label {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--terracotta);
+  font-weight: 700; margin-bottom: 4px;
+}
+.hero-meta-item .value {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--deep-brown);
+}
+
+/* SECTION BASE */
+.section {
+  padding: 80px 40px;
+  max-width: 1200px; margin: 0 auto;
+}
+.section-full {
+  padding: 80px 40px;
+  width: 100%;
+}
+
+/* SECTION HEADERS */
+.section-header {
+  margin-bottom: 50px;
+}
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; letter-spacing: 3px;
+  color: var(--terracotta); font-weight: 600;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900; color: var(--deep-brown);
+  line-height: 1.15; margin-bottom: 16px;
+}
+.section-line {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--terracotta), var(--amber));
+  border-radius: 2px; margin-bottom: 20px;
+}
+.section-desc {
+  font-size: 18px; color: var(--warm-gray);
+  max-width: 700px; line-height: 1.7; font-weight: 300;
+}
+
+/* STAT CARDS - DATA WALL */
+.data-wall {
+  background: var(--deep-brown);
+  padding: 80px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.data-wall::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(68,120,162,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.data-wall-inner {
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+}
+.data-wall-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--terracotta-light);
+  margin-bottom: 50px; text-align: center;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 36px;
+  position: relative;
+  transition: all 0.4s ease;
+}
+.stat-card:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-4px);
+  border-color: var(--terracotta);
+}
+.stat-card .source {
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--terracotta-light);
+  font-weight: 700; margin-bottom: 16px;
+}
+.stat-card .number {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 900;
+  color: white; line-height: 1; margin-bottom: 8px;
+}
+.stat-card .number small {
+  font-size: 28px; font-weight: 400;
+  color: var(--terracotta-light);
+}
+.stat-card .label {
+  font-size: 16px; color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+}
+.stat-card .human-note {
+  margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 14px; font-style: italic;
+  color: var(--terracotta-glow); line-height: 1.5;
+}
+
+/* QUESTION BANNER */
+.question-banner {
+  background: linear-gradient(135deg, var(--terracotta) 0%, #2E5A7A 100%);
+  padding: 70px 40px;
+  text-align: center;
+  position: relative;
+}
+.question-banner::before {
+  content: '?';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 300px; font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.question-banner .tag {
+  display: inline-block;
+  font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--terracotta-glow);
+  background: rgba(255,255,255,0.15);
+  padding: 6px 20px; border-radius: 20px;
+  margin-bottom: 24px; font-weight: 700;
+}
+.question-banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  color: white; font-weight: 400;
+  line-height: 1.3; max-width: 800px;
+  margin: 0 auto;
+}
+.question-banner h2 strong {
+  font-weight: 900;
+}
+
+/* NARRATIVE VOICE */
+.voice-block {
+  background: var(--sage-pale);
+  border-left: 4px solid var(--sage);
+  border-radius: 0 12px 12px 0;
+  padding: 28px 32px;
+  margin: 30px 0;
+  position: relative;
+}
+.voice-block::before {
+  content: 'Voz del docente';
+  position: absolute; top: -10px; left: 20px;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--sage);
+  background: var(--cream);
+  padding: 2px 12px; border-radius: 10px;
+}
+.voice-block p {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-style: italic;
+  color: var(--deep-brown); line-height: 1.7;
+}
+
+/* TIMELINE */
+.timeline-section {
+  background: var(--cream-dark);
+  padding: 80px 40px;
+}
+.timeline-container {
+  max-width: 900px; margin: 0 auto;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 120px 40px 1fr;
+  gap: 0;
+  margin-bottom: 0;
+  min-height: 100px;
+}
+.timeline-time {
+  text-align: right; padding-top: 18px;
+}
+.timeline-time .time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px; font-weight: 600;
+  color: var(--terracotta);
+}
+.timeline-time .dur {
+  font-size: 11px; color: var(--warm-gray);
+}
+.timeline-dot-line {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 22px;
+}
+.timeline-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  border: 3px solid var(--cream-dark);
+  box-shadow: 0 0 0 2px var(--terracotta);
+  flex-shrink: 0;
+}
+.timeline-line {
+  width: 2px; flex-grow: 1;
+  background: var(--sand);
+}
+.timeline-content {
+  padding: 12px 0 40px 20px;
+}
+.timeline-content h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; color: var(--deep-brown);
+  margin-bottom: 6px;
+}
+.timeline-content p {
+  font-size: 14px; color: var(--warm-gray); line-height: 1.6;
+}
+
+/* PANORAMA CARDS */
+.panorama-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.panorama-card {
+  background: var(--soft-white);
+  border-radius: 16px;
+  padding: 36px;
+  border: 1px solid var(--sand);
+  transition: all 0.3s;
+}
+.panorama-card:hover {
+  box-shadow: 0 20px 60px rgba(61,43,31,0.08);
+  transform: translateY(-3px);
+}
+.panorama-card .level {
+  display: inline-block;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px;
+  margin-bottom: 16px;
+}
+.panorama-card .level.global { background: var(--terracotta-glow); color: var(--terracotta); }
+.panorama-card .level.regional { background: var(--amber-glow); color: var(--amber); }
+.panorama-card .level.national { background: var(--sage-pale); color: var(--teal-accent); }
+.panorama-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; color: var(--deep-brown);
+  margin-bottom: 14px;
+}
+.panorama-card p {
+  font-size: 15px; color: var(--warm-gray);
+  line-height: 1.7;
+}
+.panorama-card .data-highlight {
+  margin-top: 20px; padding: 16px;
+  background: var(--cream); border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; color: var(--deep-brown);
+  line-height: 1.8;
+}
+
+/* FACTOR BLOCKS */
+.factor-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 40px 0;
+}
+@media (max-width: 768px) { .factor-dual { grid-template-columns: 1fr; } }
+.factor-block {
+  padding: 36px;
+  border-radius: 16px;
+  border: 1px solid;
+}
+.factor-block.ent {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--terracotta-glow) 100%);
+  border-color: var(--terracotta-light);
+}
+.factor-block.trans {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--sage-pale) 100%);
+  border-color: var(--sage-light);
+}
+.factor-block h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; color: var(--deep-brown);
+  margin-bottom: 16px;
+}
+.factor-block ul {
+  list-style: none; padding: 0;
+}
+.factor-block li {
+  padding: 8px 0; font-size: 15px;
+  color: var(--warm-gray); line-height: 1.6;
+  padding-left: 20px; position: relative;
+}
+.factor-block li::before {
+  content: '›';
+  position: absolute; left: 0;
+  color: var(--terracotta); font-weight: 700;
+  font-size: 18px;
+}
+
+/* CASCADE MODEL */
+.cascade {
+  margin: 50px 0;
+  max-width: 800px; margin-left: auto; margin-right: auto;
+}
+.cascade-step {
+  display: flex; align-items: stretch;
+  margin-bottom: 2px;
+}
+.cascade-num {
+  width: 50px; min-height: 70px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 900;
+  color: white; flex-shrink: 0;
+  border-radius: 10px 0 0 10px;
+}
+.cascade-body {
+  flex: 1; padding: 16px 24px;
+  border-radius: 0 10px 10px 0;
+}
+.cascade-body h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--deep-brown);
+  margin-bottom: 4px;
+}
+.cascade-body p {
+  font-size: 13px; color: var(--warm-gray); line-height: 1.5;
+}
+.cascade-step:nth-child(1) .cascade-num { background: var(--terracotta); }
+.cascade-step:nth-child(1) .cascade-body { background: var(--terracotta-glow); }
+.cascade-step:nth-child(2) .cascade-num { background: #3D6B8E; }
+.cascade-step:nth-child(2) .cascade-body { background: #C8DDE9; }
+.cascade-step:nth-child(3) .cascade-num { background: var(--amber); }
+.cascade-step:nth-child(3) .cascade-body { background: var(--amber-glow); }
+.cascade-step:nth-child(4) .cascade-num { background: var(--rose-dust); }
+.cascade-step:nth-child(4) .cascade-body { background: #D5E5ED; }
+.cascade-step:nth-child(5) .cascade-num { background: var(--sage); }
+.cascade-step:nth-child(5) .cascade-body { background: var(--sage-pale); }
+.cascade-step:nth-child(6) .cascade-num { background: var(--teal-accent); }
+.cascade-step:nth-child(6) .cascade-body { background: #D0E4EA; }
+
+/* ACTIVITY BOX */
+.activity-box {
+  background: var(--soft-white);
+  border: 2px solid var(--amber);
+  border-radius: 20px;
+  padding: 50px;
+  margin: 40px 0;
+  position: relative;
+}
+.activity-box .corner-tag {
+  position: absolute; top: -14px; left: 36px;
+  background: var(--amber);
+  color: white; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 700; padding: 6px 18px;
+  border-radius: 20px;
+}
+.activity-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; color: var(--deep-brown);
+  margin-bottom: 20px;
+}
+.case-data {
+  background: var(--cream-dark);
+  border-radius: 12px; padding: 28px;
+  margin: 20px 0;
+}
+.case-data h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--terracotta);
+  margin-bottom: 16px;
+}
+.case-data .data-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sand);
+  font-size: 14px;
+}
+.case-data .data-row:last-child { border: none; }
+.case-data .data-row .metric { color: var(--warm-gray); }
+.case-data .data-row .val {
+  font-weight: 700; color: var(--deep-brown);
+  font-family: 'JetBrains Mono', monospace;
+}
+.questions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 30px;
+}
+@media (max-width: 768px) { .questions-grid { grid-template-columns: 1fr; } }
+.q-card {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--sand);
+  background: white;
+}
+.q-card .q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px; font-weight: 600;
+  color: var(--terracotta); margin-bottom: 8px;
+}
+.q-card .q-type {
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--terracotta);
+  font-weight: 700; margin-bottom: 8px;
+}
+.q-card p {
+  font-size: 14px; color: var(--deep-brown); line-height: 1.6;
+}
+
+/* IDEAS FUERZA */
+.ideas-section {
+  background: linear-gradient(170deg, var(--deep-brown) 0%, #141D23 100%);
+  padding: 80px 40px;
+}
+.ideas-inner {
+  max-width: 900px; margin: 0 auto;
+}
+.ideas-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--terracotta-light);
+  margin-bottom: 50px; text-align: center;
+}
+.idea-item {
+  display: flex; gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.idea-item:last-child { border: none; }
+.idea-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px; font-weight: 900;
+  color: var(--terracotta);
+  line-height: 1; flex-shrink: 0;
+  width: 50px;
+}
+.idea-text {
+  font-size: 17px; color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+}
+.idea-text strong { color: white; }
+
+/* CLOSING QUOTE */
+.closing-quote {
+  padding: 100px 40px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--terracotta-glow) 100%);
+}
+.closing-quote .mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 120px; color: var(--terracotta);
+  line-height: 0.5; opacity: 0.3;
+}
+.closing-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3vw, 32px);
+  color: var(--deep-brown); font-style: italic;
+  max-width: 700px; margin: 30px auto 20px;
+  line-height: 1.5;
+}
+.closing-quote cite {
+  font-size: 14px; color: var(--warm-gray);
+  font-style: normal; letter-spacing: 1px;
+}
+
+/* RESOURCE LINKS */
+.resources {
+  background: var(--cream-dark); padding: 60px 40px;
+}
+.resources-inner {
+  max-width: 900px; margin: 0 auto;
+}
+.resource-tag {
+  display: inline-block;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--terracotta);
+  font-weight: 700; margin-bottom: 30px;
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.resource-item {
+  padding: 20px;
+  background: var(--soft-white);
+  border-radius: 10px;
+  border: 1px solid var(--sand);
+  font-size: 13px; color: var(--warm-gray);
+  line-height: 1.6;
+  transition: all 0.3s;
+}
+.resource-item:hover {
+  border-color: var(--terracotta-light);
+  box-shadow: 0 8px 24px rgba(68,120,162,0.1);
+}
+.resource-item .r-type {
+  font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--terracotta);
+  font-weight: 700; margin-bottom: 6px;
+}
+.resource-item .r-name {
+  font-weight: 600; color: var(--deep-brown);
+  margin-bottom: 4px;
+}
+
+/* EMBEDS */
+.embed-container {
+  margin: 40px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--sand);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+}
+.embed-container iframe {
+  width: 100%; height: 500px; border: none;
+}
+.embed-caption {
+  background: var(--cream-dark);
+  padding: 14px 20px;
+  font-size: 12px; color: var(--warm-gray);
+  display: flex; justify-content: space-between;
+  align-items: center;
+}
+.embed-caption a {
+  color: var(--terracotta);
+  text-decoration: none; font-weight: 600;
+}
+
+/* BODY TEXT */
+.body-text {
+  font-size: 17px; color: var(--warm-gray);
+  line-height: 1.8; max-width: 780px;
+  margin-bottom: 24px;
+}
+.body-text strong { color: var(--deep-brown); }
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  background: var(--cream-dark);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 24px 0;
+  border-left: 4px solid var(--amber);
+}
+.highlight-box p {
+  font-size: 15px; color: var(--deep-brown);
+  line-height: 1.7;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .section, .section-full { padding: 60px 24px; }
+  .data-wall { padding: 60px 24px; }
+  .stat-grid { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 80px 30px 1fr; }
+  .activity-box { padding: 36px 24px; }
+  .hero { padding: 80px 24px 40px; }
+  .nav { padding: 10px 16px; }
+  .hero-meta { gap: 20px; }
+  .panorama-grid { grid-template-columns: 1fr; }
+  .factor-dual { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-title">Clase 2 · Epidemiología en CP</div>
+  <div class="nav-links">
+    <a href="#apertura">Apertura</a>
+    <a href="#panorama">Panorama</a>
+    <a href="#factores">Factores</a>
+    <a href="#actividad">Actividad</a>
+    <a href="#cierre">Cierre</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Maestría en Cuidados Paliativos</div>
+  <h1>Panorama epidemiológico <em>y factores asociados</em></h1>
+  <p class="hero-subtitle">Enfermedades que requieren cuidados paliativos: lo que los datos revelan, lo que los datos ocultan, y las personas detrás de cada cifra.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="label">Fecha</div>
+      <div class="value">20 de febrero, 2025</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="label">Horario</div>
+      <div class="value">10:00 a.m. – 12:00 m.</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="label">Modalidad</div>
+      <div class="value">Sincrónica virtual</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="label">Duración</div>
+      <div class="value">120 minutos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRUCTURA TEMPORAL -->
+<section class="timeline-section" id="estructura">
+  <div class="timeline-container">
+    <div class="section-header" style="text-align:center; margin-bottom: 50px;">
+      <div class="section-number" style="text-align:center;">Estructura de la sesión</div>
+      <div class="section-title" style="text-align:center; font-size: 32px;">Ruta de navegación</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time"><div class="time">10:00</div><div class="dur">15 min</div></div>
+      <div class="timeline-dot-line"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content"><h4>Apertura reflexiva</h4><p>Las cifras que respiran: dato frío → historia que fractura → pregunta detonante</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time"><div class="time">10:15</div><div class="dur">30 min</div></div>
+      <div class="timeline-dot-line"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content"><h4>Panorama epidemiológico</h4><p>De lo global a lo local: magnitud, distribución, indicadores y sus límites</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time"><div class="time">10:45</div><div class="dur">30 min</div></div>
+      <div class="timeline-dot-line"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content"><h4>Factores y determinantes</h4><p>ENT, enfermedades transmisibles, determinantes sociales y la cascada de necesidad no atendida</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time"><div class="time">11:15</div><div class="dur">30 min</div></div>
+      <div class="timeline-dot-line"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content"><h4>Actividad participativa</h4><p>El caso de Nariño: análisis crítico en subgrupos virtuales</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-time"><div class="time">11:45</div><div class="dur">15 min</div></div>
+      <div class="timeline-dot-line"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content"><h4>Cierre integrador</h4><p>Investigar sin deshumanizar: retorno a la pregunta, ideas-fuerza y puente a la Clase 3</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE I: APERTURA -->
+<section id="apertura" class="data-wall">
+  <div class="data-wall-inner">
+    <div class="data-wall-title">Parte I · Apertura reflexiva — Los datos que abren la herida</div>
+    <div class="stat-grid">
+      <div class="stat-card reveal">
+        <div class="source">OMS / WHPCA · Lancet Commission Update 2025</div>
+        <div class="number">73,5 <small>millones</small></div>
+        <div class="label">de personas experimentaron sufrimiento grave relacionado con la salud en 2021 — un aumento del 74% desde 1990.</div>
+        <div class="human-note">Cada uno con nombre, con historia, con alguien que lo espera.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="source">OMS · Palliative Care Fact Sheet, 2024</div>
+        <div class="number">86<small>%</small></div>
+        <div class="label">de quienes necesitan cuidados paliativos no los reciben. Solo el 14% accede a algún tipo de atención paliativa en el mundo.</div>
+        <div class="human-note">El dolor que no se trata no desaparece. Se convierte en silencio.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="source">Lancet Global Health · Knaul et al., 2025</div>
+        <div class="number">80<small>%</small></div>
+        <div class="label">de quienes necesitan cuidados paliativos viven en países de ingresos bajos y medios, donde se concentra menos del 10% de los servicios.</div>
+        <div class="human-note">Donde más se sufre, menos se alivia. Eso no es un accidente. Es una arquitectura de desigualdad.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="source">World Map 2025 · Tripodoro, Centeno et al.</div>
+        <div class="number">40<small>%</small></div>
+        <div class="label">de los 201 países evaluados tienen un nivel "emergente" de desarrollo paliativo. Solo el 14% alcanzó el nivel "avanzado".</div>
+        <div class="human-note">¿Morimos con datos? Pero ¿morimos con dignidad?</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="source">INCB · Report on Availability, 2023</div>
+        <div class="number">90<small>%</small></div>
+        <div class="label">del consumo mundial de morfina se concentra en el 10% de la población (principalmente Norteamérica, Europa y Oceanía).</div>
+        <div class="human-note">Quien tiene derecho a que su dolor sea tomado en serio depende de dónde nació.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="source">Observatorio Colombiano de CP · Informe Técnico 2024</div>
+        <div class="number">134.827</div>
+        <div class="label">personas adultas experimentaron sufrimiento grave relacionado con la salud en Colombia. Más 3.238 menores de 14 años. Solo 367 profesionales afiliados a sociedades científicas de CP en todo el país.</div>
+        <div class="human-note">Don Aurelio, en una ranchería de La Guajira, nunca escuchó la palabra «paliativo». Solo sabe que se ahoga.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTA DETONANTE -->
+<section class="question-banner" id="pregunta">
+  <div class="tag">Pregunta detonante</div>
+  <h2>¿Qué nos dice — y <strong>qué nos calla</strong> — el panorama epidemiológico sobre las personas que necesitan cuidados paliativos?</h2>
+</section>
+
+<!-- VOZ DEL DOCENTE - APERTURA -->
+<section class="section">
+  <div class="voice-block reveal">
+    <p>Detrás del «73,5 millones» está Don Aurelio. Tiene 74 años, es wayúu y vive en una ranchería de La Guajira. Tiene EPOC GOLD IV: lleva dos años sin poder caminar hasta el jagüey sin detenerse tres veces a recuperar el aire. Su esposa, doña Carmen, lo sienta contra la pared cuando la asfixia aprieta de madrugada, porque es lo único que sabe hacer. Nunca nadie le habló de oxígeno domiciliario. Nunca nadie le habló de morfina para la disnea. Nunca nadie le habló de cuidados paliativos. Don Aurelio es parte de los 134.827 colombianos adultos con sufrimiento grave. Pero Don Aurelio no sabe que es una estadística. Él solo sabe que se ahoga.</p>
+    <p><strong>Y aquí está la paradoja que esta sesión quiere que vean.</strong> Según el Informe Técnico OCCP 2024, La Guajira tiene una ratio de <strong>4,64 servicios de CP por 100.000 habitantes: la más alta del país</strong> <span class="rotulo rotulo--verificar">dato por verificar</span>. En el papel, Don Aurelio vive en el mejor departamento de Colombia para necesitar cuidados paliativos. En la práctica no ha visto uno nunca. Un servicio habilitado a seis horas de camino destemplado, sin transporte, sin intérprete wayuunaiki y sin oferta domiciliaria, cuenta para el indicador y no cuenta para él.</p>
+    <p>Un indicador alto no es acceso. Es capacidad instalada. La distancia entre las dos cosas es exactamente el objeto de este curso.</p>
+  </div>
+  <p class="body-text reveal">Escriban en el chat, en una frase, su primera reacción a la pregunta detonante. Vamos a guardar estas respuestas: serán nuestro punto de partida y nuestro punto de retorno al final de la clase.</p>
+</section>
+
+<!-- PARTE II: PANORAMA EPIDEMIOLÓGICO -->
+<section class="section" id="panorama">
+  <div class="section-header reveal">
+    <div class="section-number">Parte II · 10:15 – 10:45</div>
+    <div class="section-title">El panorama epidemiológico: de lo global a lo local</div>
+    <div class="section-line"></div>
+    <p class="section-desc">Tres escalas de análisis — global, regional, nacional — para entender cómo se distribuye la necesidad paliativa y qué zonas del mapa quedan en blanco.</p>
+  </div>
+
+  <div class="panorama-grid">
+    <div class="panorama-card reveal">
+      <div class="level global">Global</div>
+      <h3>El mundo: magnitud de la brecha</h3>
+      <p>La Lancet Commission (actualización 2025) documenta que 73,5 millones de personas experimentaron sufrimiento grave en 2021. El 63% son no-fallecidos que necesitan cuidados paliativos durante años antes de morir. Las enfermedades no transmisibles desplazaron al VIH como principal causa de necesidad paliativa.</p>
+      <div class="data-highlight">
+        <strong>Dato clave:</strong> Entre 1990 y 2021, la necesidad de cuidados paliativos creció un 74% en el mundo. En países de ingresos bajos, el crecimiento fue del 83%.<br>
+        <em>Fuente: Knaul et al., Lancet Glob Health, 2025.</em>
+      </div>
+    </div>
+    <div class="panorama-card reveal">
+      <div class="level regional">América Latina</div>
+      <h3>La región: avances normativos, brechas reales</h3>
+      <p>El Atlas ALCP (2020) documenta avances importantes en Costa Rica, Chile, Colombia y Uruguay, pero la brecha entre norma y acceso efectivo sigue siendo enorme. Menos del 5% de las facultades de medicina incluyen cuidados paliativos como asignatura obligatoria. El consumo de opioides en la región es menos de una décima parte del europeo.</p>
+      <div class="data-highlight">
+        <strong>Dato clave:</strong> Chile, Uruguay y Costa Rica lideran el ranking latinoamericano 2025. Haití, Honduras y Bolivia tienen desarrollo paliativo mínimo.<br>
+        <em>Fuente: Pastrana et al., ALCP Atlas, 2021; Tripodoro et al., JPSM, 2025.</em>
+      </div>
+    </div>
+    <div class="panorama-card reveal">
+      <div class="level national">Colombia</div>
+      <h3>El país: la ley existe, pero ¿llega?</h3>
+      <p>Colombia tiene la Ley 1733 de 2014 (Ley Consuelo Devis Saavedra) y un Observatorio Colombiano de Cuidados Paliativos. El Informe Técnico OCCP 2024 documenta 134.827 personas adultas y 3.238 menores de 14 años con sufrimiento grave relacionado con la salud a nivel nacional. Los servicios se concentran en Bogotá (128), Antioquia (85) y Valle del Cauca (51), mientras que Vaupés, Vichada y Amazonas tienen cero servicios habilitados. Departamentos como Guainía, Guaviare y Putumayo tienen desarrollo mínimo.</p>
+      <div class="data-highlight">
+        <strong>Dato clave:</strong> La ratio nacional de servicios de CP varía desde 4,64/100.000 hab. en La Guajira hasta 0 en tres departamentos. Solo el 27% de los programas de pregrado de medicina y el 41% de enfermería ofrecen formación en CP — lejos de la meta del 80% del Plan Nacional 2022-2026. Apenas 367 profesionales están afiliados a sociedades científicas de CP en todo el país.<br>
+        <em>Fuente: Observatorio Colombiano de CP, Informe Técnico 2024.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECURSO EXTERNO · GBD Compare
+       Antes era un <iframe> incrustado. Se sustituye por una tarjeta con la
+       consigna de trabajo, porque un iframe deja la clase en blanco cuando no
+       hay conexión y el archivo debe funcionar descargado (ver CLAUDE.md).
+       La herramienta se abre en el navegador cuando hay red.               -->
+  <div class="highlight-box reveal" style="margin-top:50px">
+    <p style="margin-top:0"><strong>Herramienta en vivo · GBD Compare (IHME)</strong></p>
+    <p>El <em>Global Burden of Disease Compare</em> permite ver, para cualquier país y año,
+    qué causas concentran la carga de enfermedad y cómo ha cambiado en el tiempo. Es la
+    fuente que hay detrás de buena parte de las cifras de esta sesión.</p>
+    <p><strong>Consigna:</strong> abre la herramienta, selecciona <em>Colombia</em> y
+    compara la carga por causas entre 1990 y el último año disponible. Fíjate en el
+    desplazamiento de las transmisibles a las crónicas no transmisibles: esa es la
+    transición epidemiológica que produce la necesidad paliativa de hoy. Anota qué tres
+    causas más crecieron.</p>
+    <p style="margin-bottom:0">
+      <a href="https://vizhub.healthdata.org/gbd-compare/" target="_blank" rel="noopener">
+        Abrir GBD Compare ↗</a>
+      &nbsp;·&nbsp; <em style="font-size:.9em">Institute for Health Metrics and Evaluation,
+      Universidad de Washington. Requiere conexión.</em>
+    </p>
+  </div>
+
+  <div class="highlight-box reveal">
+    <p><strong>Reflexión crítica:</strong> ¿Quién define qué enfermedades «requieren» cuidados paliativos? La Comisión Lancet identifica 20 condiciones de salud que provocan sufrimiento grave; en Colombia solo se pueden cuantificar 16 de ellas. La demencia avanzada sigue invisible en muchos registros. ¿Qué significa «cobertura paliativa» cuando un departamento como Nariño tiene 13 servicios y 0 programas domiciliarios para 7.601 muertes anuales? ¿Cómo medimos calidad cuando no existe un sistema de auditoría ni evaluación específica para CP en el país? ¿Qué pasa con migrantes, comunidades indígenas, personas privadas de libertad?</p>
+  </div>
+</section>
+
+<!-- PARTE III: FACTORES -->
+<section class="section" id="factores">
+  <div class="section-header reveal">
+    <div class="section-number">Parte III · 10:45 – 11:15</div>
+    <div class="section-title">Factores y determinantes: ¿por qué el mapa tiene la forma que tiene?</div>
+    <div class="section-line"></div>
+    <p class="section-desc">No basta con decir "hay desigualdad": necesitamos desmontar los mecanismos que la producen.</p>
+  </div>
+
+  <div class="voice-block reveal">
+    <p>Piensen en un paciente con insuficiencia cardíaca avanzada en un pueblo sin cardiólogo. Ese paciente no "tiene" insuficiencia cardíaca en el vacío. La tiene en un territorio donde la APS no tiene formación paliativa, donde el hospital queda a horas. Su enfermedad no transmisible se convierte en sufrimiento evitable no por biología, sino por estructura.</p>
+  </div>
+
+  <div class="factor-dual reveal">
+    <div class="factor-block ent">
+      <h3>Enfermedades no transmisibles</h3>
+      <p style="font-size:14px; color: var(--warm-gray); margin-bottom: 14px;">~70% de la carga global de necesidad paliativa</p>
+      <ul>
+        <li>Cáncer: primera causa reconocida de necesidad paliativa a nivel mundial (GLOBOCAN, 2022: 20 millones de nuevos casos/año)</li>
+        <li>Enfermedades cardiovasculares: 523 millones de personas afectadas globalmente (GBD, 2021)</li>
+        <li>EPOC, enfermedad renal crónica, diabetes avanzada</li>
+        <li>Enfermedades neurodegenerativas: demencia — causa creciente de necesidad paliativa, especialmente en países de ingresos altos</li>
+        <li>Multimorbilidad como norma en poblaciones envejecidas</li>
+      </ul>
+    </div>
+    <div class="factor-block trans">
+      <h3>Enfermedades transmisibles</h3>
+      <p style="font-size:14px; color: var(--warm-gray); margin-bottom: 14px;">Causa masiva de sufrimiento paliativo en contextos de baja renta</p>
+      <ul>
+        <li>VIH/SIDA en etapa avanzada — especialmente en África subsahariana y poblaciones clave en América Latina</li>
+        <li>Tuberculosis multirresistente — asociada a pobreza, hacinamiento, migración forzada</li>
+        <li>Hepatitis virales crónicas</li>
+        <li>COVID-19 visibilizó — y luego volvió a invisibilizar — la necesidad paliativa masiva en emergencias</li>
+        <li>Estigma como barrera directa: doble invisibilización por enfermedad y por juicio moral</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CASCADA -->
+  <div class="section-header reveal" style="margin-top: 60px; text-align: center;">
+    <div class="section-number" style="text-align:center;">Marco teórico original</div>
+    <div class="section-title" style="text-align:center; font-size: 28px;">La cascada de la necesidad paliativa no atendida</div>
+    <p class="section-desc" style="text-align:center; margin: 0 auto;">Cada nivel multiplica la desigualdad del anterior. El resultado final es una distribución del sufrimiento que no es natural: es producida.</p>
+  </div>
+
+  <div class="cascade reveal">
+    <div class="cascade-step">
+      <div class="cascade-num">1</div>
+      <div class="cascade-body"><h4>Determinantes estructurales</h4><p>Pobreza, desigualdad, exclusión, racismo estructural, género, ruralidad, conflicto armado</p></div>
+    </div>
+    <div class="cascade-step">
+      <div class="cascade-num">2</div>
+      <div class="cascade-body"><h4>Exposición y vulnerabilidad diferencial</h4><p>Quién se enferma, de qué, cuándo y con qué gravedad depende del nivel 1</p></div>
+    </div>
+    <div class="cascade-step">
+      <div class="cascade-num">3</div>
+      <div class="cascade-body"><h4>Acceso al diagnóstico y tratamiento</h4><p>Barreras geográficas, económicas, culturales y de información determinan si la enfermedad se detecta a tiempo</p></div>
+    </div>
+    <div class="cascade-step">
+      <div class="cascade-num">4</div>
+      <div class="cascade-body"><h4>Trayectoria de enfermedad avanzada</h4><p>Quienes llegan tarde al sistema enfrentan enfermedad más avanzada, más dolor, más sufrimiento</p></div>
+    </div>
+    <div class="cascade-step">
+      <div class="cascade-num">5</div>
+      <div class="cascade-body"><h4>Acceso a cuidados paliativos</h4><p>Disponibilidad de servicios, formación del personal, opioides, acompañamiento psicosocial y espiritual</p></div>
+    </div>
+    <div class="cascade-step">
+      <div class="cascade-num">6</div>
+      <div class="cascade-body"><h4>Calidad de muerte y duelo</h4><p>El resultado final de toda la cascada. No medido sistemáticamente en casi ningún país de la región</p></div>
+    </div>
+  </div>
+
+  <div class="voice-block reveal">
+    <p>Don Aurelio no llegó al nivel 5 — nunca accedió a cuidados paliativos — porque el nivel 1 ya lo había determinado: nació pobre, wayúu, en una ranchería de La Guajira. Su EPOC avanzada nunca se estadificó porque el nivel 3 falló: la espirometría más cercana está a horas de camino. Su disnea no se trató porque nadie le explicó, en su lengua, que existe morfina para el ahogo. Y sin embargo su departamento exhibe la ratio de servicios más alta del país. <strong>Que el indicador sea alto y el acceso sea nulo no es una contradicción del dato: es lo que el dato calla.</strong> La epidemiología de los cuidados paliativos es, en última instancia, una epidemiología de la desigualdad.</p>
+  </div>
+</section>
+
+<!-- PARTE IV: ACTIVIDAD -->
+<section class="section" id="actividad">
+  <div class="section-header reveal">
+    <div class="section-number">Parte IV · 11:15 – 11:45</div>
+    <div class="section-title">El caso que los indicadores no capturan</div>
+    <div class="section-line"></div>
+    <p class="section-desc">Trabajo en subgrupos virtuales (breakout rooms, 15 min) + plenaria (15 min). Escenario basado en datos reales de Nariño.</p>
+  </div>
+
+  <div class="activity-box reveal">
+    <div class="corner-tag">Escenario epidemiológico</div>
+    <h3>Departamento de Nariño — Frontera sur de Colombia</h3>
+
+    <div class="case-data">
+      <h4>Datos del caso (basados en Informe Técnico OCCP 2024 y ASIS Nariño)</h4>
+      <div class="data-row"><span class="metric">Total de muertes anuales</span><span class="val">7.601</span></div>
+      <div class="data-row"><span class="metric">Índice de sufrimiento grave — adultos</span><span class="val">50,17%</span></div>
+      <div class="data-row"><span class="metric">Índice de sufrimiento grave — niños</span><span class="val">1,08%</span></div>
+      <div class="data-row"><span class="metric">SHS adultos / SHS niños</span><span class="val">3.785 / 54 personas</span></div>
+      <div class="data-row"><span class="metric">Servicios de CP habilitados</span><span class="val">13 (1,64 / 100.000 hab.)</span></div>
+      <div class="data-row"><span class="metric">Servicios de CP domiciliarios</span><span class="val">0</span></div>
+      <div class="data-row"><span class="metric">Consumo opioides (equiv. morfina per cáp.)</span><span class="val">2,2 mg (vs. 18,12 en Bogotá)</span></div>
+      <div class="data-row"><span class="metric">Mortalidad por enf. crónicas plausibles de CP</span><span class="val">39%</span></div>
+      <div class="data-row"><span class="metric">Profesionales afiliados a soc. científicas de CP</span><span class="val">2</span></div>
+      <div class="data-row"><span class="metric">Programas de medicina con formación en CP</span><span class="val">0</span></div>
+      <div class="data-row"><span class="metric">Programas de enfermería con formación en CP</span><span class="val">0</span></div>
+      <div class="data-row"><span class="metric">Grupos de investigación en CP</span><span class="val">0</span></div>
+      <div class="data-row"><span class="metric">Población rural</span><span class="val">53%</span></div>
+      <div class="data-row"><span class="metric">Comunidades indígenas</span><span class="val">21%</span></div>
+    </div>
+
+    <div class="highlight-box" style="border-color: var(--rose-dust); margin-top: 20px;">
+      <p><strong>Voces del territorio (datos OCCP 2024 + estudio cualitativo basado en literatura real):</strong><br>
+      Nariño tiene 0 servicios domiciliarios de CP, 0 programas de formación en medicina o enfermería, y apenas 2 profesionales afiliados a sociedades científicas de CP. Mientras tanto, el 39% de las muertes corresponden a enfermedades crónicas plausibles de cuidado paliativo.<br>
+      Las familias indígenas Awá prefieren que sus enfermos mueran en casa con el médico tradicional, pero el sistema no reconoce eso como «cuidado paliativo».<br>
+      Migrantes venezolanos con VIH avanzado evitan buscar atención por miedo a la deportación y el estigma.<br>
+      Un médico rural de Tumaco: <em>«Aquí el consumo de opioides es de 2,2 mg de equivalente de morfina per cápita. En Bogotá es 18,12. Esa diferencia se mide en gritos de dolor.»</em></p>
+    </div>
+
+    <div class="questions-grid">
+      <div class="q-card">
+        <div class="q-num">01</div>
+        <div class="q-type">Análisis de datos</div>
+        <p>¿Qué les dicen estos indicadores sobre la situación de CP en Nariño? Identifiquen al menos tres hallazgos críticos.</p>
+      </div>
+      <div class="q-card">
+        <div class="q-num">02</div>
+        <div class="q-type">Crítica de indicadores</div>
+        <p>¿Qué información relevante NO está capturada? ¿Qué preguntas de investigación surgen de lo que falta?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-num">03</div>
+        <div class="q-type">Sesgos y ética</div>
+        <p>Si usted diseñara el sistema de vigilancia paliativa de Nariño, ¿qué indicadores añadiría? ¿Qué sesgos vigilaría?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-num">04</div>
+        <div class="q-type">Desde la persona</div>
+        <p>Elijan una de las tres voces del territorio. ¿Cómo rediseñarían la medición epidemiológica para que esa persona no sea invisible?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE V: CIERRE -->
+<section class="question-banner" id="cierre" style="background: linear-gradient(135deg, var(--sage) 0%, var(--teal-accent) 100%);">
+  <div class="tag" style="color: var(--sage-pale);">Cierre integrador · Retorno a la pregunta</div>
+  <h2>Hace dos horas les hice una pregunta. Respondan <strong>otra vez</strong>. Pero ahora con todo lo que saben.</h2>
+</section>
+
+<!-- IDEAS FUERZA -->
+<section class="ideas-section">
+  <div class="ideas-inner">
+    <div class="ideas-title">Ideas-fuerza de la Clase 2</div>
+    <div class="idea-item reveal">
+      <div class="idea-num">1</div>
+      <div class="idea-text">El panorama epidemiológico de los cuidados paliativos es <strong>un panorama de desigualdad</strong>: la necesidad se concentra donde el acceso es menor.</div>
+    </div>
+    <div class="idea-item reveal">
+      <div class="idea-num">2</div>
+      <div class="idea-text">Los indicadores son herramientas poderosas pero parciales: <strong>miden lo que alguien decidió que valía la pena medir.</strong></div>
+    </div>
+    <div class="idea-item reveal">
+      <div class="idea-num">3</div>
+      <div class="idea-text">Las ENT y las enfermedades transmisibles <strong>no son mundos separados</strong>: convergen en los mismos cuerpos y territorios vulnerabilizados.</div>
+    </div>
+    <div class="idea-item reveal">
+      <div class="idea-num">4</div>
+      <div class="idea-text">Los determinantes sociales no son "contexto": son <strong>fuerzas activas que moldean quién enferma, quién sufre y quién muere sin acompañamiento.</strong></div>
+    </div>
+    <div class="idea-item reveal">
+      <div class="idea-num">5</div>
+      <div class="idea-text">La APS es la llave más subutilizada para universalizar los cuidados paliativos, pero requiere <strong>formación, voluntad política y recursos.</strong></div>
+    </div>
+    <div class="idea-item reveal">
+      <div class="idea-num">6</div>
+      <div class="idea-text">Investigar en epidemiología paliativa exige una doble competencia: <strong>rigor metodológico y sensibilidad ética.</strong> El dato sin rostro es incompleto; el rostro sin dato es impotente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING QUOTE -->
+<section class="closing-quote">
+  <div class="mark">"</div>
+  <blockquote>No todo lo que se puede contar cuenta, y no todo lo que cuenta se puede contar.</blockquote>
+  <cite>— Atribuido a William Bruce Cameron</cite>
+  <div class="voice-block reveal" style="max-width: 700px; margin: 40px auto 0; text-align: left;">
+    <p>Llévense esta frase. Y llévense a Don Aurelio. Porque cuando la próxima vez miren una tabla de datos epidemiológicos — como las fichas departamentales del Observatorio Colombiano que vimos hoy — quiero que se pregunten: ¿dónde está Don Aurelio en esta tabla? ¿Está en los 134.827 adultos con sufrimiento grave? ¿O ni siquiera fue contado? Y ¿qué vamos a hacer al respecto?</p>
+    <p>Llévense también a María Luisa, la maestra rural del Tolima que conocimos en la primera sesión. Con ella la pregunta es todavía más incómoda, porque la respuesta ya la sabemos: <strong>María Luisa no está en esta tabla.</strong> Murió en su casa, con dolor, sin haber tenido contacto formal con el sistema de cuidados paliativos, y su muerte no quedó registrada como una necesidad paliativa no satisfecha. No engrosó ninguna cifra. No apareció en ninguna ficha departamental.</p>
+    <p>Don Aurelio es el que el panorama cuenta mal. María Luisa es la que el panorama <em>no cuenta</em>. Un dato ausente no es un dato neutro: es una decisión sobre quién merece ser contado. Y todo sistema de información decide, aunque no lo declare, a quién deja fuera.</p>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="resources">
+  <div class="resources-inner">
+    <div class="resource-tag">Fuentes verificadas y herramientas de exploración</div>
+    <div class="resource-grid">
+      <div class="resource-item">
+        <div class="r-type">Comisión Lancet</div>
+        <div class="r-name">Knaul et al. (2025). Evolución del SHS 1990–2021</div>
+        <em>Lancet Global Health, 13(3), e422–e436</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Atlas Global</div>
+        <div class="r-name">Connor (Ed.). Global Atlas of Palliative Care, 2.ª ed.</div>
+        <em>WHPCA & OMS, 2020</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Atlas Regional</div>
+        <div class="r-name">Pastrana et al. Atlas de CP de Latinoamérica 2020</div>
+        <em>IAHPC Press, 2021</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Ranking Mundial 2025</div>
+        <div class="r-name">Tripodoro et al. First Global Ranking of PC</div>
+        <em>JPSM, 70(5), 2025</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Herramienta</div>
+        <div class="r-name">GBD Compare — IHME</div>
+        <em>vizhub.healthdata.org/gbd-compare</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Herramienta</div>
+        <div class="r-name">GLOBOCAN 2022 — IARC/OMS</div>
+        <em>gco.iarc.who.int</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Colombia</div>
+        <div class="r-name">OCCP. Informe Técnico 2024: Estado Actual de los CP en Colombia</div>
+        <em>Observatorio Colombiano de Cuidados Paliativos, 2024</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Colombia</div>
+        <div class="r-name">Plan Nacional de Cuidados Paliativos 2022-2026</div>
+        <em>OCCP, 2022</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Colombia</div>
+        <div class="r-name">Ley 2241 de 2022: Educación en Cuidados Paliativos</div>
+        <em>Congreso de la República de Colombia</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Colombia</div>
+        <div class="r-name">Ley 1733 de 2014 (Consuelo Devis Saavedra)</div>
+        <em>Diario Oficial N.º 49268</em>
+      </div>
+      <div class="resource-item">
+        <div class="r-type">Marco teórico</div>
+        <div class="r-name">Solar & Irwin (2010). Determinantes sociales</div>
+        <em>OMS — Discussion Paper 2</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: var(--deep-brown); padding: 40px; text-align: center;">
+  <p style="font-family: 'Playfair Display', serif; font-size: 16px; color: var(--terracotta-light); font-style: italic;">Epidemiología con rostro humano: porque contar personas no es lo mismo que contarlas.</p>
+  <p style="font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 12px;">Maestría en Cuidados Paliativos · Clase 2 · Febrero 2025</p>
+</footer>
+
+<script>
+// Intersection Observer for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Nav background on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (window.scrollY > 100) {
+    nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
