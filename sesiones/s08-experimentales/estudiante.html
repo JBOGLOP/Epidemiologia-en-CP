@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ficha PICO+S · Sesión 8 · Epidemiología Experimental en CP</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ═══ VARIABLES ═══ */
 :root {
@@ -35,7 +34,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
   background: var(--arena-light);
   color: var(--gris-texto);
   line-height: 1.6;
@@ -61,7 +60,7 @@ body {
 }
 
 .header-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -70,7 +69,7 @@ body {
 }
 
 .header-title {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 700;
   line-height: 1.15;
@@ -100,7 +99,7 @@ body {
   padding: 14px 16px;
   background: none;
   border: none;
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--gris-suave);
@@ -172,7 +171,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 14px;
   font-weight: 600;
   color: var(--blanco);
@@ -183,7 +182,7 @@ body {
 .station-c .section-number { background: var(--ambar); color: var(--gris-texto); }
 
 .section-title {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: 18px;
   font-weight: 600;
   color: var(--gris-texto);
@@ -231,7 +230,7 @@ select {
   padding: 12px 14px;
   border: 1.5px solid var(--gris-borde);
   border-radius: var(--radius-sm);
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
   font-size: 14px;
   color: var(--gris-texto);
   background: var(--arena-light);
@@ -300,7 +299,7 @@ select {
   color: var(--arena);
   border: none;
   border-radius: var(--radius-sm);
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -321,7 +320,7 @@ select {
   color: var(--terracota);
   border: 2px solid var(--terracota);
   border-radius: var(--radius-sm);
-  font-family: 'Inter Tight', sans-serif;
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI', sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -402,14 +401,14 @@ select {
 }
 
 .ficha-card .fc-grupo {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: 18px;
   font-weight: 700;
   color: var(--terracota);
 }
 
 .ficha-card .fc-time {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 11px;
   color: var(--gris-suave);
 }
@@ -483,7 +482,7 @@ select {
 }
 
 .instructions h3 {
-  font-family: 'Fraunces', serif;
+  font-family: Georgia, serif;
   font-size: 16px;
   color: var(--salvia-dark);
   margin-bottom: 8px;
@@ -501,7 +500,7 @@ select {
   border-radius: 4px;
   font-size: 11px;
   font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   margin-right: 4px;
 }
 
@@ -512,7 +511,7 @@ select {
 /* ═══ CHAR COUNT ═══ */
 .char-count {
   text-align: right;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Courier New', monospace;
   font-size: 10px;
   color: var(--gris-suave);
   margin-top: 4px;
@@ -539,7 +538,7 @@ select {
       <h1 class="header-title">Ficha PICO+S</h1>
       <p class="header-sub">Diseña un protocolo de ECA paliativo hipotético con tu grupo. Los 10 campos se envían a la base de datos compartida del curso al finalizar.</p>
     </div>
-    <a href="clase.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:rgba(245,237,227,0.15);color:var(--arena);border:1.5px solid rgba(245,237,227,0.4);border-radius:8px;font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.3s ease;white-space:nowrap;backdrop-filter:blur(4px);" onmouseover="this.style.background='rgba(245,237,227,0.25)';this.style.borderColor='rgba(245,237,227,0.7)'" onmouseout="this.style.background='rgba(245,237,227,0.15)';this.style.borderColor='rgba(245,237,227,0.4)'">
+    <a href="clase.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:rgba(245,237,227,0.15);color:var(--arena);border:1.5px solid rgba(245,237,227,0.4);border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.3s ease;white-space:nowrap;backdrop-filter:blur(4px);" onmouseover="this.style.background='rgba(245,237,227,0.25)';this.style.borderColor='rgba(245,237,227,0.7)'" onmouseout="this.style.background='rgba(245,237,227,0.15)';this.style.borderColor='rgba(245,237,227,0.4)'">
       <span style="font-size:16px;">📊</span> Volver a la clase
     </a>
   </div>
@@ -550,7 +549,7 @@ select {
   <button class="tab-btn active" onclick="switchTab('formulario')">✏️ Formulario</button>
   <button class="tab-btn" onclick="switchTab('fichas')">📋 Fichas enviadas</button>
   <button class="tab-btn" onclick="switchTab('guia')">📖 Guía rápida</button>
-  <a href="dashboard.html" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;padding:14px 16px;font-size:13px;font-weight:600;color:var(--ok);text-decoration:none;text-transform:uppercase;letter-spacing:.06em;font-family:'Inter Tight',sans-serif;transition:all .3s ease;white-space:nowrap;" onmouseover="this.style.background='rgba(39,174,96,0.06)'" onmouseout="this.style.background='none'"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;animation:pulse 2s infinite"></span> Dashboard</a>
+  <a href="dashboard.html" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;padding:14px 16px;font-size:13px;font-weight:600;color:var(--ok);text-decoration:none;text-transform:uppercase;letter-spacing:.06em;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;transition:all .3s ease;white-space:nowrap;" onmouseover="this.style.background='rgba(39,174,96,0.06)'" onmouseout="this.style.background='none'"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;animation:pulse 2s infinite"></span> Dashboard</a>
 </div>
 
 <!-- ═══════════════════════════════════════════ -->
@@ -936,73 +935,73 @@ select {
           <td colspan="4" style="padding:6px 10px; font-size:11px; font-weight:600; color:var(--terracota); text-transform:uppercase; letter-spacing:0.06em;">Nivel 1 — Con aleatorización (ECA)</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota); white-space:nowrap;">Tipo 1</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota); white-space:nowrap;">Tipo 1</td>
           <td style="padding:8px 10px;"><strong>Paralelo individual (convencional)</strong></td>
           <td style="padding:8px 10px;">Intervención a nivel de paciente. Máxima validez interna. ADAPT trial.</td>
           <td style="padding:8px 10px;">Riesgo de contaminación entre brazos.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 2</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 2</td>
           <td style="padding:8px 10px;"><strong>Cruzado (cross-over)</strong></td>
           <td style="padding:8px 10px;">Condiciones crónicas estables; el efecto es reversible.</td>
           <td style="padding:8px 10px;">En CP: el paciente puede morir antes del segundo período.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--azul-dato);">variante 2</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--azul-dato);">variante 2</td>
           <td style="padding:8px 10px;"><strong>Fast-track (lista de espera)</strong></td>
           <td style="padding:8px 10px;">Éticamente inaceptable negar la intervención. Todos reciben, orden aleatorio.</td>
           <td style="padding:8px 10px;">El período de espera puede ser largo para pacientes terminales.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 3</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 3</td>
           <td style="padding:8px 10px;"><strong>De equivalencia</strong></td>
           <td style="padding:8px 10px;">Nueva intervención similar a la convencional con ventaja adicional.</td>
           <td style="padding:8px 10px;">No sirve si la intervención convencional no funciona.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 4</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 4</td>
           <td style="padding:8px 10px;"><strong>De no inferioridad</strong></td>
           <td style="padding:8px 10px;">Nueva opción no es peor que el estándar, con ventajas de acceso.</td>
           <td style="padding:8px 10px;">Umbral subjetivo; riesgo de error tipo I aumentado.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 5</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 5</td>
           <td style="padding:8px 10px;"><strong>Factorial</strong></td>
           <td style="padding:8px 10px;">Evaluar 2+ intervenciones simultáneamente (ej: CP temprano + apoyo psicológico).</td>
           <td style="padding:8px 10px;">Complejo; asume independencia entre intervenciones.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 6</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 6</td>
           <td style="padding:8px 10px;"><strong>Cluster-randomized</strong></td>
           <td style="padding:8px 10px;">Intervención a nivel de equipo/hospital/municipio. Evita contaminación.</td>
           <td style="padding:8px 10px;">Requiere más participantes; análisis complejo.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--azul-dato);">variante 6</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--azul-dato);">variante 6</td>
           <td style="padding:8px 10px;"><strong>Stepped-wedge cluster</strong></td>
           <td style="padding:8px 10px;">Implementación gradual de un programa. Todos los clusters reciben la intervención.</td>
           <td style="padding:8px 10px;">Análisis estadístico complejo; requiere múltiples períodos.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 7</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 7</td>
           <td style="padding:8px 10px;"><strong>Con análisis secuencial</strong></td>
           <td style="padding:8px 10px;">Cuando detener por daño o eficacia es obligación ética (equilibrio clínico).</td>
           <td style="padding:8px 10px;">Error tipo I si no se planifican miradas intermedias (O'Brien-Fleming).</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 8</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 8</td>
           <td style="padding:8px 10px;"><strong>De descontinuación</strong></td>
           <td style="padding:8px 10px;">Continuar vs. retirar intervención en respondedores (ej: opioides en CP).</td>
           <td style="padding:8px 10px;">Solo selecciona buenos respondedores; baja generalización.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--azul-dato);">variante</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--azul-dato);">variante</td>
           <td style="padding:8px 10px;"><strong>Diseño Zelen</strong></td>
           <td style="padding:8px 10px;">Alto riesgo de "efecto decepción". Aleatorización antes del consentimiento.</td>
           <td style="padding:8px 10px;">Controversia ética: no todos los participantes dan consentimiento informado.</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terracota);">Tipo 10</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:var(--terracota);">Tipo 10</td>
           <td style="padding:8px 10px;"><strong>N-of-1 (individual)</strong></td>
           <td style="padding:8px 10px;">Ajuste de opioides o adyuvantes en dolor complejo. Paciente es su propio control.</td>
           <td style="padding:8px 10px;">No generalizable; solo en condiciones estables y reversibles.</td>
@@ -1011,13 +1010,13 @@ select {
           <td colspan="4" style="padding:6px 10px; font-size:11px; font-weight:600; color:#8B6914; text-transform:uppercase; letter-spacing:0.06em;">Nivel 2 — Sin aleatorización (cuasi-experimental / pseudoexperimento)</td>
         </tr>
         <tr style="border-bottom:1px solid var(--gris-borde);">
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#8B6914;">cuasi-exp</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:#8B6914;">cuasi-exp</td>
           <td style="padding:8px 10px;"><strong>Pre-post (antes-después)</strong></td>
           <td style="padding:8px 10px;">Cuando la aleatorización no es factible. Mide cambio en el mismo grupo antes y después.</td>
           <td style="padding:8px 10px;">Sin grupo control; alta susceptibilidad a confusión y regresión al promedio.</td>
         </tr>
         <tr>
-          <td style="padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#8B6914;">cuasi-exp</td>
+          <td style="padding:8px 10px; font-family:'Courier New',monospace; font-size:11px; color:#8B6914;">cuasi-exp</td>
           <td style="padding:8px 10px;"><strong>Con grupo control no equivalente</strong></td>
           <td style="padding:8px 10px;">Hay grupo comparación pero sin aleatorización. Más robusto que pre-post solo.</td>
           <td style="padding:8px 10px;">Grupos pueden diferir sistemáticamente al inicio; sesgo de selección no controlado.</td>

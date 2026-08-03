@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard · Fichas PICO+S · Sesión 8</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --tc:#B85C3A; --tc-dk:#8B3E22; --tc-lt:rgba(184,92,58,0.08);
@@ -20,7 +19,7 @@
   --t:all 0.3s cubic-bezier(.25,.46,.45,.94);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;min-height:100vh}
 
 /* ═══ HEADER ═══ */
 .dash-header{
@@ -29,14 +28,14 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
 }
 .dash-header-left{display:flex;flex-direction:column;gap:4px}
-.dash-badge{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.2em;opacity:.7}
-.dash-title{font-family:'Fraunces',serif;font-size:clamp(20px,3vw,28px);font-weight:700}
+.dash-badge{font-family:'Courier New',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.2em;opacity:.7}
+.dash-title{font-family:Georgia,serif;font-size:clamp(20px,3vw,28px);font-weight:700}
 .dash-header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 .hdr-btn{
   display:inline-flex;align-items:center;gap:6px;
   padding:8px 16px;border-radius:var(--rs);
-  font-family:'Inter Tight',sans-serif;font-size:12px;font-weight:600;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;font-weight:600;
   cursor:pointer;transition:var(--t);text-decoration:none;border:1.5px solid rgba(245,237,227,.4);
   background:rgba(245,237,227,.1);color:var(--arena);white-space:nowrap;
 }
@@ -45,7 +44,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
-.refresh-info{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(245,237,227,.6)}
+.refresh-info{font-family:'Courier New',monospace;font-size:11px;color:rgba(245,237,227,.6)}
 
 /* ═══ STATS BAR ═══ */
 .stats-bar{
@@ -62,7 +61,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 .stat-card.am{border-top-color:var(--am)}
 .stat-card.az{border-top-color:var(--azul)}
 
-.stat-value{font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--tc);line-height:1}
+.stat-value{font-family:Georgia,serif;font-size:32px;font-weight:700;color:var(--tc);line-height:1}
 .stat-card.sv .stat-value{color:var(--sv-dk)}
 .stat-card.am .stat-value{color:var(--am)}
 .stat-card.az .stat-value{color:var(--azul)}
@@ -88,11 +87,11 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 .gc-header.g2{background:linear-gradient(135deg,var(--sv),var(--sv-dk))}
 .gc-header.g3{background:linear-gradient(135deg,var(--am),#B8860B)}
 
-.gc-grupo{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--arena)}
+.gc-grupo{font-family:Georgia,serif;font-size:18px;font-weight:700;color:var(--arena)}
 .gc-status{
   display:inline-flex;align-items:center;gap:5px;
   padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;
-  font-family:'JetBrains Mono',monospace;
+  font-family:'Courier New',monospace;
 }
 .gc-status.enviado{background:rgba(39,174,96,.2);color:#1B7A3D}
 .gc-status.pendiente{background:rgba(212,160,60,.2);color:#8B6914}
@@ -100,7 +99,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 .gc-body{padding:20px}
 
 .gc-ensayo{
-  font-family:'Fraunces',serif;font-size:16px;font-weight:600;
+  font-family:Georgia,serif;font-size:16px;font-weight:600;
   color:var(--tc-dk);margin-bottom:4px;
 }
 
@@ -115,7 +114,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 .pico-item.i-col{border-left-color:var(--sv)}
 .pico-item.c-col{border-left-color:var(--am)}
 .pico-item.o-col{border-left-color:var(--azul)}
-.pico-letter{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
+.pico-letter{font-family:'Courier New',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
 .pico-item:nth-child(1) .pico-letter{color:var(--tc)}
 .pico-item:nth-child(2) .pico-letter{color:var(--sv-dk)}
 .pico-item:nth-child(3) .pico-letter{color:var(--am)}
@@ -126,7 +125,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 .gc-row{margin-bottom:10px}
 .gc-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--sv-dk);margin-bottom:2px}
 .gc-val{font-size:13px;color:var(--txt)}
-.gc-val.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+.gc-val.mono{font-family:'Courier New',monospace;font-size:12px}
 
 .gc-sesgos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .gc-sesgo{background:var(--arena-lt);padding:8px 12px;border-radius:var(--rs)}
@@ -140,13 +139,13 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 }
 
 .gc-firma{font-size:11px;color:var(--txt2);font-style:italic;padding-top:8px;border-top:1px solid var(--borde)}
-.gc-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt2);margin-top:6px}
+.gc-time{font-family:'Courier New',monospace;font-size:10px;color:var(--txt2);margin-top:6px}
 
 /* ── Comparison Table ── */
 .compare-section{background:var(--w);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 .compare-header{
   padding:16px 20px;background:var(--tc);color:var(--arena);
-  font-family:'Fraunces',serif;font-size:16px;font-weight:600;
+  font-family:Georgia,serif;font-size:16px;font-weight:600;
   display:flex;justify-content:space-between;align-items:center;
 }
 
@@ -163,7 +162,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 
 /* ── Design Distribution ── */
 .dist-section{background:var(--w);border-radius:var(--r);box-shadow:var(--sh);padding:20px 24px}
-.dist-title{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--txt);margin-bottom:14px}
+.dist-title{font-family:Georgia,serif;font-size:16px;font-weight:600;color:var(--txt);margin-bottom:14px}
 .dist-bars{display:flex;flex-direction:column;gap:8px}
 .dist-row{display:flex;align-items:center;gap:12px}
 .dist-label{font-size:12px;color:var(--txt);width:200px;min-width:200px;text-align:right}
@@ -173,7 +172,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 .dist-bar-fill.sv{background:linear-gradient(90deg,var(--sv),var(--sv-dk))}
 .dist-bar-fill.am{background:linear-gradient(90deg,var(--am),#B8860B)}
 .dist-bar-fill.az{background:linear-gradient(90deg,var(--azul),#1A4F7A)}
-.dist-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--arena);font-weight:600}
+.dist-count{font-family:'Courier New',monospace;font-size:11px;color:var(--arena);font-weight:600}
 
 /* ── Empty / Loading ── */
 .empty-dash{text-align:center;padding:80px 20px;color:var(--txt2)}
@@ -194,7 +193,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
 }
 .vt-btn{
   padding:10px 20px;border:none;background:none;
-  font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:600;
   color:var(--txt2);cursor:pointer;transition:var(--t);
 }
 .vt-btn:hover{color:var(--tc)}
@@ -234,7 +233,7 @@ body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--txt);
     <span class="refresh-info" id="lastUpdate">—</span>
     <div style="display:flex;align-items:center;gap:6px">
       <span class="live-dot" id="liveDot"></span>
-      <span style="font-size:11px;color:var(--arena);font-weight:600;font-family:'JetBrains Mono',monospace" id="liveLabel">AUTO 30s</span>
+      <span style="font-size:11px;color:var(--arena);font-weight:600;font-family:'Courier New',monospace" id="liveLabel">AUTO 30s</span>
     </div>
     <button class="hdr-btn" onclick="fetchData()">🔄 Actualizar</button>
     <a class="hdr-btn" href="clase.html" target="_blank">📊 Clase</a>
